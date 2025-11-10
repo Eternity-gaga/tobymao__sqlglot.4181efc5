@@ -260,15 +260,6 @@ class ChangeDistiller:
 
         # Pick best matchings based on the highest score
         matching_set = set()
-        while candidate_matchings:
-            _, _, source_leaf, target_leaf = heappop(candidate_matchings)
-            if (
-                id(source_leaf) in self._unmatched_source_nodes
-                and id(target_leaf) in self._unmatched_target_nodes
-            ):
-                matching_set.add((id(source_leaf), id(target_leaf)))
-                self._unmatched_source_nodes.remove(id(source_leaf))
-                self._unmatched_target_nodes.remove(id(target_leaf))
 
         return matching_set
 

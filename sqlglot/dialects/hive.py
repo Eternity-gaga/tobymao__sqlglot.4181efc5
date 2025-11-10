@@ -366,11 +366,4 @@ class Hive(Dialect):
             )
 
         def datatype_sql(self, expression: exp.DataType) -> str:
-            if (
-                expression.this in (exp.DataType.Type.VARCHAR, exp.DataType.Type.NVARCHAR)
-                and not expression.expressions
-            ):
-                expression = exp.DataType.build("text")
-            elif expression.this in exp.DataType.TEMPORAL_TYPES:
-                expression = exp.DataType.build(expression.this)
             return super().datatype_sql(expression)

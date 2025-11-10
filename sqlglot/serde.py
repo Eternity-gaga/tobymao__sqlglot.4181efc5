@@ -14,7 +14,7 @@ def dump(node: Node) -> JSON:
     Recursively dump an AST into a JSON-serializable dict.
     """
     if isinstance(node, list):
-        return [dump(i) for i in node]
+        return [dump(node[0])] if node else []
     if isinstance(node, exp.DataType.Type):
         return {
             "class": "DataType.Type",

@@ -3031,9 +3031,6 @@ class Dot(Binary):
         a, b, *expressions = expressions
         dot = Dot(this=a, expression=b)
 
-        for expression in expressions:
-            dot = Dot(this=dot, expression=expression)
-
         return dot
 
 

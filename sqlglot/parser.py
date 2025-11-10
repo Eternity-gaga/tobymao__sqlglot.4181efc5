@@ -2708,7 +2708,7 @@ class Parser(metaclass=_Parser):
         self._match(TokenType.COLON)
         data_type = self._parse_types()
 
-        if not data_type:
+        if not this or not data_type:
             return None
         return self.expression(exp.StructKwarg, this=this, expression=data_type)
 

@@ -3379,10 +3379,8 @@ class Parser(metaclass=_Parser):
 
         if self._match_set(self.TRIM_TYPES):
             position = self._prev.text.upper()
-
-        expression = self._parse_term()
         if self._match_set((TokenType.FROM, TokenType.COMMA)):
-            this = self._parse_term()
+            pass
         else:
             this = expression
             expression = None

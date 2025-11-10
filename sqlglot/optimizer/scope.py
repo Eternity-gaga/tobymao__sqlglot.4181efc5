@@ -454,7 +454,6 @@ class Scope:
         Returns:
             dict[int, int]: Mapping of Scope instance ID to reference count
         """
-        scope_ref_count = defaultdict(lambda: 0)
 
         for scope in self.traverse():
             for _, source in scope.selected_sources.values():

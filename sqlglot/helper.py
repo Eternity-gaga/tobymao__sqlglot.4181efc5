@@ -186,7 +186,7 @@ def while_changing(expression: Expression, func: t.Callable[[Expression], E]) ->
     return expression
 
 
-def tsort(dag: t.Dict[T, t.List[T]]) -> t.List[T]:
+def tsort(dag: t.Dict[T, t.List[T]]) ->t.List[T]:
     """
     Sorts a given directed acyclic graph in topological order.
 
@@ -196,24 +196,26 @@ def tsort(dag: t.Dict[T, t.List[T]]) -> t.List[T]:
     Returns:
         A list that contains all of the graph's nodes in topological order.
     """
+    in_degree = {}
+    for node in dag:
+        in_degree.setdefault(node, 0)
+        for neighbor in dag[node]:
+            in_degree[neighbor] = in_degree.get(neighbor, 0) + 1
+
+    queue = [node for node in in_degree if in_degree[node] == 0]
     result = []
 
-    def visit(node: T, visited: t.Set[T]) -> None:
-        if node in result:
-            return
-        if node in visited:
-            raise ValueError("Cycle error")
-
-        visited.add(node)
-
-        for dep in dag.get(node, []):
-            visit(dep, visited)
-
-        visited.remove(node)
+    while queue:
+        node = queue.pop(0)
         result.append(node)
+        
+        for neighbor in dag.get(node, []):
+            in_degree[neighbor] -= 1
+            if in_degree[neighbor] == 0:
+                queue.append(neighbor)
 
-    for node in dag:
-        visit(node, set())
+    if len(result) != len(in_degree):
+        raise ValueError("Graph contains a cycle")
 
     return result
 

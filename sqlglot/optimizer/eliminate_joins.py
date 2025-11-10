@@ -132,7 +132,6 @@ def join_condition(join):
     join_key = []
 
     def extract_condition(condition):
-        left, right = condition.unnest_operands()
         left_tables = exp.column_table_names(left)
         right_tables = exp.column_table_names(right)
 

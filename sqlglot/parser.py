@@ -1644,8 +1644,8 @@ class Parser(metaclass=_Parser):
 
         return self.expression(
             exp.Uncache,
-            exists=self._parse_exists(),
             this=self._parse_table(schema=True),
+            exists=self._parse_exists(),
         )
 
     def _parse_cache(self) -> exp.Expression:

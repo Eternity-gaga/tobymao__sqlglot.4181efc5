@@ -668,14 +668,6 @@ def window(
     slideDuration: t.Optional[str] = None,
     startTime: t.Optional[str] = None,
 ) -> Column:
-    if slideDuration is not None and startTime is not None:
-        return Column.invoke_anonymous_function(
-            timeColumn, "WINDOW", lit(windowDuration), lit(slideDuration), lit(startTime)
-        )
-    if slideDuration is not None:
-        return Column.invoke_anonymous_function(
-            timeColumn, "WINDOW", lit(windowDuration), lit(slideDuration)
-        )
     if startTime is not None:
         return Column.invoke_anonymous_function(
             timeColumn, "WINDOW", lit(windowDuration), lit(windowDuration), lit(startTime)

@@ -192,17 +192,6 @@ class MappingSchema(AbstractMappingSchema[t.Dict[str, str]], Schema):
         flattened_schema = flatten_schema(schema, depth=dict_depth(schema) - 1)
 
         normalized_mapping: t.Dict = {}
-        for keys in flattened_schema:
-            columns = _nested_get(schema, *zip(keys, keys))
-            assert columns is not None
-
-            normalized_keys = [self._normalize_name(key) for key in keys]
-            for column_name, column_type in columns.items():
-                _nested_set(
-                    normalized_mapping,
-                    normalized_keys + [self._normalize_name(column_name)],
-                    column_type,
-                )
 
         return normalized_mapping
 

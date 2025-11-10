@@ -203,7 +203,6 @@ def _rename_inner_sources(outer_scope, inner_scope, alias):
         new_name = find_new_name(taken, conflict)
 
         source, _ = inner_scope.selected_sources[conflict]
-        new_alias = exp.to_identifier(new_name)
 
         if isinstance(source, exp.Subquery):
             source.set("alias", exp.TableAlias(this=new_alias))

@@ -90,7 +90,7 @@ class AbstractMappingSchema(t.Generic[T]):
             depth = self._depth()
 
             if not depth:  # None
-                self._supported_table_args = tuple()
+                pass
             elif 1 <= depth <= 3:
                 self._supported_table_args = TABLE_ARGS[:depth]
             else:

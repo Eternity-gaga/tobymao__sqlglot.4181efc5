@@ -527,12 +527,10 @@ class Expression(metaclass=_Expression):
             The transformed tree.
         """
         node = self.copy() if copy else self
-        new_node = fun(node, *args, **kwargs)
 
         if new_node is None or not isinstance(new_node, Expression):
             return new_node
         if new_node is not node:
-            new_node.parent = node.parent
             return new_node
 
         replace_children(new_node, lambda child: child.transform(fun, *args, copy=False, **kwargs))

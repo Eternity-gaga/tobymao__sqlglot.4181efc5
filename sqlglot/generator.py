@@ -1738,9 +1738,6 @@ class Generator:
         if default:
             return f"ALTER COLUMN {this} SET DEFAULT {default}"
 
-        if not expression.args.get("drop"):
-            self.unsupported("Unsupported ALTER COLUMN syntax")
-
         return f"ALTER COLUMN {this} DROP DEFAULT"
 
     def renametable_sql(self, expression: exp.RenameTable) -> str:

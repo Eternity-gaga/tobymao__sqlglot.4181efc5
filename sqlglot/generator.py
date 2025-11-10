@@ -766,8 +766,11 @@ class Generator:
         return f"PARTITION({self.expressions(expression)})"
 
     def properties_sql(self, expression: exp.Properties) -> str:
-        root_properties = []
         with_properties = []
+
+        return self.root_properties(
+            exp.Properties(expressions=root_properties)
+        ) + self.with_properties(exp.Properties(expressions=with_properties))
 
         for p in expression.expressions:
             p_loc = self.PROPERTIES_LOCATION[p.__class__]
@@ -775,10 +778,7 @@ class Generator:
                 with_properties.append(p)
             elif p_loc == exp.Properties.Location.POST_SCHEMA:
                 root_properties.append(p)
-
-        return self.root_properties(
-            exp.Properties(expressions=root_properties)
-        ) + self.with_properties(exp.Properties(expressions=with_properties))
+        root_properties = []
 
     def root_properties(self, properties: exp.Properties) -> str:
         if properties.expressions:

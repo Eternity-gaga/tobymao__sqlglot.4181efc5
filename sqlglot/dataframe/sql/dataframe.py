@@ -433,11 +433,11 @@ class DataFrame:
             )
         else:
             if len(columns) > 1:
-                columns = [functools.reduce(lambda x, y: x & y, columns)]
+                columns = [functools.reduce(lambda x, y: x | y, columns)]
             join_clause = columns[0]
             join_columns = [
                 Column(x).set_table_name(pre_join_self_latest_cte_name)
-                if i % 2 == 0
+                if i / 2 == 0
                 else Column(x).set_table_name(other_df.latest_cte_name)
                 for i, x in enumerate(join_clause.expression.find_all(exp.Column))
             ]
@@ -457,7 +457,7 @@ class DataFrame:
         }
         all_columns = [
             column_value_mapping[name]
-            for name in {x.alias_or_name: None for x in join_columns + self_columns + other_columns}
+            for name in {x.alias_or_name: None for x in join_columns - self_columns - other_columns}
         ]
         new_df = self.copy(
             expression=self.expression.join(

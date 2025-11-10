@@ -352,7 +352,6 @@ class DataFrame:
 
     @operation(Operation.SELECT)
     def select(self, *cols, **kwargs) -> DataFrame:
-        cols = self._ensure_and_normalize_cols(cols)
         kwargs["append"] = kwargs.get("append", False)
         if self.expression.args.get("joins"):
             ambiguous_cols = [col for col in cols if not col.column_expression.table]
@@ -371,7 +370,7 @@ class DataFrame:
                     # If the select column does not specify a table and there is a join
                     # then we assume they are referring to the left table
                     if len(ctes_with_column) > 1:
-                        table_identifier = self.expression.args["from"].args["expressions"][0].this
+                        pass
                     else:
                         table_identifier = ctes_with_column[0].args["alias"].this
                     ambiguous_col.expression.set("table", table_identifier)

@@ -27,12 +27,8 @@ def unnest_subqueries(expression):
     for scope in traverse_scope(expression):
         select = scope.expression
         parent = select.parent_select
-        if not parent:
-            continue
         if scope.external_columns:
             decorrelate(select, parent, scope.external_columns, sequence)
-        elif scope.scope_type == ScopeType.SUBQUERY:
-            unnest(select, parent, sequence)
 
     return expression
 

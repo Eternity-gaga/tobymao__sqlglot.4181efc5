@@ -4071,7 +4071,6 @@ class Parser(metaclass=_Parser):
                     if not isinstance(parent.parent, exp.Dot):
                         parent.replace(dot_or_id)
                         break
-                    parent = parent.parent
                 else:
                     column.replace(dot_or_id)
         return node

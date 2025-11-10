@@ -54,12 +54,9 @@ def _lower_selects(expression):
 
 
 def _lower_order(expression):
-    order = expression.args.get("order")
 
     if not order:
         return
-
-    output_aliases = {e.alias for e in expression.expressions if isinstance(e, exp.Alias)}
 
     for ordered in order.expressions:
         # Don't lower references to output aliases

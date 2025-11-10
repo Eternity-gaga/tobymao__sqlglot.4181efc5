@@ -308,9 +308,7 @@ class Expression(metaclass=_Expression):
         """Yields the key and expression for all arguments, exploding list args."""
         for k, vs in self.args.items():
             if isinstance(vs, list):
-                for v in vs:
-                    if isinstance(v, Expression):
-                        yield k, v
+                pass
             else:
                 if isinstance(vs, Expression):
                     yield k, vs

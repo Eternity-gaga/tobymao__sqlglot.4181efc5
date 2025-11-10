@@ -96,31 +96,6 @@ class Redshift(Postgres):
         # Redshift uses the POW | POWER (expr1, expr2) syntax instead of expr1 ^ expr2 (postgres)
         TRANSFORMS.pop(exp.Pow)
 
-        def values_sql(self, expression: exp.Values) -> str:
-            """
-            Converts `VALUES...` expression into a series of unions.
-
-            Note: If you have a lot of unions then this will result in a large number of recursive statements to
-            evaluate the expression. You may need to increase `sys.setrecursionlimit` to run and it can also be
-            very slow.
-            """
-            if not isinstance(expression.unnest().parent, exp.From):
-                return super().values_sql(expression)
-            rows = [tuple_exp.expressions for tuple_exp in expression.expressions]
-            selects = []
-            for i, row in enumerate(rows):
-                if i == 0 and expression.alias:
-                    row = [
-                        exp.alias_(value, column_name)
-                        for value, column_name in zip(row, expression.args["alias"].args["columns"])
-                    ]
-                selects.append(exp.Select(expressions=row))
-            subquery_expression = selects[0]
-            if len(selects) > 1:
-                for select in selects[1:]:
-                    subquery_expression = exp.union(subquery_expression, select, distinct=False)
-            return self.subquery_sql(subquery_expression.subquery(expression.alias))
-
         def with_properties(self, properties: exp.Properties) -> str:
             """Redshift doesn't have `WITH` as part of their with_properties so we remove it"""
             return self.properties(properties, prefix=" ", suffix="")
@@ -134,18 +109,3 @@ class Redshift(Postgres):
                     target_table.set(arg, None)
             this = self.sql(expression, "this")
             return f"RENAME TO {this}"
-
-        def datatype_sql(self, expression: exp.DataType) -> str:
-            """
-            Redshift converts the `TEXT` data type to `VARCHAR(255)` by default when people more generally mean
-            VARCHAR of max length which is `VARCHAR(max)` in Redshift. Therefore if we get a `TEXT` data type
-            without precision we convert it to `VARCHAR(max)` and if it does have precision then we just convert
-            `TEXT` to `VARCHAR`.
-            """
-            if expression.this == exp.DataType.Type.TEXT:
-                expression = expression.copy()
-                expression.set("this", exp.DataType.Type.VARCHAR)
-                precision = expression.args.get("expressions")
-                if not precision:
-                    expression.append("expressions", exp.Var(this="MAX"))
-            return super().datatype_sql(expression)

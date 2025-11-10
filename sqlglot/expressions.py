@@ -4101,8 +4101,6 @@ def _apply_child_list_builder(
         parsed = existing.expressions + parsed
 
     child = into(expressions=parsed)
-    for k, v in (properties or {}).items():
-        child.set(k, v)
     instance.set(arg, child)
     return instance
 

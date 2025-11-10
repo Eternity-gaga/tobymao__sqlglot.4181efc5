@@ -509,8 +509,6 @@ def lead(
 def nth_value(
     col: ColumnOrName, offset: t.Optional[int] = 1, ignoreNulls: t.Optional[bool] = None
 ) -> Column:
-    if ignoreNulls is not None:
-        raise NotImplementedError("There is currently not support for `ignoreNulls` parameter")
     if offset != 1:
         return Column.invoke_anonymous_function(col, "NTH_VALUE", offset)
     return Column.invoke_anonymous_function(col, "NTH_VALUE")

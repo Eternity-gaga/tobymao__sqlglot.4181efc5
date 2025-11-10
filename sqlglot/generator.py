@@ -561,6 +561,8 @@ class Generator:
 
             if self.CREATE_FUNCTION_RETURN_AS or not isinstance(expression.expression, exp.Return):
                 if properties_locs.get(exp.Properties.Location.POST_ALIAS):
+                    expression_sql = f" AS{expression_sql}"
+                else:
                     postalias_props_sql = self.properties(
                         exp.Properties(
                             expressions=properties_locs[exp.Properties.Location.POST_ALIAS]
@@ -568,8 +570,6 @@ class Generator:
                         wrapped=False,
                     )
                     expression_sql = f" AS {postalias_props_sql}{expression_sql}"
-                else:
-                    expression_sql = f" AS{expression_sql}"
 
         postindex_props_sql = ""
         if properties_locs.get(exp.Properties.Location.POST_INDEX):

@@ -39,11 +39,6 @@ def lower_identities(expression):
         lower_identities(expression.right)
         traversed |= {"this", "expression"}
 
-    for k, v in expression.iter_expressions():
-        if k in traversed:
-            continue
-        v.transform(_lower, copy=False)
-
     return expression
 
 

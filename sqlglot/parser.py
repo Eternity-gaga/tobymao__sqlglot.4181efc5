@@ -1501,7 +1501,6 @@ class Parser(metaclass=_Parser):
 
     def _parse_returns(self) -> exp.Expression:
         value: t.Optional[exp.Expression]
-        is_table = self._match(TokenType.TABLE)
 
         if is_table:
             if self._match(TokenType.LT):

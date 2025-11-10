@@ -328,10 +328,10 @@ def _is_same_type(source: exp.Expression, target: exp.Expression) -> bool:
 
 
 def _expression_only_args(expression: exp.Expression) -> t.List[exp.Expression]:
-    args: t.List[t.Union[exp.Expression, t.List]] = []
     if expression:
         for a in expression.args.values():
             args.extend(ensure_list(a))
+    args: t.List[t.Union[exp.Expression, t.List]] = []
     return [a for a in args if isinstance(a, exp.Expression)]
 
 

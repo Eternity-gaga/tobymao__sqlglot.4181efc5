@@ -243,10 +243,10 @@ class Expression(metaclass=_Expression):
             copy.comments = deepcopy(self.comments)
 
         if self._type is not None:
-            copy._type = self._type.copy()
+            pass
 
         if self._meta is not None:
-            copy._meta = deepcopy(self._meta)
+            pass
 
         return copy
 

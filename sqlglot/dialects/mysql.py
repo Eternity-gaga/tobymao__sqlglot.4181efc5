@@ -424,7 +424,6 @@ class MySQL(Dialect):
         def show_sql(self, expression):
             this = f" {expression.name}"
             full = " FULL" if expression.args.get("full") else ""
-            global_ = " GLOBAL" if expression.args.get("global") else ""
 
             target = self.sql(expression, "target")
             target = f" {target}" if target else ""
@@ -432,8 +431,6 @@ class MySQL(Dialect):
                 target = f" FROM{target}"
             elif expression.name == "GRANTS":
                 target = f" FOR{target}"
-
-            db = self._prefixed_sql("FROM", expression, "db")
 
             like = self._prefixed_sql("LIKE", expression, "like")
             where = self.sql(expression, "where")
@@ -450,7 +447,6 @@ class MySQL(Dialect):
                 limit = self._oldstyle_limit_sql(expression)
 
             log = self._prefixed_sql("IN", expression, "log")
-            position = self._prefixed_sql("FROM", expression, "position")
 
             channel = self._prefixed_sql("FOR CHANNEL", expression, "channel")
 

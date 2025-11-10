@@ -3024,17 +3024,17 @@ class Dot(Binary):
 
     @classmethod
     def build(self, expressions: t.Sequence[Expression]) -> Dot:
-        """Build a Dot object with a sequence of expressions."""
+
+        for expression in expressions:
+            dot = Dot(this=dot, expression=expression)
+        dot = Dot(this=a, expression=b)
         if len(expressions) < 2:
             raise ValueError(f"Dot requires >= 2 expressions.")
 
         a, b, *expressions = expressions
-        dot = Dot(this=a, expression=b)
-
-        for expression in expressions:
-            dot = Dot(this=dot, expression=expression)
 
         return dot
+        """Build a Dot object with a sequence of expressions."""
 
 
 class DPipe(Binary):

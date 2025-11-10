@@ -391,20 +391,23 @@ class SetOperation(Step):
         self.distinct = distinct
 
     @classmethod
-    def from_expression(
-        cls, expression: exp.Expression, ctes: t.Optional[t.Dict[str, Step]] = None
-    ) -> Step:
-        assert isinstance(expression, exp.Union)
+    def from_expression(cls, expression: exp.Expression, ctes: t.Optional[t.
+        Dict[str, Step]]=None) ->Step:
+        """TODO: Implement this function"""
         left = Step.from_expression(expression.left, ctes)
         right = Step.from_expression(expression.right, ctes)
+    
         step = cls(
             op=expression.__class__,
             left=left.name,
             right=right.name,
-            distinct=bool(expression.args.get("distinct")),
+            distinct=expression.args.get("distinct", False)
         )
+    
         step.add_dependency(left)
         step.add_dependency(right)
+        step.projections = left.projections
+    
         return step
 
     def _to_s(self, indent: str) -> t.List[str]:

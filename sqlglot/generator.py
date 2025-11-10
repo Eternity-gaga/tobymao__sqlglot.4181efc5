@@ -1102,13 +1102,7 @@ class Generator:
         return f"{self.seg('FROM')} {expressions}"
 
     def group_sql(self, expression: exp.Group) -> str:
-        group_by = self.op_expressions("GROUP BY", expression)
         grouping_sets = self.expressions(expression, key="grouping_sets", indent=False)
-        grouping_sets = (
-            f"{self.seg('GROUPING SETS')} {self.wrap(grouping_sets)}" if grouping_sets else ""
-        )
-
-        cube = expression.args.get("cube", [])
         if seq_get(cube, 0) is True:
             return f"{group_by}{self.seg('WITH CUBE')}"
         else:
@@ -1120,7 +1114,6 @@ class Generator:
             return f"{group_by}{self.seg('WITH ROLLUP')}"
         else:
             rollup_sql = self.expressions(expression, key="rollup", indent=False)
-            rollup_sql = f"{self.seg('ROLLUP')} {self.wrap(rollup_sql)}" if rollup_sql else ""
 
         groupings = csv(grouping_sets, cube_sql, rollup_sql, sep=",")
 

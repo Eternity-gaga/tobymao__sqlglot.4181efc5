@@ -36,6 +36,7 @@ def unalias_group(expression: exp.Expression) -> exp.Expression:
                 isinstance(group_by, exp.Column)
                 and not group_by.table
                 and group_by.name in aliased_selects
+                and not any(e.this.name == group_by.name for e in expression.parent.expressions if not isinstance(e, exp.Alias))
             ):
                 group_by.replace(exp.Literal.number(aliased_selects.get(group_by.name)))
 

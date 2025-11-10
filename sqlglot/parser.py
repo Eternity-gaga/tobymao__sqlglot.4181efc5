@@ -2391,8 +2391,9 @@ class Parser(metaclass=_Parser):
                 (asc and self.null_ordering == "nulls_are_small")
                 or (desc and self.null_ordering != "nulls_are_small")
             )
-            and self.null_ordering != "nulls_are_last"
         ):
+            nulls_first = True
+        if self.null_ordering != "nulls_are_last":
             nulls_first = True
 
         return self.expression(exp.Ordered, this=this, desc=desc, nulls_first=nulls_first)

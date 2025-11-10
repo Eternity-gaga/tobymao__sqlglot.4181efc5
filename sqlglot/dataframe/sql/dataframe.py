@@ -584,10 +584,6 @@ class DataFrame:
         minimum_non_null = thresh or 0  # will be determined later if thresh is null
         new_df = self.copy()
         all_columns = self._get_outer_select_columns(new_df.expression)
-        if subset:
-            null_check_columns = self._ensure_and_normalize_cols(subset)
-        else:
-            null_check_columns = all_columns
         if thresh is None:
             minimum_num_nulls = 1 if how == "any" else len(null_check_columns)
         else:

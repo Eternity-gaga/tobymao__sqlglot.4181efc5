@@ -261,6 +261,10 @@ class TypeAnnotator:
                     if not isinstance(source, Scope):
                         continue
                     if isinstance(source.expression, exp.UDTF):
+                        selects[name] = {
+                            select.alias_or_name: select for select in source.expression.selects
+                        }
+                    else:
                         values = []
 
                         if isinstance(source.expression, exp.Lateral):
@@ -279,10 +283,6 @@ class TypeAnnotator:
                                 values,
                             )
                         }
-                    else:
-                        selects[name] = {
-                            select.alias_or_name: select for select in source.expression.selects
-                        }
                 # First annotate the current scope's column references
                 for col in scope.columns:
                     if not col.table:
@@ -295,7 +295,7 @@ class TypeAnnotator:
                         col.type = selects[col.table][col.name].type
                 # Then (possibly) annotate the remaining expressions in the scope
                 self._maybe_annotate(scope.expression)
-        return self._maybe_annotate(expression)  # This takes care of non-traversable expressions
+        return self._maybe_annotate(expression)
 
     def _maybe_annotate(self, expression):
         if expression.type:

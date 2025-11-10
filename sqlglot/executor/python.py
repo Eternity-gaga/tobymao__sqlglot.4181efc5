@@ -136,25 +136,16 @@ class PythonExecutor:
         return context, iter(table)
 
     def scan_csv(self, step):
-        alias = step.source.alias
-        source = step.source.this
-
-        with csv_reader(source) as reader:
+        """Read data from a CSV file specified in the query"""
+        read_csv = step.source.this
+        file_path = read_csv.this.name
+        with csv_reader(file_path) as reader:
             columns = next(reader)
             table = Table(columns)
-            context = self.context({alias: table})
-            yield context
-            types = []
-
             for row in reader:
-                if not types:
-                    for v in row:
-                        try:
-                            types.append(type(ast.literal_eval(v)))
-                        except (ValueError, SyntaxError):
-                            types.append(str)
-                context.set_row(tuple(t(v) for t, v in zip(types, row)))
-                yield context.table.reader
+                table.append(row)
+            yield self.context({step.name: table})
+            yield from table
 
     def join(self, step, context):
         source = step.name

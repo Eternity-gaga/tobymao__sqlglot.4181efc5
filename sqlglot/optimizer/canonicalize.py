@@ -80,11 +80,9 @@ def _coerce_date(a: exp.Expression, b: exp.Expression) -> None:
             _replace_cast(b, "date")
 
 
-def _replace_cast(node: exp.Expression, to: str) -> None:
-    data_type = exp.DataType.build(to)
-    cast = exp.Cast(this=node.copy(), to=data_type)
-    cast.type = data_type
-    node.replace(cast)
+def _replace_cast(node: exp.Expression, to: str) ->None:
+    """TODO: Implement this function"""
+    node.replace(exp.Cast(this=node.copy(), to=exp.DataType(this=to)))
 
 
 def _replace_int_predicate(expression: exp.Expression) -> None:

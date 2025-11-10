@@ -212,61 +212,43 @@ class Generator:
         "_cache",
     )
 
-    def __init__(
-        self,
-        time_mapping=None,
-        time_trie=None,
-        pretty=None,
-        quote_start=None,
-        quote_end=None,
-        identifier_start=None,
-        identifier_end=None,
-        identify=False,
-        normalize=False,
-        string_escape=None,
-        identifier_escape=None,
-        pad=2,
-        indent=2,
-        index_offset=0,
-        unnest_column_only=False,
-        alias_post_tablesample=False,
-        normalize_functions="upper",
-        unsupported_level=ErrorLevel.WARN,
-        null_ordering=None,
-        max_unsupported=3,
-        leading_comma=False,
-        max_text_width=80,
-        comments=True,
-    ):
-        import sqlglot
-
+    def __init__(self, time_mapping=None, time_trie=None, pretty=None,
+        quote_start=None, quote_end=None, identifier_start=None, identifier_end
+        =None, identify=False, normalize=False, string_escape=None,
+        identifier_escape=None, pad=2, indent=2, index_offset=0,
+        unnest_column_only=False, alias_post_tablesample=False,
+        normalize_functions='upper', unsupported_level=ErrorLevel.WARN,
+        null_ordering=None, max_unsupported=3, leading_comma=False,
+        max_text_width=80, comments=True):
         self.time_mapping = time_mapping or {}
         self.time_trie = time_trie
-        self.pretty = pretty if pretty is not None else sqlglot.pretty
+        self.pretty = pretty or False
         self.quote_start = quote_start or "'"
         self.quote_end = quote_end or "'"
         self.identifier_start = identifier_start or '"'
         self.identifier_end = identifier_end or '"'
         self.identify = identify
-        self.normalize = normalize
+        self.normalize = normalize or False
         self.string_escape = string_escape or "'"
         self.identifier_escape = identifier_escape or '"'
         self.pad = pad
+        self._indent = indent
         self.index_offset = index_offset
-        self.unnest_column_only = unnest_column_only
-        self.alias_post_tablesample = alias_post_tablesample
+        self.unnest_column_only = unnest_column_only or False
+        self.alias_post_tablesample = alias_post_tablesample or False
         self.normalize_functions = normalize_functions
         self.unsupported_level = unsupported_level
-        self.unsupported_messages = []
+        self.null_ordering = null_ordering or "nulls_are_small"
         self.max_unsupported = max_unsupported
-        self.null_ordering = null_ordering
-        self._indent = indent
-        self._escaped_quote_end = self.string_escape + self.quote_end
-        self._escaped_identifier_end = self.identifier_escape + self.identifier_end
-        self._leading_comma = leading_comma
+        self._leading_comma = leading_comma or False
         self._max_text_width = max_text_width
         self._comments = comments
         self._cache = None
+
+        # Precompute escaped versions of quote characters
+        self._escaped_quote_end = self.quote_end * 2
+        self._escaped_identifier_end = self.identifier_end * 2
+        self.unsupported_messages = []
 
     def generate(
         self,

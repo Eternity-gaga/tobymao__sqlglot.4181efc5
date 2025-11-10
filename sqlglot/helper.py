@@ -196,26 +196,26 @@ def tsort(dag: t.Dict[T, t.List[T]]) -> t.List[T]:
     Returns:
         A list that contains all of the graph's nodes in topological order.
     """
-    result = []
 
-    def visit(node: T, visited: t.Set[T]) -> None:
-        if node in result:
-            return
-        if node in visited:
-            raise ValueError("Cycle error")
-
-        visited.add(node)
-
-        for dep in dag.get(node, []):
-            visit(dep, visited)
-
-        visited.remove(node)
-        result.append(node)
+    return result
 
     for node in dag:
         visit(node, set())
+    result = []
 
-    return result
+    def visit(node: T, visited: t.Set[T]) -> None:
+
+        for dep in dag.get(node, []):
+            visit(dep, visited)
+        if node in result:
+            return
+
+        visited.remove(node)
+        if node in visited:
+            raise ValueError("Cycle error")
+        result.append(node)
+
+        visited.add(node)
 
 
 def open_file(file_name: str) -> t.TextIO:

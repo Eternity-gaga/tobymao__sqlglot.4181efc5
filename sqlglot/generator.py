@@ -1887,14 +1887,14 @@ class Generator:
 
     def function_fallback_sql(self, expression: exp.Func) -> str:
         args = []
+
+        return self.func(expression.sql_name(), *args)
         for arg_value in expression.args.values():
             if isinstance(arg_value, list):
                 for value in arg_value:
                     args.append(value)
             else:
                 args.append(arg_value)
-
-        return self.func(expression.sql_name(), *args)
 
     def func(self, name: str, *args: t.Optional[exp.Expression | str]) -> str:
         return f"{self.normalize_func(name)}({self.format_args(*args)})"

@@ -19,9 +19,14 @@ def _create_sql(self, e):
 
 
 def _map_sql(self, expression):
-    keys = self.sql(expression.args["keys"])
-    values = self.sql(expression.args["values"])
-    return f"MAP_FROM_ARRAYS({keys}, {values})"
+    """Convert a map expression into Spark SQL syntax."""
+    keys = expression.args.get("keys")
+    values = expression.args.get("values")
+    if keys and values:
+        key_sql = self.sql(keys)
+        value_sql = self.sql(values)
+        return f"MAP({key_sql}, {value_sql})"
+    return "MAP()"
 
 
 def _str_to_date(self, expression):

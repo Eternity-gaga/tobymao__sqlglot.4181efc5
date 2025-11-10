@@ -4334,11 +4334,6 @@ def update(
             for k, v in properties.items()
         ],
     )
-    if from_:
-        update_expr.set(
-            "from",
-            maybe_parse(from_, into=From, dialect=dialect, prefix="FROM", **opts),
-        )
     if isinstance(where, Condition):
         where = Where(this=where)
     if where:

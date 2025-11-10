@@ -3078,17 +3078,44 @@ class Parser(metaclass=_Parser):
 
         return self.expression(exp.Constraint, this=this, expressions=expressions)
 
-    def _parse_unnamed_constraint(
-        self, constraints: t.Optional[t.Collection[str]] = None
-    ) -> t.Optional[exp.Expression]:
-        if not self._match_texts(constraints or self.CONSTRAINT_PARSERS):
+    def _parse_unnamed_constraint(self, constraints: t.Optional[t.Collection[
+        str]]=None) ->t.Optional[exp.Expression]:
+        """Parse an unnamed constraint in a SQL statement.
+    
+        Args:
+            constraints: Optional collection of constraint types to check for.
+                If None, uses default SCHEMA_UNNAMED_CONSTRAINTS.
+    
+        Returns:
+            The parsed constraint expression or None if no constraint found.
+        """
+        if constraints is None:
+            constraints = self.SCHEMA_UNNAMED_CONSTRAINTS
+
+        if not self._curr:
             return None
 
-        constraint = self._prev.text.upper()
-        if constraint not in self.CONSTRAINT_PARSERS:
-            self.raise_error(f"No parser found for schema constraint {constraint}.")
+        text = self._curr.text.upper()
+        if text not in constraints:
+            return None
 
-        return self.CONSTRAINT_PARSERS[constraint](self)
+        self._advance()
+
+        if text == "CHECK":
+            return self.expression(
+                exp.CheckColumnConstraint,
+                this=self._parse_wrapped(self._parse_conjunction)
+            )
+        elif text == "FOREIGN KEY":
+            return self._parse_foreign_key()
+        elif text == "PRIMARY KEY":
+            return self._parse_primary_key()
+        elif text == "UNIQUE":
+            return self._parse_unique()
+        elif text == "LIKE":
+            return self._parse_create_like()
+
+        return None
 
     def _parse_unique(self) -> exp.Expression:
         if not self._match(TokenType.L_PAREN, advance=False):

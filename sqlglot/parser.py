@@ -35,7 +35,7 @@ def binary_range_parser(
     expr_type: t.Type[exp.Expression],
 ) -> t.Callable[[Parser, t.Optional[exp.Expression]], t.Optional[exp.Expression]]:
     return lambda self, this: self._parse_escape(
-        self.expression(expr_type, this=this, expression=self._parse_bitwise())
+        self.expression(expr_type, this=this, expression=self._parse_bitwise)
     )
 
 

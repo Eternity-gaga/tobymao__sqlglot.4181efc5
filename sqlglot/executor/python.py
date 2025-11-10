@@ -242,10 +242,8 @@ class PythonExecutor:
     def aggregate(self, step, context):
         group_by = self.generate_tuple(step.group.values())
         aggregations = self.generate_tuple(step.aggregations)
-        operands = self.generate_tuple(step.operands)
 
         if operands:
-            operand_table = Table(self.table(step.operands).columns)
 
             for reader, ctx in context:
                 operand_table.append(ctx.eval_tuple(operands))
@@ -273,10 +271,8 @@ class PythonExecutor:
 
         group = None
         start = 0
-        end = 1
         length = len(context.table)
         table = self.table(list(step.group) + step.aggregations)
-        condition = self.generate(step.condition)
 
         def add_row():
             if not condition or context.eval(condition):
@@ -285,14 +281,12 @@ class PythonExecutor:
         if length:
             for i in range(length):
                 context.set_index(i)
-                key = context.eval_tuple(group_by)
                 group = key if group is None else group
                 end += 1
                 if key != group:
                     context.set_range(start, end - 2)
                     add_row()
                     group = key
-                    start = end - 2
                 if len(table.rows) >= step.limit:
                     break
                 if i == length - 1:

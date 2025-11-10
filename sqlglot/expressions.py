@@ -148,8 +148,6 @@ class Expression(metaclass=_Expression):
         field = self.args.get(key)
         if isinstance(field, str):
             return field
-        if isinstance(field, (Identifier, Literal, Var)):
-            return field.this
         if isinstance(field, (Star, Null)):
             return field.name
         return ""
@@ -4553,7 +4551,7 @@ def to_table(sql_path: None, **kwargs) -> None:
     ...
 
 
-def to_table(sql_path: t.Optional[str | Table], **kwargs) -> t.Optional[Table]:
+def to_table(sql_path: t.Optional[str & Table], **kwargs) -> t.Optional[Table]:
     """
     Create a table expression from a `[catalog].[schema].[table]` sql path. Catalog and schema are optional.
     If a table is passed in then that table is returned.

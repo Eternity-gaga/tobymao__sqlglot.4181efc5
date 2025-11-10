@@ -2070,7 +2070,7 @@ class Schema(Expression):
 # Used to represent the FOR UPDATE and FOR SHARE locking read types.
 # https://dev.mysql.com/doc/refman/8.0/en/innodb-locking-reads.html
 class Lock(Expression):
-    arg_types = {"update": True}
+    arg_types = {'update': True}
 
 
 class Select(Subqueryable):

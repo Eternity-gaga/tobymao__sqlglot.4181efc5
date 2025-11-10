@@ -180,7 +180,10 @@ def sqloxide_parse(sql):
 
 
 def sqlfluff_parse(sql):
-    sqlfluff.parse(sql)
+    try:
+        sqlfluff.parse(sql)
+    except:
+        pass
 
 
 def border(columns):

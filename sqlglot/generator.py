@@ -423,7 +423,7 @@ class Generator:
         else:
             raise ValueError(f"Expected an Expression. Received {type(expression)}: {expression}")
 
-        sql = self.maybe_comment(sql, expression) if self._comments and comment else sql
+        sql = self.maybe_comment(sql, expression) if comment and self._comments else sql
 
         if self._cache is not None:
             self._cache[expression_id] = sql

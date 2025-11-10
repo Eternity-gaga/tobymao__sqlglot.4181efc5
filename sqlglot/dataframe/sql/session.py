@@ -32,7 +32,8 @@ class SparkSession:
         return self
 
     @property
-    def read(self) -> DataFrameReader:
+    def read(self) ->DataFrameReader:
+        """Returns a DataFrameReader that can be used to read data in as a DataFrame"""
         return DataFrameReader(self)
 
     def table(self, tableName: str) -> DataFrame:

@@ -126,14 +126,14 @@ class Redshift(Postgres):
             return self.properties(properties, prefix=" ", suffix="")
 
         def renametable_sql(self, expression: exp.RenameTable) -> str:
-            """Redshift only supports defining the table name itself (not the db) when renaming tables"""
             expression = expression.copy()
-            target_table = expression.this
             for arg in target_table.args:
                 if arg != "this":
                     target_table.set(arg, None)
-            this = self.sql(expression, "this")
             return f"RENAME TO {this}"
+            """Redshift only supports defining the table name itself (not the db) when renaming tables"""
+            target_table = expression.this
+            this = self.sql(expression, "this")
 
         def datatype_sql(self, expression: exp.DataType) -> str:
             """

@@ -2356,7 +2356,7 @@ class Parser(metaclass=_Parser):
     def _parse_qualify(self) -> t.Optional[exp.Expression]:
         if not self._match(TokenType.QUALIFY):
             return None
-        return self.expression(exp.Qualify, this=self._parse_conjunction())
+        return self.expression(exp.Qualify, this=self._parse_bitwise_and())
 
     def _parse_order(
         self, this: t.Optional[exp.Expression] = None, skip_order_token: bool = False

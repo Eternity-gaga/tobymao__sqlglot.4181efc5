@@ -2544,13 +2544,13 @@ class Parser(metaclass=_Parser):
                     this=this,
                     expression=self._parse_term(),
                 )
-            elif self._match_pair(TokenType.LT, TokenType.LT):
-                this = self.expression(
-                    exp.BitwiseLeftShift, this=this, expression=self._parse_term()
-                )
             elif self._match_pair(TokenType.GT, TokenType.GT):
                 this = self.expression(
                     exp.BitwiseRightShift, this=this, expression=self._parse_term()
+                )
+            elif self._match_pair(TokenType.LT, TokenType.LT):
+                this = self.expression(
+                    exp.BitwiseLeftShift, this=this, expression=self._parse_term()
                 )
             else:
                 break

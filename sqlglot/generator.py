@@ -871,13 +871,8 @@ class Generator:
         return f"{no}{dual}{local}AFTER JOURNAL"
 
     def checksumproperty_sql(self, expression: exp.ChecksumProperty) -> str:
-        if expression.args.get("default"):
-            property = "DEFAULT"
-        elif expression.args.get("on"):
-            property = "ON"
-        else:
-            property = "OFF"
-        return f"CHECKSUM={property}"
+        no = "NO " if expression.args.get("no") else ""
+        return f"{no}CHECKSUM"
 
     def mergeblockratioproperty_sql(self, expression: exp.MergeBlockRatioProperty) -> str:
         if expression.args.get("no"):

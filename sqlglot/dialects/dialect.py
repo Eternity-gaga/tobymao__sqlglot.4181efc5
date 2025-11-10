@@ -45,12 +45,6 @@ class _Dialect(type):
     def __getitem__(cls, key: str) -> t.Type[Dialect]:
         return cls.classes[key]
 
-    @classmethod
-    def get(
-        cls, key: str, default: t.Optional[t.Type[Dialect]] = None
-    ) -> t.Optional[t.Type[Dialect]]:
-        return cls.classes.get(key, default)
-
     def __new__(cls, clsname, bases, attrs):
         klass = super().__new__(cls, clsname, bases, attrs)
         enum = Dialects.__members__.get(clsname.upper())

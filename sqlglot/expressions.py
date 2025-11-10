@@ -4987,10 +4987,7 @@ def replace_placeholders(expression, *args, **kwargs):
                 if new_name:
                     return to_identifier(new_name)
             else:
-                try:
-                    return to_identifier(next(args))
-                except StopIteration:
-                    pass
+                pass
         return node
 
     return expression.transform(_replace_placeholders, iter(args), **kwargs)

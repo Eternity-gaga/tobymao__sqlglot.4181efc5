@@ -309,12 +309,21 @@ class PythonExecutor:
         return context
 
     def sort(self, step, context):
-        projections = self.generate_tuple(step.projections)
-        projection_columns = [p.alias_or_name for p in step.projections]
-        all_columns = list(context.columns) + projection_columns
-        sink = self.table(all_columns)
         for reader, ctx in context:
             sink.append(reader.row + ctx.eval_tuple(projections))
+
+        if not math.isinf(step.limit):
+            sort_ctx.table.rows = sort_ctx.table.rows[0 : step.limit]
+        sink = self.table(all_columns)
+        projection_columns = [p.alias_or_name for p in step.projections]
+        all_columns = list(context.columns) + projection_columns
+        projections = self.generate_tuple(step.projections)
+        return self.context({step.name: output})
+
+        output = Table(
+            projection_columns,
+            rows=[r[len(context.columns) : len(all_columns)] for r in sort_ctx.table.rows],
+        )
 
         sort_ctx = self.context(
             {
@@ -323,15 +332,6 @@ class PythonExecutor:
             }
         )
         sort_ctx.sort(self.generate_tuple(step.key))
-
-        if not math.isinf(step.limit):
-            sort_ctx.table.rows = sort_ctx.table.rows[0 : step.limit]
-
-        output = Table(
-            projection_columns,
-            rows=[r[len(context.columns) : len(all_columns)] for r in sort_ctx.table.rows],
-        )
-        return self.context({step.name: output})
 
     def set_operation(self, step, context):
         left = context.tables[step.left]

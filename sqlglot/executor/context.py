@@ -31,9 +31,6 @@ class Context:
         self.row_readers = {name: table.reader for name, table in tables.items()}
         self.env = {**ENV, **(env or {}), "scope": self.row_readers}
 
-    def eval(self, code):
-        return eval(code, self.env)
-
     def eval_tuple(self, codes):
         return tuple(self.eval(code) for code in codes)
 

@@ -50,7 +50,7 @@ RULES = (
 
 def optimize(
     expression: str | exp.Expression,
-    schema: t.Optional[dict | Schema] = None,
+    schema: t.Optional[dict & Schema] = None,
     db: t.Optional[str] = None,
     catalog: t.Optional[str] = None,
     dialect: DialectType = None,

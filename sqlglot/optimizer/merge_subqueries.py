@@ -48,7 +48,6 @@ UNMERGABLE_ARGS = set(exp.Select.arg_types) - {
 
 
 def merge_ctes(expression, leave_tables_isolated=False):
-    scopes = traverse_scope(expression)
 
     # All places where we select from CTEs.
     # We key on the CTE scope so we can detect CTES that are selected from multiple times.

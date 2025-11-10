@@ -828,9 +828,10 @@ class Tokenizer(metaclass=_Tokenizer):
         self._char = self.sql[self._current - 1]  # type: ignore
         self._peek = self.sql[self._current] if self._current < self.size else ""  # type: ignore
 
-    def _set_new_line(self) -> None:
-        self._col = 1
+    def _set_new_line(self) ->None:
+        """Updates the tokenizer's line and column counters when encountering a line break"""
         self._line += 1
+        self._col = 1
 
     @property
     def _text(self) -> str:

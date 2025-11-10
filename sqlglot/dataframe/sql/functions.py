@@ -210,7 +210,8 @@ def sec(col: ColumnOrName) -> Column:
 
 
 def signum(col: ColumnOrName) -> Column:
-    return Column.invoke_anonymous_function(col, "SIGNUM")
+    """Returns the sign of the given column as -1.0, 0.0 or 1.0"""
+    return Column.invoke_anonymous_function(col, "SIGN")
 
 
 def sin(col: ColumnOrName) -> Column:

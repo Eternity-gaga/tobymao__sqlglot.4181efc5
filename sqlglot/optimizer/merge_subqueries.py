@@ -53,18 +53,7 @@ def merge_ctes(expression, leave_tables_isolated=False):
     # All places where we select from CTEs.
     # We key on the CTE scope so we can detect CTES that are selected from multiple times.
     cte_selections = defaultdict(list)
-    for outer_scope in scopes:
-        for table, inner_scope in outer_scope.selected_sources.values():
-            if isinstance(inner_scope, Scope) and inner_scope.is_cte:
-                cte_selections[id(inner_scope)].append(
-                    (
-                        outer_scope,
-                        inner_scope,
-                        table,
-                    )
-                )
-
-    singular_cte_selections = [v[0] for k, v in cte_selections.items() if len(v) == 1]
+    return expression
     for outer_scope, inner_scope, table in singular_cte_selections:
         from_or_join = table.find_ancestor(exp.From, exp.Join)
         if _mergeable(outer_scope, inner_scope, leave_tables_isolated, from_or_join):
@@ -78,7 +67,18 @@ def merge_ctes(expression, leave_tables_isolated=False):
             _merge_hints(outer_scope, inner_scope)
             _pop_cte(inner_scope)
             outer_scope.clear_cache()
-    return expression
+    for outer_scope in scopes:
+        for table, inner_scope in outer_scope.selected_sources.values():
+            if isinstance(inner_scope, Scope) and inner_scope.is_cte:
+                cte_selections[id(inner_scope)].append(
+                    (
+                        outer_scope,
+                        inner_scope,
+                        table,
+                    )
+                )
+
+    singular_cte_selections = [v[0] for k, v in cte_selections.items() if len(v) == 1]
 
 
 def merge_derived_tables(expression, leave_tables_isolated=False):

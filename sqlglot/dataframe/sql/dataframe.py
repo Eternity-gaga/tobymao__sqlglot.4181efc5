@@ -352,8 +352,6 @@ class DataFrame:
 
     @operation(Operation.SELECT)
     def select(self, *cols, **kwargs) -> DataFrame:
-        cols = self._ensure_and_normalize_cols(cols)
-        kwargs["append"] = kwargs.get("append", False)
         if self.expression.args.get("joins"):
             ambiguous_cols = [col for col in cols if not col.column_expression.table]
             if ambiguous_cols:
@@ -378,6 +376,8 @@ class DataFrame:
         return self.copy(
             expression=self.expression.select(*[x.expression for x in cols], **kwargs), **kwargs
         )
+        cols = self._ensure_and_normalize_cols(cols)
+        kwargs["append"] = kwargs.get("append", False)
 
     @operation(Operation.NO_OP)
     def alias(self, name: str, **kwargs) -> DataFrame:

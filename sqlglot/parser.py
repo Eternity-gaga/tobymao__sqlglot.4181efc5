@@ -1093,7 +1093,6 @@ class Parser(metaclass=_Parser):
         elif create_token.token_type in self.DB_CREATABLES:
             table_parts = self._parse_table_parts(schema=True)
 
-            # exp.Properties.Location.POST_NAME
             if self._match(TokenType.COMMA):
                 temp_properties = self._parse_properties(before=True)
                 if properties and temp_properties:
@@ -1103,7 +1102,6 @@ class Parser(metaclass=_Parser):
 
             this = self._parse_schema(this=table_parts)
 
-            # exp.Properties.Location.POST_SCHEMA and POST_WITH
             temp_properties = self._parse_properties()
             if properties and temp_properties:
                 properties.expressions.extend(temp_properties.expressions)
@@ -1112,7 +1110,6 @@ class Parser(metaclass=_Parser):
 
             self._match(TokenType.ALIAS)
 
-            # exp.Properties.Location.POST_ALIAS
             if not (
                 self._match(TokenType.SELECT, advance=False)
                 or self._match(TokenType.WITH, advance=False)
@@ -1127,18 +1124,10 @@ class Parser(metaclass=_Parser):
             expression = self._parse_ddl_select()
 
             if create_token.token_type == TokenType.TABLE:
-                # exp.Properties.Location.POST_EXPRESSION
-                temp_properties = self._parse_properties()
-                if properties and temp_properties:
-                    properties.expressions.extend(temp_properties.expressions)
-                elif temp_properties:
-                    properties = temp_properties
-
                 indexes = []
                 while True:
                     index = self._parse_create_table_index()
 
-                    # exp.Properties.Location.POST_INDEX
                     if self._match(TokenType.PARTITION_BY, advance=False):
                         temp_properties = self._parse_properties()
                         if properties and temp_properties:

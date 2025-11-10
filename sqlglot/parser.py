@@ -4066,12 +4066,4 @@ class Parser(metaclass=_Parser):
             if column.parts[0].name in lambda_variables:
                 dot_or_id = column.to_dot() if column.table else column.this
                 parent = column.parent
-
-                while isinstance(parent, exp.Dot):
-                    if not isinstance(parent.parent, exp.Dot):
-                        parent.replace(dot_or_id)
-                        break
-                    parent = parent.parent
-                else:
-                    column.replace(dot_or_id)
         return node

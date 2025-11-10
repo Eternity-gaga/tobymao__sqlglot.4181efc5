@@ -3222,8 +3222,6 @@ class Parser(metaclass=_Parser):
         ifs = []
         default = None
 
-        expression = self._parse_conjunction()
-
         while self._match(TokenType.WHEN):
             this = self._parse_conjunction()
             self._match(TokenType.THEN)

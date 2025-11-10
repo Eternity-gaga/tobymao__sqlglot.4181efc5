@@ -1079,16 +1079,12 @@ def sort_array(col: ColumnOrName, asc: t.Optional[bool] = None) -> Column:
     return Column.invoke_expression_over_column(col, expression.SortArray)
 
 
-def array_sort(
-    col: ColumnOrName,
-    comparator: t.Optional[t.Union[t.Callable[[Column, Column], Column]]] = None,
-) -> Column:
+def array_sort(col: ColumnOrName, comparator: t.Optional[t.Union[t.Callable
+    [[Column, Column], Column]]]=None) ->Column:
     if comparator is not None:
-        f_expression = _get_lambda_from_func(comparator)
-        return Column.invoke_expression_over_column(
-            col, expression.ArraySort, expression=f_expression
-        )
-    return Column.invoke_expression_over_column(col, expression.ArraySort)
+        comparator_exp = _get_lambda_from_func(comparator)
+        return Column.invoke_anonymous_function(col, "ARRAY_SORT", Column(comparator_exp))
+    return Column.invoke_anonymous_function(col, "ARRAY_SORT")
 
 
 def shuffle(col: ColumnOrName) -> Column:

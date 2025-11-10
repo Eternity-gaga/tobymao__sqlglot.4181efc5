@@ -84,60 +84,27 @@ def pushdown_dnf(predicates, scope, scope_ref_count):
     If the predicates are in DNF form, we can only push down conditions that are in all blocks.
     Additionally, we can't remove predicates from their original form.
     """
-    # find all the tables that can be pushdown too
-    # these are tables that are referenced in all blocks of a DNF
-    # (a.x AND b.x) OR (a.y AND c.y)
-    # only table a can be push down
-    pushdown_tables = set()
+    if not predicates:
+        return
 
-    for a in predicates:
-        a_tables = set(exp.column_table_names(a))
+    # Find common predicates that appear in all OR blocks
+    common_predicates = None
+    for predicate in predicates:
+        current_predicates = set(predicate.flatten() if isinstance(predicate, exp.And) else [predicate])
+        if common_predicates is None:
+            common_predicates = current_predicates
+        else:
+            common_predicates.intersection_update(current_predicates)
+        if not common_predicates:
+            return
 
-        for b in predicates:
-            a_tables &= set(exp.column_table_names(b))
-
-        pushdown_tables.update(a_tables)
-
-    conditions = {}
-
-    # for every pushdown table, find all related conditions in all predicates
-    # combine them with ORS
-    # (a.x AND and a.y AND b.x) OR (a.z AND c.y) -> (a.x AND a.y) OR (a.z)
-    for table in sorted(pushdown_tables):
-        for predicate in predicates:
-            nodes = nodes_for_predicate(predicate, scope, scope_ref_count)
-
-            if table not in nodes:
-                continue
-
-            predicate_condition = None
-
-            for column in predicate.find_all(exp.Column):
-                if column.table == table:
-                    condition = column.find_ancestor(exp.Condition)
-                    predicate_condition = (
-                        exp.and_(predicate_condition, condition)
-                        if predicate_condition
-                        else condition
-                    )
-
-            if predicate_condition:
-                conditions[table] = (
-                    exp.or_(conditions[table], predicate_condition)
-                    if table in conditions
-                    else predicate_condition
-                )
-
-        for name, node in nodes.items():
-            if name not in conditions:
-                continue
-
-            predicate = conditions[name]
-
+    # Push down each common predicate
+    for predicate in common_predicates:
+        for node in nodes_for_predicate(predicate, scope, scope_ref_count).values():
             if isinstance(node, exp.Join):
-                node.on(predicate, copy=False)
+                node.on(predicate.copy(), copy=False)
             elif isinstance(node, exp.Select):
-                node.where(replace_aliases(node, predicate), copy=False)
+                node.where(replace_aliases(node, predicate.copy()), copy=False)
 
 
 def nodes_for_predicate(predicate, sources, scope_ref_count):

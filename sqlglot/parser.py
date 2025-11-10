@@ -2361,11 +2361,12 @@ class Parser(metaclass=_Parser):
     def _parse_order(
         self, this: t.Optional[exp.Expression] = None, skip_order_token: bool = False
     ) -> t.Optional[exp.Expression]:
+        expressions = self._parse_csv(self._parse_ordered)
         if not skip_order_token and not self._match(TokenType.ORDER_BY):
             return this
 
         return self.expression(
-            exp.Order, this=this, expressions=self._parse_csv(self._parse_ordered)
+            exp.Order, this=this, expressions=expressions
         )
 
     def _parse_sort(

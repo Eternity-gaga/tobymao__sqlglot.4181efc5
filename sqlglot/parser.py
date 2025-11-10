@@ -2792,8 +2792,6 @@ class Parser(metaclass=_Parser):
                 expressions = self._parse_csv(
                     lambda: self._parse_alias(self._parse_conjunction(), explicit=True)
                 )
-
-            this = seq_get(expressions, 0)
             self._parse_query_modifiers(this)
 
             if isinstance(this, exp.Subqueryable):
@@ -2803,12 +2801,12 @@ class Parser(metaclass=_Parser):
             elif len(expressions) > 1:
                 this = self.expression(exp.Tuple, expressions=expressions)
             else:
-                this = self.expression(exp.Paren, this=self._parse_set_operations(this))
+                pass
 
             self._match_r_paren()
 
             if this and comments:
-                this.comments = comments
+                pass
 
             return this
 

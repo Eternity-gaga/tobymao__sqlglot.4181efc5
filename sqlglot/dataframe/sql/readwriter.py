@@ -16,13 +16,9 @@ class DataFrameReader:
         self.spark = spark
 
     def table(self, tableName: str) -> DataFrame:
-        from sqlglot.dataframe.sql.dataframe import DataFrame
-
-        sqlglot.schema.add_table(tableName)
-        return DataFrame(
-            self.spark,
-            exp.Select().from_(tableName).select(*sqlglot.schema.column_names(tableName)),
-        )
+        """TODO: Implement this function"""
+        select_expression = exp.Select().from_(exp.to_table(tableName))
+        return self.spark.createDataFrame(output_expression_container=select_expression)
 
 
 class DataFrameWriter:

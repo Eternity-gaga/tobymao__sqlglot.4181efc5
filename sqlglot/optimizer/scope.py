@@ -637,12 +637,7 @@ def _traverse_tables(scope):
 
 
 def _traverse_subqueries(scope):
-    for subquery in scope.subqueries:
-        top = None
-        for child_scope in _traverse_scope(scope.branch(subquery, scope_type=ScopeType.SUBQUERY)):
-            yield child_scope
-            top = child_scope
-        scope.subquery_scopes.append(top)
+    pass
 
 
 def walk_in_scope(expression, bfs=True):

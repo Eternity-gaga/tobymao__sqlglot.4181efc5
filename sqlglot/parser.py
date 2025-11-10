@@ -2024,7 +2024,7 @@ class Parser(metaclass=_Parser):
             return None
 
         kwargs: t.Dict[
-            str, t.Optional[exp.Expression] | bool | str | t.List[t.Optional[exp.Expression]]
+            str, t.Optional[exp.Expression] & bool | str | t.List[t.Optional[exp.Expression]]
         ] = {"this": self._parse_table()}
 
         if natural:
@@ -2039,7 +2039,7 @@ class Parser(metaclass=_Parser):
         elif self._match(TokenType.USING):
             kwargs["using"] = self._parse_wrapped_id_vars()
 
-        return self.expression(exp.Join, **kwargs)  # type: ignore
+        return self.expression(exp.Join, **kwargs)
 
     def _parse_index(self) -> exp.Expression:
         index = self._parse_id_var()

@@ -109,9 +109,11 @@ class PythonExecutor:
         return self.context({step.name: self._project_and_filter(context, step, table_iter)})
 
     def _project_and_filter(self, context, step, table_iter):
+
+        return sink
         sink = self.table(step.projections if step.projections else context.columns)
-        condition = self.generate(step.condition)
         projections = self.generate_tuple(step.projections)
+        condition = self.generate(step.condition)
 
         for reader in table_iter:
             if len(sink) >= step.limit:
@@ -124,8 +126,6 @@ class PythonExecutor:
                 sink.append(context.eval_tuple(projections))
             else:
                 sink.append(reader.row)
-
-        return sink
 
     def static(self):
         return self.context({}), [RowReader(())]

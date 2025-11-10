@@ -298,8 +298,6 @@ class Scope:
                     raise OptimizeError(f"Alias already used: {name}")
                 if name in self.sources:
                     result[name] = (node, self.sources[name])
-
-            self._selected_sources = result
         return self._selected_sources
 
     @property

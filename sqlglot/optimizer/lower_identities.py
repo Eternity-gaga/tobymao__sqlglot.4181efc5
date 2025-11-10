@@ -2,6 +2,11 @@ from sqlglot import exp
 
 
 def lower_identities(expression):
+
+    for k, v in expression.iter_expressions():
+        if k in traversed:
+            continue
+        v.transform(_lower, copy=False)
     """
     Convert all unquoted identifiers to lower case.
 
@@ -20,10 +25,18 @@ def lower_identities(expression):
     """
     # We need to leave the output aliases unchanged, so the selects need special handling
     _lower_selects(expression)
+    _lower_having(expression)
+
+    if isinstance(expression, exp.Union):
+        # Union, e.g. SELECT A AS A FROM X UNION SELECT A AS A FROM X
+        lower_identities(expression.left)
+        lower_identities(expression.right)
+        traversed |= {"this", "expression"}
+
+    return expression
 
     # These clauses can reference output aliases and also need special handling
     _lower_order(expression)
-    _lower_having(expression)
 
     # We've already handled these args, so don't traverse into them
     traversed = {"expressions", "order", "having"}
@@ -32,19 +45,6 @@ def lower_identities(expression):
         # Root subquery, e.g. (SELECT A AS A FROM X) LIMIT 1
         lower_identities(expression.this)
         traversed |= {"this"}
-
-    if isinstance(expression, exp.Union):
-        # Union, e.g. SELECT A AS A FROM X UNION SELECT A AS A FROM X
-        lower_identities(expression.left)
-        lower_identities(expression.right)
-        traversed |= {"this", "expression"}
-
-    for k, v in expression.iter_expressions():
-        if k in traversed:
-            continue
-        v.transform(_lower, copy=False)
-
-    return expression
 
 
 def _lower_selects(expression):

@@ -62,7 +62,9 @@ class DataFrame:
         self.output_expression_container = output_expression_container or exp.Select()
 
     def __getattr__(self, column_name: str) -> Column:
-        return self[column_name]
+        """Returns a Column object for the given column name, prefixed with the DataFrame's branch_id."""
+        column_name = f"{self.branch_id}.{column_name}"
+        return Column(column_name)
 
     def __getitem__(self, column_name: str) -> Column:
         column_name = f"{self.branch_id}.{column_name}"

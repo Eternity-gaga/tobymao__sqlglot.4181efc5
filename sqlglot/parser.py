@@ -1483,7 +1483,7 @@ class Parser(metaclass=_Parser):
                 self.expression(
                     exp.Property,
                     this=this,
-                    value=exp.Var(this=id_var.this.upper()),
+                    value=exp.Var(this=id_var.this),
                 )
             )
         return self.expression(exp.LikeProperty, this=table, expressions=options)

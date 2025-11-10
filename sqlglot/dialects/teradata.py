@@ -94,16 +94,26 @@ class Teradata(Dialect):
 
         # FROM before SET in Teradata UPDATE syntax
         # https://docs.teradata.com/r/Enterprise_IntelliFlex_VMware/Teradata-VantageTM-SQL-Data-Manipulation-Language-17.20/Statement-Syntax/UPDATE/UPDATE-Syntax-Basic-Form-FROM-Clause
-        def _parse_update(self) -> exp.Expression:
+        def _parse_update(self) ->exp.Expression:
+            """TODO: Implement this function"""
+            self._match(TokenType.UPDATE)
+            this = self._parse_table(schema=True)
+    
+            from_ = None
+            if self._match(TokenType.FROM):
+                from_ = self._parse_table(schema=True)
+    
+            self._match(TokenType.SET)
+            expressions = self._parse_csv(self._parse_equality)
+    
+            where = self._parse_where()
+    
             return self.expression(
                 exp.Update,
-                **{  # type: ignore
-                    "this": self._parse_table(alias_tokens=self.UPDATE_ALIAS_TOKENS),
-                    "from": self._parse_from(),
-                    "expressions": self._match(TokenType.SET)
-                    and self._parse_csv(self._parse_equality),
-                    "where": self._parse_where(),
-                },
+                this=this,
+                from_=from_,
+                expressions=expressions,
+                where=where,
             )
 
         def _parse_rangen(self):

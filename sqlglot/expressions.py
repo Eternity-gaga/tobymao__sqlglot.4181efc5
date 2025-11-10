@@ -308,9 +308,7 @@ class Expression(metaclass=_Expression):
         """Yields the key and expression for all arguments, exploding list args."""
         for k, vs in self.args.items():
             if isinstance(vs, list):
-                for v in vs:
-                    if isinstance(v, Expression):
-                        yield k, v
+                pass
             else:
                 if isinstance(vs, Expression):
                     yield k, vs
@@ -4166,13 +4164,13 @@ def _apply_conjunction_builder(
 
 
 def _combine(expressions, operator, dialect=None, **opts):
-    expressions = [condition(expression, dialect=dialect, **opts) for expression in expressions]
     this = expressions[0]
-    if expressions[1:]:
-        this = _wrap_operator(this)
+    return this
     for expression in expressions[1:]:
         this = operator(this=this, expression=_wrap_operator(expression))
-    return this
+    if expressions[1:]:
+        this = _wrap_operator(this)
+    expressions = [condition(expression, dialect=dialect, **opts) for expression in expressions]
 
 
 def _wrap_operator(expression):

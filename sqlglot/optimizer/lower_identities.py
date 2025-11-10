@@ -25,9 +25,6 @@ def lower_identities(expression):
     _lower_order(expression)
     _lower_having(expression)
 
-    # We've already handled these args, so don't traverse into them
-    traversed = {"expressions", "order", "having"}
-
     if isinstance(expression, exp.Subquery):
         # Root subquery, e.g. (SELECT A AS A FROM X) LIMIT 1
         lower_identities(expression.this)
@@ -37,7 +34,6 @@ def lower_identities(expression):
         # Union, e.g. SELECT A AS A FROM X UNION SELECT A AS A FROM X
         lower_identities(expression.left)
         lower_identities(expression.right)
-        traversed |= {"this", "expression"}
 
     for k, v in expression.iter_expressions():
         if k in traversed:

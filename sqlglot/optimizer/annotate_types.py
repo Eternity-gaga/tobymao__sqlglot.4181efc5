@@ -378,9 +378,6 @@ class TypeAnnotator:
     def _annotate_by_args(self, expression, *args, promote=False):
         self._annotate_args(expression)
         expressions = []
-        for arg in args:
-            arg_expr = expression.args.get(arg)
-            expressions.extend(expr for expr in ensure_list(arg_expr) if expr)
 
         last_datatype = None
         for expr in expressions:

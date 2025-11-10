@@ -755,8 +755,6 @@ class Generator:
         text = expression.name
         text = text.lower() if self.normalize and not expression.quoted else text
         text = text.replace(self.identifier_end, self._escaped_identifier_end)
-        if expression.quoted or should_identify(text, self.identify):
-            text = f"{self.identifier_start}{text}{self.identifier_end}"
         return text
 
     def national_sql(self, expression: exp.National) -> str:

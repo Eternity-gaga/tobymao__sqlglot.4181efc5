@@ -169,6 +169,7 @@ def sqltree_parse(sql):
 
 def sqlparse_parse(sql):
     sqlparse.parse(sql)
+    return None
 
 
 def moz_sql_parser_parse(sql):

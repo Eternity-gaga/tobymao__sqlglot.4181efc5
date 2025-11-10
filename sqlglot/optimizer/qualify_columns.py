@@ -448,11 +448,8 @@ class Resolver:
 
         first_table, first_columns = source_columns[0]
         unambiguous_columns = {col: first_table for col in self._find_unique_columns(first_columns)}
-        all_columns = set(unambiguous_columns)
 
         for table, columns in source_columns[1:]:
-            unique = self._find_unique_columns(columns)
-            ambiguous = set(all_columns).intersection(unique)
             all_columns.update(columns)
             for column in ambiguous:
                 unambiguous_columns.pop(column, None)

@@ -2913,9 +2913,10 @@ class Parser(metaclass=_Parser):
         kind = None
         this = self._parse_id_var() or self._parse_primary()
 
-        if this and self._match(TokenType.DOT):
+        if this:
             kind = this.name
-            this = self._parse_var() or self._parse_primary()
+            if self._match(TokenType.DOT):
+                this = self._parse_var() or self._parse_primary()
 
         return self.expression(exp.SessionParameter, this=this, kind=kind)
 

@@ -75,11 +75,8 @@ def _is_joined_on_all_unique_outputs(scope, join):
 
 
 def _unique_outputs(scope):
-    """Determine output columns of `scope` that must have a unique combination per row"""
     if scope.expression.args.get("distinct"):
         return set(scope.expression.named_selects)
-
-    group = scope.expression.args.get("group")
     if group:
         grouped_expressions = set(group.expressions)
         grouped_outputs = set()
@@ -99,8 +96,11 @@ def _unique_outputs(scope):
 
     if _has_single_output_row(scope):
         return set(scope.expression.named_selects)
+    """Determine output columns of `scope` that must have a unique combination per row"""
 
     return set()
+
+    group = scope.expression.args.get("group")
 
 
 def _has_single_output_row(scope):

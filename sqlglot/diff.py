@@ -138,26 +138,43 @@ class ChangeDistiller:
         self.t = t
         self._sql_generator = Dialect().generator()
 
-    def diff(
-        self,
-        source: exp.Expression,
-        target: exp.Expression,
-        matchings: t.List[t.Tuple[exp.Expression, exp.Expression]] | None = None,
-    ) -> t.List[Edit]:
-        matchings = matchings or []
-        pre_matched_nodes = {id(s): id(t) for s, t in matchings}
-        if len({n for pair in pre_matched_nodes.items() for n in pair}) != 2 * len(matchings):
-            raise ValueError("Each node can be referenced at most once in the list of matchings")
-
+    def diff(self, source: exp.Expression, target: exp.Expression, matchings: (
+        t.List[t.Tuple[exp.Expression, exp.Expression]] | None)=None) ->t.List[Edit
+        ]:
+        """Compute the differences between source and target expression trees.
+    
+        Args:
+            source: The source expression tree
+            target: The target expression tree
+            matchings: Optional list of pre-matched node pairs
+        
+        Returns:
+            List of Edit operations needed to transform source into target
+        """
         self._source = source
         self._target = target
-        self._source_index = {id(n): n for n, *_ in self._source.bfs()}
-        self._target_index = {id(n): n for n, *_ in self._target.bfs()}
-        self._unmatched_source_nodes = set(self._source_index) - set(pre_matched_nodes)
-        self._unmatched_target_nodes = set(self._target_index) - set(pre_matched_nodes.values())
         self._bigram_histo_cache: t.Dict[int, t.DefaultDict[str, int]] = {}
-
-        matching_set = self._compute_matching_set() | {(s, t) for s, t in pre_matched_nodes.items()}
+    
+        # Build node indices and initialize unmatched node sets
+        self._source_index = {id(n): n for n, *_ in source.bfs()}
+        self._target_index = {id(n): n for n, *_ in target.bfs()}
+    
+        self._unmatched_source_nodes = set(self._source_index.keys())
+        self._unmatched_target_nodes = set(self._target_index.keys())
+    
+        # Add pre-matched nodes if provided
+        if matchings:
+            for source_node, target_node in matchings:
+                source_id = id(source_node)
+                target_id = id(target_node)
+                if source_id in self._unmatched_source_nodes and target_id in self._unmatched_target_nodes:
+                    self._unmatched_source_nodes.remove(source_id)
+                    self._unmatched_target_nodes.remove(target_id)
+    
+        # Compute the matching set between source and target nodes
+        matching_set = self._compute_matching_set()
+    
+        # Generate the edit script based on the matching set
         return self._generate_edit_script(matching_set)
 
     def _generate_edit_script(self, matching_set: t.Set[t.Tuple[int, int]]) -> t.List[Edit]:

@@ -162,13 +162,6 @@ class Expression(metaclass=_Expression):
         return isinstance(self, Literal) and self.args["is_string"]
 
     @property
-    def is_number(self) -> bool:
-        """
-        Checks whether a Literal expression is a number.
-        """
-        return isinstance(self, Literal) and not self.args["is_string"]
-
-    @property
     def is_int(self) -> bool:
         """
         Checks whether a Literal expression is an integer.
@@ -236,19 +229,6 @@ class Expression(metaclass=_Expression):
         if self._meta is None:
             self._meta = {}
         return self._meta
-
-    def __deepcopy__(self, memo):
-        copy = self.__class__(**deepcopy(self.args))
-        if self.comments is not None:
-            copy.comments = deepcopy(self.comments)
-
-        if self._type is not None:
-            copy._type = self._type.copy()
-
-        if self._meta is not None:
-            copy._meta = deepcopy(self._meta)
-
-        return copy
 
     def copy(self):
         """
@@ -441,14 +421,6 @@ class Expression(metaclass=_Expression):
         while isinstance(expression, Paren):
             expression = expression.this
         return expression
-
-    def unalias(self):
-        """
-        Returns the inner expression if this is an Alias.
-        """
-        if isinstance(self, Alias):
-            return self.this
-        return self
 
     def unnest_operands(self):
         """

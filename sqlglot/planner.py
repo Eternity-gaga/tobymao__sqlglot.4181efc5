@@ -225,41 +225,6 @@ class Step:
     def __repr__(self) -> str:
         return self.to_s()
 
-    def to_s(self, level: int = 0) -> str:
-        indent = "  " * level
-        nested = f"{indent}    "
-
-        context = self._to_s(f"{nested}  ")
-
-        if context:
-            context = [f"{nested}Context:"] + context
-
-        lines = [
-            f"{indent}- {self.id}",
-            *context,
-            f"{nested}Projections:",
-        ]
-
-        for expression in self.projections:
-            lines.append(f"{nested}  - {expression.sql()}")
-
-        if self.condition:
-            lines.append(f"{nested}Condition: {self.condition.sql()}")
-
-        if self.limit is not math.inf:
-            lines.append(f"{nested}Limit: {self.limit}")
-
-        if self.dependencies:
-            lines.append(f"{nested}Dependencies:")
-            for dependency in self.dependencies:
-                lines.append("  " + dependency.to_s(level + 1))
-
-        return "\n".join(lines)
-
-    @property
-    def type_name(self) -> str:
-        return self.__class__.__name__
-
     @property
     def id(self) -> str:
         name = self.name

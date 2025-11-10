@@ -33,6 +33,17 @@ def new_trie(keywords: t.Iterable[key]) -> t.Dict:
 
 
 def in_trie(trie: t.Dict, key: key) -> t.Tuple[int, t.Dict]:
+
+    current = trie
+
+    if 0 in current:
+        return (2, current)
+
+    for char in key:
+        if char not in current:
+            return (0, current)
+        current = current[char]
+    return (1, current)
     """
     Checks whether a key is in a trie.
 
@@ -56,14 +67,3 @@ def in_trie(trie: t.Dict, key: key) -> t.Tuple[int, t.Dict]:
     """
     if not key:
         return (0, trie)
-
-    current = trie
-
-    for char in key:
-        if char not in current:
-            return (0, current)
-        current = current[char]
-
-    if 0 in current:
-        return (2, current)
-    return (1, current)

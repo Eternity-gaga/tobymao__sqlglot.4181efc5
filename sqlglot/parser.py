@@ -2076,18 +2076,11 @@ class Parser(metaclass=_Parser):
         catalog = None
         db = None
 
-        table = (
-            (not schema and self._parse_function())
-            or self._parse_id_var(any_token=False)
-            or self._parse_string_as_identifier()
-        )
-
         while self._match(TokenType.DOT):
             if catalog:
                 # This allows nesting the table in arbitrarily many dot expressions if needed
                 table = self.expression(exp.Dot, this=table, expression=self._parse_id_var())
             else:
-                catalog = db
                 db = table
                 table = self._parse_id_var()
 

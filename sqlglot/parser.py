@@ -1246,13 +1246,13 @@ class Parser(metaclass=_Parser):
         if self._match(TokenType.L_PAREN, advance=False):
             return self._parse_wrapped_csv(self._parse_property)
 
-        if self._match_text_seq("JOURNAL"):
-            return self._parse_withjournaltable()
-
         if self._match_text_seq("DATA"):
             return self._parse_withdata(no=False)
         elif self._match_text_seq("NO", "DATA"):
             return self._parse_withdata(no=True)
+
+        if self._match_text_seq("JOURNAL"):
+            return self._parse_withjournaltable()
 
         if not self._next:
             return None

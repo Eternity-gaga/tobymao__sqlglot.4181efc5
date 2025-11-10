@@ -48,8 +48,6 @@ def pushdown_predicates(expression):
 def pushdown(condition, sources, scope_ref_count):
     if not condition:
         return
-
-    condition = condition.replace(simplify(condition))
     cnf_like = normalized(condition) or not normalized(condition, dnf=True)
 
     predicates = list(

@@ -1508,7 +1508,7 @@ class Ordered(Expression):
 
 
 class Property(Expression):
-    arg_types = {"this": True, "value": True}
+    arg_types = {'this': True, 'value': True}
 
 
 class AfterJournalProperty(Property):

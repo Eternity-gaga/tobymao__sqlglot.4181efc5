@@ -1421,18 +1421,18 @@ class Generator:
         return f"UNION{kind}"
 
     def unnest_sql(self, expression: exp.Unnest) -> str:
-        args = self.expressions(expression, flat=True)
-        alias = expression.args.get("alias")
-        if alias and self.unnest_column_only:
-            columns = alias.columns
-            alias = self.sql(columns[0]) if columns else ""
-        else:
-            alias = self.sql(expression, "alias")
-        alias = f" AS {alias}" if alias else alias
-        ordinality = " WITH ORDINALITY" if expression.args.get("ordinality") else ""
-        offset = expression.args.get("offset")
-        offset = f" WITH OFFSET AS {self.sql(offset)}" if offset else ""
-        return f"UNNEST({args}){ordinality}{alias}{offset}"
+        this = self.sql(expression, "this")
+        alias = self.sql(expression, "alias")
+        if alias:
+            if self.unnest_column_only:
+                columns = self.expressions(expression, key="columns", flat=True)
+                columns = f" AS {columns}" if columns else ""
+                return f"UNNEST({this}){columns}"
+            else:
+                columns = self.expressions(expression, key="columns", flat=True)
+                columns = f"({columns})" if columns else ""
+                return f"UNNEST({this}) AS {alias}{columns}"
+        return f"UNNEST({this})"
 
     def where_sql(self, expression: exp.Where) -> str:
         this = self.indent(self.sql(expression, "this"))

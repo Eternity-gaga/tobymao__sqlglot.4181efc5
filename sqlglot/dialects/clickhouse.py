@@ -105,64 +105,59 @@ class ClickHouse(Dialect):
                 return self.expression(exp.CTE, this=statement, alias=statement and statement.this)
 
     class Generator(generator.Generator):
-        STRUCT_DELIMITER = ("(", ")")
-
-        TYPE_MAPPING = {
-            **generator.Generator.TYPE_MAPPING,  # type: ignore
-            exp.DataType.Type.NULLABLE: "Nullable",
-            exp.DataType.Type.DATETIME: "DateTime64",
-            exp.DataType.Type.MAP: "Map",
-            exp.DataType.Type.ARRAY: "Array",
-            exp.DataType.Type.STRUCT: "Tuple",
-            exp.DataType.Type.TINYINT: "Int8",
-            exp.DataType.Type.SMALLINT: "Int16",
-            exp.DataType.Type.INT: "Int32",
-            exp.DataType.Type.BIGINT: "Int64",
-            exp.DataType.Type.FLOAT: "Float32",
-            exp.DataType.Type.DOUBLE: "Float64",
-        }
-
-        TRANSFORMS = {
-            **generator.Generator.TRANSFORMS,  # type: ignore
-            exp.Array: inline_array_sql,
-            exp.ExponentialTimeDecayedAvg: lambda self, e: f"exponentialTimeDecayedAvg{self._param_args_sql(e, 'decay', ['this', 'time'])}",
-            exp.Final: lambda self, e: f"{self.sql(e, 'this')} FINAL",
-            exp.GroupUniqArray: lambda self, e: f"groupUniqArray{self._param_args_sql(e, 'size', 'this')}",
-            exp.Histogram: lambda self, e: f"histogram{self._param_args_sql(e, 'bins', 'this')}",
-            exp.Map: lambda self, e: _lower_func(var_map_sql(self, e)),
-            exp.Quantile: lambda self, e: f"quantile{self._param_args_sql(e, 'quantile', 'this')}",
-            exp.Quantiles: lambda self, e: f"quantiles{self._param_args_sql(e, 'parameters', 'expressions')}",
-            exp.QuantileIf: lambda self, e: f"quantileIf{self._param_args_sql(e, 'parameters', 'expressions')}",
-            exp.StrPosition: lambda self, e: f"position({self.format_args(e.this, e.args.get('substr'), e.args.get('position'))})",
-            exp.VarMap: lambda self, e: _lower_func(var_map_sql(self, e)),
-        }
-
+        STRUCT_DELIMITER = '(', ')'
+        TYPE_MAPPING = {**generator.Generator.TYPE_MAPPING, exp.DataType.Type.
+            NULLABLE: 'Nullable', exp.DataType.Type.DATETIME: 'DateTime64', exp
+            .DataType.Type.MAP: 'Map', exp.DataType.Type.ARRAY: 'Array', exp.
+            DataType.Type.STRUCT: 'Tuple', exp.DataType.Type.TINYINT: 'Int8',
+            exp.DataType.Type.SMALLINT: 'Int16', exp.DataType.Type.INT: 'Int32',
+            exp.DataType.Type.BIGINT: 'Int64', exp.DataType.Type.FLOAT:
+            'Float32', exp.DataType.Type.DOUBLE: 'Float64'}
+        TRANSFORMS = {**generator.Generator.TRANSFORMS, exp.Array:
+            inline_array_sql, exp.ExponentialTimeDecayedAvg: lambda self, e:
+            f"exponentialTimeDecayedAvg{self._param_args_sql(e, 'decay', ['this', 'time'])}"
+            , exp.Final: lambda self, e: f"{self.sql(e, 'this')} FINAL", exp.
+            GroupUniqArray: lambda self, e:
+            f"groupUniqArray{self._param_args_sql(e, 'size', 'this')}", exp.
+            Histogram: lambda self, e:
+            f"histogram{self._param_args_sql(e, 'bins', 'this')}", exp.Map: lambda
+            self, e: _lower_func(var_map_sql(self, e)), exp.Quantile: lambda
+            self, e: f"quantile{self._param_args_sql(e, 'quantile', 'this')}",
+            exp.Quantiles: lambda self, e:
+            f"quantiles{self._param_args_sql(e, 'parameters', 'expressions')}",
+            exp.QuantileIf: lambda self, e:
+            f"quantileIf{self._param_args_sql(e, 'parameters', 'expressions')}",
+            exp.StrPosition: lambda self, e:
+            f"position({self.format_args(e.this, e.args.get('substr'), e.args.get('position'))})"
+            , exp.VarMap: lambda self, e: _lower_func(var_map_sql(self, e))}
         EXPLICIT_UNION = True
 
-        def _param_args_sql(
-            self,
-            expression: exp.Expression,
-            param_names: str | t.List[str],
-            arg_names: str | t.List[str],
-        ) -> str:
-            params = self.format_args(
-                *(
-                    arg
-                    for name in ensure_list(param_names)
-                    for arg in ensure_list(expression.args.get(name))
-                )
-            )
-            args = self.format_args(
-                *(
-                    arg
-                    for name in ensure_list(arg_names)
-                    for arg in ensure_list(expression.args.get(name))
-                )
-            )
-            return f"({params})({args})"
+        def _param_args_sql(self, expression: exp.Expression, param_names: (str |
+            t.List[str]), arg_names: (str | t.List[str])) -> str:
+            param_names = ensure_list(param_names)
+            arg_names = ensure_list(arg_names)
+        
+            params = []
+            for param in param_names:
+                value = expression.args.get(param)
+                if value is not None:
+                    params.append(self.sql(value))
+        
+            args = []
+            for arg in arg_names:
+                value = expression.args.get(arg)
+                if value is not None:
+                    args.append(self.sql(value))
+                else:
+                    # Handle cases where the argument is the expression itself (like 'this')
+                    args.append(self.sql(expression))
+        
+            return f"({', '.join(params)}{')(' if params and args else ''}{', '.join(args)})"
 
         def cte_sql(self, expression: exp.CTE) -> str:
             if isinstance(expression.this, exp.Alias):
-                return self.sql(expression, "this")
-
-            return super().cte_sql(expression)
+                # Standard CTE format: WITH alias AS (subquery)
+                return f"{self.sql(expression.this.this)} AS {self.sql(expression.alias)}"
+            else:
+                # ClickHouse alternative format: WITH subquery AS alias
+                return f"{self.sql(expression.this)} AS {self.sql(expression.alias)}"

@@ -1610,9 +1610,9 @@ class Parser(metaclass=_Parser):
             local=local,
             overwrite=overwrite,
             inpath=inpath,
-            partition=self._parse_partition(),
             input_format=self._match_text_seq("INPUTFORMAT") and self._parse_string(),
             serde=self._match_text_seq("SERDE") and self._parse_string(),
+            partition=self._parse_partition(),
         )
 
     def _parse_delete(self) -> exp.Expression:

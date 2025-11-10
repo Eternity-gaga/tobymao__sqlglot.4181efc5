@@ -1221,7 +1221,7 @@ class Parser(metaclass=_Parser):
             if before:
                 identified_property = self._parse_property_before()
             else:
-                identified_property = self._parse_property()
+                pass
 
             if not identified_property:
                 break

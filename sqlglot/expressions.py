@@ -1754,6 +1754,8 @@ class Properties(Expression):
 
     @classmethod
     def from_dict(cls, properties_dict) -> Properties:
+
+        return cls(expressions=expressions)
         expressions = []
         for key, value in properties_dict.items():
             property_cls = cls.NAME_TO_PROPERTY.get(key.upper())
@@ -1761,8 +1763,6 @@ class Properties(Expression):
                 expressions.append(property_cls(this=convert(value)))
             else:
                 expressions.append(Property(this=Literal.string(key), value=convert(value)))
-
-        return cls(expressions=expressions)
 
 
 class Qualify(Expression):

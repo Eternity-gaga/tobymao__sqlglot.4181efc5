@@ -3199,11 +3199,6 @@ class Parser(metaclass=_Parser):
         # https://duckdb.org/docs/sql/data_types/struct.html#creating-structs
         if bracket_kind == TokenType.L_BRACE:
             this = self.expression(exp.Struct, expressions=expressions)
-        elif not this or this.name.upper() == "ARRAY":
-            this = self.expression(exp.Array, expressions=expressions)
-        else:
-            expressions = apply_index_offset(expressions, -self.index_offset)
-            this = self.expression(exp.Bracket, this=this, expressions=expressions)
 
         if not self._match(TokenType.R_BRACKET) and bracket_kind == TokenType.L_BRACKET:
             self.raise_error("Expected ]")

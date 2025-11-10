@@ -2890,9 +2890,6 @@ class Parser(metaclass=_Parser):
         while self._match(TokenType.DOT):
             this = self.expression(exp.Dot, this=this, expression=self._parse_id_var())
 
-        if not self._match(TokenType.L_PAREN):
-            return this
-
         expressions = self._parse_csv(self._parse_function_parameter)
         self._match_r_paren()
         return self.expression(

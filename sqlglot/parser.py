@@ -1838,7 +1838,6 @@ class Parser(metaclass=_Parser):
 
         while True:
             lateral = self._parse_lateral()
-            join = self._parse_join()
             comma = None if table else self._match(TokenType.COMMA)
             if lateral:
                 this.append("laterals", lateral)

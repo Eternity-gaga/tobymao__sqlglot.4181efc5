@@ -992,7 +992,8 @@ class Generator:
         return expression.name.upper()
 
     def returning_sql(self, expression: exp.Returning) -> str:
-        return f"{self.seg('RETURNING')} {self.expressions(expression, flat=True)}"
+        expressions = self.expressions(expression, flat=True)
+        return f"{self.seg('RETURNING')} {expressions}" if expressions else ""
 
     def rowformatdelimitedproperty_sql(self, expression: exp.RowFormatDelimitedProperty) -> str:
         fields = expression.args.get("fields")

@@ -1364,26 +1364,25 @@ class Literal(Condition):
 
 
 class Join(Expression):
-    arg_types = {
-        "this": True,
-        "on": False,
-        "side": False,
-        "kind": False,
-        "using": False,
-        "natural": False,
-    }
+    arg_types = {'this': True, 'on': False, 'side': False, 'kind': False,
+        'using': False, 'natural': False}
 
     @property
     def kind(self):
-        return self.text("kind").upper()
+        """Get the join kind (e.g., INNER, LEFT, RIGHT, etc.)."""
+        return self.args.get("kind")
 
     @property
     def side(self):
-        return self.text("side").upper()
+        """Get the join side (e.g., LEFT, RIGHT, etc.)."""
+        return self.args.get("side")
 
     @property
     def alias_or_name(self):
-        return self.this.alias_or_name
+        """Get the alias or name of the joined table."""
+        if isinstance(self.this, Alias):
+            return self.this.alias
+        return self.this.name if hasattr(self.this, 'name') else None
 
     def on(self, *expressions, append=True, dialect=None, copy=True, **opts):
         """
@@ -1407,7 +1406,7 @@ class Join(Expression):
         Returns:
             Join: the modified join expression.
         """
-        join = _apply_conjunction_builder(
+        return _apply_conjunction_builder(
             *expressions,
             instance=self,
             arg="on",
@@ -1416,11 +1415,6 @@ class Join(Expression):
             copy=copy,
             **opts,
         )
-
-        if join.kind == "CROSS":
-            join.set("kind", None)
-
-        return join
 
     def using(self, *expressions, append=True, dialect=None, copy=True, **opts):
         """
@@ -1443,7 +1437,7 @@ class Join(Expression):
         Returns:
             Join: the modified join expression.
         """
-        join = _apply_list_builder(
+        return _apply_list_builder(
             *expressions,
             instance=self,
             arg="using",
@@ -1452,11 +1446,6 @@ class Join(Expression):
             copy=copy,
             **opts,
         )
-
-        if join.kind == "CROSS":
-            join.set("kind", None)
-
-        return join
 
 
 class Lateral(UDTF):

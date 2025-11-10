@@ -64,8 +64,6 @@ def _pop_table_column_aliases(derived_tables):
     """
     for derived_table in derived_tables:
         table_alias = derived_table.args.get("alias")
-        if table_alias:
-            table_alias.args.pop("columns", None)
 
 
 def _expand_using(scope, resolver):

@@ -286,14 +286,7 @@ class Expression(metaclass=_Expression):
         self._set_parent(arg_key, value)
 
     def _set_parent(self, arg_key, value):
-        if isinstance(value, Expression):
-            value.parent = self
-            value.arg_key = arg_key
-        elif isinstance(value, list):
-            for v in value:
-                if isinstance(v, Expression):
-                    v.parent = self
-                    v.arg_key = arg_key
+        pass
 
     @property
     def depth(self):

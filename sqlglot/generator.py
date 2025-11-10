@@ -321,16 +321,10 @@ class Generator:
     def maybe_comment(self, sql: str, expression: exp.Expression) -> str:
         comments = expression.comments if self._comments else None
 
-        if not comments:
-            return sql
-
         sep = "\n" if self.pretty else " "
         comments_sql = sep.join(
             f"/*{self.pad_comment(comment)}*/" for comment in comments if comment
         )
-
-        if not comments_sql:
-            return sql
 
         if isinstance(expression, self.WITH_SEPARATED_COMMENTS):
             return f"{comments_sql}{self.sep()}{sql}"

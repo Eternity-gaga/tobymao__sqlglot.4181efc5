@@ -350,13 +350,6 @@ class MySQL(Dialect):
         def _parse_oldstyle_limit(self):
             limit = None
             offset = None
-            if self._match_text_seq("LIMIT"):
-                parts = self._parse_csv(self._parse_number)
-                if len(parts) == 1:
-                    limit = parts[0]
-                elif len(parts) == 2:
-                    limit = parts[1]
-                    offset = parts[0]
             return offset, limit
 
         def _parse_set_item_charset(self, kind):

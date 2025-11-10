@@ -3102,13 +3102,11 @@ class Parser(metaclass=_Parser):
                 break
 
             if self._match(TokenType.ON):
-                action = None
-                on = self._advance_any() and self._prev.text
 
                 if self._match(TokenType.NO_ACTION):
-                    action = "NO ACTION"
+                    pass
                 elif self._match(TokenType.CASCADE):
-                    action = "CASCADE"
+                    pass
                 elif self._match_pair(TokenType.SET, TokenType.NULL):
                     action = "SET NULL"
                 elif self._match_pair(TokenType.SET, TokenType.DEFAULT):

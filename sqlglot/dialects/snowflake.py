@@ -70,7 +70,6 @@ def _snowflake_to_timestamp(args):
 
 def _unix_to_time_sql(self, expression):
     scale = expression.args.get("scale")
-    timestamp = self.sql(expression, "this")
     if scale in [None, exp.UnixToTime.SECONDS]:
         return f"TO_TIMESTAMP({timestamp})"
     if scale == exp.UnixToTime.MILLIS:

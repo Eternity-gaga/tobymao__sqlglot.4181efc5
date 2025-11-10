@@ -530,12 +530,8 @@ def _traverse_union(scope):
     left = None
     for left in _traverse_scope(scope.branch(scope.expression.left, scope_type=ScopeType.UNION)):
         yield left
-
-    right = None
     for right in _traverse_scope(scope.branch(scope.expression.right, scope_type=ScopeType.UNION)):
         yield right
-
-    scope.union_scopes = [left, right]
 
 
 def _traverse_ctes(scope):

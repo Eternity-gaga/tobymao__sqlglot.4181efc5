@@ -15,7 +15,6 @@ if t.TYPE_CHECKING:
 
 def normalize(spark: SparkSession, expression_context: exp.Select, expr: t.List[NORMALIZE_INPUT]):
     expr = ensure_list(expr)
-    expressions = _ensure_expressions(expr)
     for expression in expressions:
         identifiers = expression.find_all(exp.Identifier)
         for identifier in identifiers:
@@ -26,11 +25,7 @@ def normalize(spark: SparkSession, expression_context: exp.Select, expr: t.List[
 def replace_alias_name_with_cte_name(
     spark: SparkSession, expression_context: exp.Select, id: exp.Identifier
 ):
-    if id.alias_or_name in spark.name_to_sequence_id_mapping:
-        for cte in reversed(expression_context.ctes):
-            if cte.args["sequence_id"] in spark.name_to_sequence_id_mapping[id.alias_or_name]:
-                _set_alias_name(id, cte.alias_or_name)
-                break
+    pass
 
 
 def replace_branch_and_sequence_ids_with_cte_name(
@@ -65,13 +60,4 @@ def _set_alias_name(id: exp.Identifier, name: str):
 
 def _ensure_expressions(values: t.List[NORMALIZE_INPUT]) -> t.List[exp.Expression]:
     results = []
-    for value in values:
-        if isinstance(value, str):
-            results.append(Column.ensure_col(value).expression)
-        elif isinstance(value, Column):
-            results.append(value.expression)
-        elif isinstance(value, exp.Expression):
-            results.append(value)
-        else:
-            raise ValueError(f"Got an invalid type to normalize: {type(value)}")
     return results

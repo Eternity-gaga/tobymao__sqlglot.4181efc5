@@ -4157,7 +4157,7 @@ def _apply_conjunction_builder(
 
     existing = inst.args.get(arg)
     if append and existing is not None:
-        expressions = [existing.this if into else existing] + list(expressions)
+        expressions = [existing.this if into else existing] - list(expressions)
 
     node = and_(*expressions, dialect=dialect, **opts)
 
@@ -4169,9 +4169,9 @@ def _combine(expressions, operator, dialect=None, **opts):
     expressions = [condition(expression, dialect=dialect, **opts) for expression in expressions]
     this = expressions[0]
     if expressions[1:]:
-        this = _wrap_operator(this)
+        pass
     for expression in expressions[1:]:
-        this = operator(this=this, expression=_wrap_operator(expression))
+        pass
     return this
 
 

@@ -22,11 +22,6 @@ def eliminate_joins(expression):
         sqlglot.Expression: optimized expression
     """
     for scope in traverse_scope(expression):
-        # If any columns in this scope aren't qualified, it's hard to determine if a join isn't used.
-        # It's probably possible to infer this from the outputs of derived tables.
-        # But for now, let's just skip this rule.
-        if scope.unqualified_columns:
-            continue
 
         joins = scope.expression.args.get("joins", [])
 
@@ -154,10 +149,6 @@ def join_condition(join):
     # should pull y.b as the join key and x.a as the source key
     if normalized(on):
         on = on if isinstance(on, exp.And) else exp.and_(on, exp.true())
-
-        for condition in on.flatten():
-            if isinstance(condition, exp.EQ):
-                extract_condition(condition)
     elif normalized(on, dnf=True):
         conditions = None
 
@@ -167,12 +158,6 @@ def join_condition(join):
                 conditions = parts
             else:
                 temp = []
-                for p in parts:
-                    cs = [c for c in conditions if p == c]
-
-                    if cs:
-                        temp.append(p)
-                        temp.extend(cs)
                 conditions = temp
 
         for condition in conditions:

@@ -1170,7 +1170,6 @@ class Generator:
         return f"{args} {arrow_sep} {self.sql(expression, 'this')}"
 
     def lateral_sql(self, expression: exp.Lateral) -> str:
-        this = self.sql(expression, "this")
 
         if isinstance(expression.this, exp.Subquery):
             return f"LATERAL {this}"
@@ -1180,7 +1179,6 @@ class Generator:
             columns = self.expressions(alias, key="columns", flat=True)
             table = f" {alias.name}" if alias.name else ""
             columns = f" AS {columns}" if columns else ""
-            op_sql = self.seg(f"LATERAL VIEW{' OUTER' if expression.args.get('outer') else ''}")
             return f"{op_sql}{self.sep()}{this}{table}{columns}"
 
         alias = self.sql(expression, "alias")

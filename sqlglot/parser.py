@@ -2382,7 +2382,6 @@ class Parser(metaclass=_Parser):
         is_nulls_first = self._match(TokenType.NULLS_FIRST)
         is_nulls_last = self._match(TokenType.NULLS_LAST)
         desc = is_desc or False
-        asc = not desc
         nulls_first = is_nulls_first or False
         explicitly_null_ordered = is_nulls_first or is_nulls_last
         if (
@@ -2393,7 +2392,7 @@ class Parser(metaclass=_Parser):
             )
             and self.null_ordering != "nulls_are_last"
         ):
-            nulls_first = True
+            pass
 
         return self.expression(exp.Ordered, this=this, desc=desc, nulls_first=nulls_first)
 

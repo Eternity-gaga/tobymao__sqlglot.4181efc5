@@ -13,10 +13,62 @@ from sqlglot.helper import csv_reader, subclasses
 
 
 class PythonExecutor:
-    def __init__(self, env=None, tables=None):
-        self.generator = Python().generator(identify=True, comments=False)
-        self.env = {**ENV, **(env or {})}
-        self.tables = tables or {}
+
+    def static(self):
+        return self.context({}), [RowReader(())]
+
+    def join(self, step, context):
+        source = step.name
+
+        source_table = context.tables[source]
+        source_context = self.context({source: source_table})
+        column_ranges = {source: range(0, len(source_table.columns))}
+
+        for name, join in step.joins.items():
+            table = context.tables[name]
+            start = max(r.stop for r in column_ranges.values())
+            column_ranges[name] = range(start, len(table.columns) + start)
+            join_context = self.context({name: table})
+
+            if join.get("source_key"):
+                table = self.hash_join(join, source_context, join_context)
+            else:
+                table = self.nested_loop_join(join, source_context, join_context)
+
+            source_context = self.context(
+                {
+                    name: Table(table.columns, table.rows, column_range)
+                    for name, column_range in column_ranges.items()
+                }
+            )
+            condition = self.generate(join["condition"])
+            if condition:
+                source_context.filter(condition)
+
+        if not step.condition and not step.projections:
+            return source_context
+
+        sink = self._project_and_filter(
+            source_context,
+            step,
+            (reader for reader, _ in iter(source_context)),
+        )
+
+        if step.projections:
+            return self.context({step.name: sink})
+        else:
+            return self.context(
+                {
+                    name: Table(table.columns, sink.rows, table.column_range)
+                    for name, table in source_context.tables.items()
+                }
+            )
+
+    def table(self, expressions):
+        return Table(
+            expression.alias_or_name if isinstance(expression, exp.Expression) else expression
+            for expression in expressions
+        )
 
     def execute(self, plan):
         running = set()
@@ -73,20 +125,34 @@ class PythonExecutor:
         sql = self.generator.generate(expression)
         return compile(sql, sql, "eval", optimize=2)
 
-    def generate_tuple(self, expressions):
-        """Convert an array of SQL expressions into tuple of Python byte code."""
-        if not expressions:
-            return tuple()
-        return tuple(self.generate(expression) for expression in expressions)
+    def sort(self, step, context):
+        projections = self.generate_tuple(step.projections)
+        projection_columns = [p.alias_or_name for p in step.projections]
+        all_columns = list(context.columns) + projection_columns
+        sink = self.table(all_columns)
+        for reader, ctx in context:
+            sink.append(reader.row + ctx.eval_tuple(projections))
 
-    def context(self, tables):
-        return Context(tables, env=self.env)
-
-    def table(self, expressions):
-        return Table(
-            expression.alias_or_name if isinstance(expression, exp.Expression) else expression
-            for expression in expressions
+        sort_ctx = self.context(
+            {
+                None: sink,
+                **{table: sink for table in context.tables},
+            }
         )
+        sort_ctx.sort(self.generate_tuple(step.key))
+
+        if not math.isinf(step.limit):
+            sort_ctx.table.rows = sort_ctx.table.rows[0 : step.limit]
+
+        output = Table(
+            projection_columns,
+            rows=[r[len(context.columns) : len(all_columns)] for r in sort_ctx.table.rows],
+        )
+        return self.context({step.name: output})
+    def __init__(self, env=None, tables=None):
+        self.generator = Python().generator(identify=True, comments=False)
+        self.env = {**ENV, **(env or {})}
+        self.tables = tables or {}
 
     def scan(self, step, context):
         source = step.source
@@ -108,27 +174,32 @@ class PythonExecutor:
 
         return self.context({step.name: self._project_and_filter(context, step, table_iter)})
 
-    def _project_and_filter(self, context, step, table_iter):
-        sink = self.table(step.projections if step.projections else context.columns)
-        condition = self.generate(step.condition)
-        projections = self.generate_tuple(step.projections)
+    def hash_join(self, join, source_context, join_context):
+        source_key = self.generate_tuple(join["source_key"])
+        join_key = self.generate_tuple(join["join_key"])
+        left = join.get("side") == "LEFT"
+        right = join.get("side") == "RIGHT"
 
-        for reader in table_iter:
-            if len(sink) >= step.limit:
-                break
+        results = collections.defaultdict(lambda: ([], []))
 
-            if condition and not context.eval(condition):
-                continue
+        for reader, ctx in source_context:
+            results[ctx.eval_tuple(source_key)][0].append(reader.row)
+        for reader, ctx in join_context:
+            results[ctx.eval_tuple(join_key)][1].append(reader.row)
 
-            if projections:
-                sink.append(context.eval_tuple(projections))
-            else:
-                sink.append(reader.row)
+        table = Table(source_context.columns + join_context.columns)
+        nulls = [(None,) * len(join_context.columns if left else source_context.columns)]
 
-        return sink
+        for a_group, b_group in results.values():
+            if left:
+                b_group = b_group or nulls
+            elif right:
+                a_group = a_group or nulls
 
-    def static(self):
-        return self.context({}), [RowReader(())]
+            for a_row, b_row in itertools.product(a_group, b_group):
+                table.append(a_row + b_row)
+
+        return table
 
     def scan_table(self, step):
         table = self.tables.find(step.source)
@@ -156,52 +227,31 @@ class PythonExecutor:
                 context.set_row(tuple(t(v) for t, v in zip(types, row)))
                 yield context.table.reader
 
-    def join(self, step, context):
-        source = step.name
+    def context(self, tables):
+        return Context(tables, env=self.env)
 
-        source_table = context.tables[source]
-        source_context = self.context({source: source_table})
-        column_ranges = {source: range(0, len(source_table.columns))}
+    def set_operation(self, step, context):
+        left = context.tables[step.left]
+        right = context.tables[step.right]
 
-        for name, join in step.joins.items():
-            table = context.tables[name]
-            start = max(r.stop for r in column_ranges.values())
-            column_ranges[name] = range(start, len(table.columns) + start)
-            join_context = self.context({name: table})
+        sink = self.table(left.columns)
 
-            if join.get("source_key"):
-                table = self.hash_join(join, source_context, join_context)
-            else:
-                table = self.nested_loop_join(join, source_context, join_context)
-
-            source_context = self.context(
-                {
-                    name: Table(table.columns, table.rows, column_range)
-                    for name, column_range in column_ranges.items()
-                }
-            )
-            condition = self.generate(join["condition"])
-            if condition:
-                source_context.filter(condition)
-
-        if not step.condition and not step.projections:
-            return source_context
-
-        sink = self._project_and_filter(
-            source_context,
-            step,
-            (reader for reader, _ in iter(source_context)),
-        )
-
-        if step.projections:
-            return self.context({step.name: sink})
+        if issubclass(step.op, exp.Intersect):
+            sink.rows = list(set(left.rows).intersection(set(right.rows)))
+        elif issubclass(step.op, exp.Except):
+            sink.rows = list(set(left.rows).difference(set(right.rows)))
+        elif issubclass(step.op, exp.Union) and step.distinct:
+            sink.rows = list(set(left.rows).union(set(right.rows)))
         else:
-            return self.context(
-                {
-                    name: Table(table.columns, sink.rows, table.column_range)
-                    for name, table in source_context.tables.items()
-                }
-            )
+            sink.rows = left.rows + right.rows
+
+        return self.context({step.name: sink})
+
+    def generate_tuple(self, expressions):
+        """Convert an array of SQL expressions into tuple of Python byte code."""
+        if not expressions:
+            return tuple()
+        return tuple(self.generate(expression) for expression in expressions)
 
     def nested_loop_join(self, _join, source_context, join_context):
         table = Table(source_context.columns + join_context.columns)
@@ -209,33 +259,6 @@ class PythonExecutor:
         for reader_a, _ in source_context:
             for reader_b, _ in join_context:
                 table.append(reader_a.row + reader_b.row)
-
-        return table
-
-    def hash_join(self, join, source_context, join_context):
-        source_key = self.generate_tuple(join["source_key"])
-        join_key = self.generate_tuple(join["join_key"])
-        left = join.get("side") == "LEFT"
-        right = join.get("side") == "RIGHT"
-
-        results = collections.defaultdict(lambda: ([], []))
-
-        for reader, ctx in source_context:
-            results[ctx.eval_tuple(source_key)][0].append(reader.row)
-        for reader, ctx in join_context:
-            results[ctx.eval_tuple(join_key)][1].append(reader.row)
-
-        table = Table(source_context.columns + join_context.columns)
-        nulls = [(None,) * len(join_context.columns if left else source_context.columns)]
-
-        for a_group, b_group in results.values():
-            if left:
-                b_group = b_group or nulls
-            elif right:
-                a_group = a_group or nulls
-
-            for a_row, b_row in itertools.product(a_group, b_group):
-                table.append(a_row + b_row)
 
         return table
 
@@ -308,47 +331,24 @@ class PythonExecutor:
             return self.scan(step, context)
         return context
 
-    def sort(self, step, context):
+    def _project_and_filter(self, context, step, table_iter):
+        sink = self.table(step.projections if step.projections else context.columns)
+        condition = self.generate(step.condition)
         projections = self.generate_tuple(step.projections)
-        projection_columns = [p.alias_or_name for p in step.projections]
-        all_columns = list(context.columns) + projection_columns
-        sink = self.table(all_columns)
-        for reader, ctx in context:
-            sink.append(reader.row + ctx.eval_tuple(projections))
 
-        sort_ctx = self.context(
-            {
-                None: sink,
-                **{table: sink for table in context.tables},
-            }
-        )
-        sort_ctx.sort(self.generate_tuple(step.key))
+        for reader in table_iter:
+            if len(sink) >= step.limit:
+                break
 
-        if not math.isinf(step.limit):
-            sort_ctx.table.rows = sort_ctx.table.rows[0 : step.limit]
+            if condition and not context.eval(condition):
+                continue
 
-        output = Table(
-            projection_columns,
-            rows=[r[len(context.columns) : len(all_columns)] for r in sort_ctx.table.rows],
-        )
-        return self.context({step.name: output})
+            if projections:
+                sink.append(context.eval_tuple(projections))
+            else:
+                sink.append(reader.row)
 
-    def set_operation(self, step, context):
-        left = context.tables[step.left]
-        right = context.tables[step.right]
-
-        sink = self.table(left.columns)
-
-        if issubclass(step.op, exp.Intersect):
-            sink.rows = list(set(left.rows).intersection(set(right.rows)))
-        elif issubclass(step.op, exp.Except):
-            sink.rows = list(set(left.rows).difference(set(right.rows)))
-        elif issubclass(step.op, exp.Union) and step.distinct:
-            sink.rows = list(set(left.rows).union(set(right.rows)))
-        else:
-            sink.rows = left.rows + right.rows
-
-        return self.context({step.name: sink})
+        return sink
 
 
 def _ordered_py(self, expression):

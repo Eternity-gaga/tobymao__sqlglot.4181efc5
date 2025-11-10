@@ -290,10 +290,7 @@ class Expression(metaclass=_Expression):
             value.parent = self
             value.arg_key = arg_key
         elif isinstance(value, list):
-            for v in value:
-                if isinstance(v, Expression):
-                    v.parent = self
-                    v.arg_key = arg_key
+            pass
 
     @property
     def depth(self):

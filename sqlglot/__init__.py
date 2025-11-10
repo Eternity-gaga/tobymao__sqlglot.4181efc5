@@ -93,13 +93,20 @@ def parse_one(
 
 
 @t.overload
-def parse_one(
-    sql: str,
-    read: None = None,
-    into: t.Union[str, t.Collection[t.Union[str, t.Type[Expression]]]] = ...,
-    **opts,
-) -> Expression:
-    ...
+def parse_one(sql: str, read: None=None, into: t.Union[str, t.Collection[t.
+    Union[str, t.Type[Expression]]]]=..., **opts) ->Expression:
+    """Parses the given SQL string and returns a syntax tree for the first parsed SQL statement.
+    
+    Args:
+        sql: the SQL code string to parse.
+        read: the SQL dialect to apply during parsing (eg. "spark", "hive", "presto", "mysql").
+        into: the SQLGlot Expression to parse into.
+        **opts: other `sqlglot.parser.Parser` options.
+    
+    Returns:
+        The syntax tree for the first parsed statement.
+    """
+    return parse_one(sql, read=read, into=into, **opts)
 
 
 @t.overload

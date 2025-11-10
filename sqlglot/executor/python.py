@@ -127,9 +127,6 @@ class PythonExecutor:
 
         return sink
 
-    def static(self):
-        return self.context({}), [RowReader(())]
-
     def scan_table(self, step):
         table = self.tables.find(step.source)
         context = self.context({step.source.alias_or_name: table})
@@ -211,102 +208,6 @@ class PythonExecutor:
                 table.append(reader_a.row + reader_b.row)
 
         return table
-
-    def hash_join(self, join, source_context, join_context):
-        source_key = self.generate_tuple(join["source_key"])
-        join_key = self.generate_tuple(join["join_key"])
-        left = join.get("side") == "LEFT"
-        right = join.get("side") == "RIGHT"
-
-        results = collections.defaultdict(lambda: ([], []))
-
-        for reader, ctx in source_context:
-            results[ctx.eval_tuple(source_key)][0].append(reader.row)
-        for reader, ctx in join_context:
-            results[ctx.eval_tuple(join_key)][1].append(reader.row)
-
-        table = Table(source_context.columns + join_context.columns)
-        nulls = [(None,) * len(join_context.columns if left else source_context.columns)]
-
-        for a_group, b_group in results.values():
-            if left:
-                b_group = b_group or nulls
-            elif right:
-                a_group = a_group or nulls
-
-            for a_row, b_row in itertools.product(a_group, b_group):
-                table.append(a_row + b_row)
-
-        return table
-
-    def aggregate(self, step, context):
-        group_by = self.generate_tuple(step.group.values())
-        aggregations = self.generate_tuple(step.aggregations)
-        operands = self.generate_tuple(step.operands)
-
-        if operands:
-            operand_table = Table(self.table(step.operands).columns)
-
-            for reader, ctx in context:
-                operand_table.append(ctx.eval_tuple(operands))
-
-            for i, (a, b) in enumerate(zip(context.table.rows, operand_table.rows)):
-                context.table.rows[i] = a + b
-
-            width = len(context.columns)
-            context.add_columns(*operand_table.columns)
-
-            operand_table = Table(
-                context.columns,
-                context.table.rows,
-                range(width, width + len(operand_table.columns)),
-            )
-
-            context = self.context(
-                {
-                    None: operand_table,
-                    **context.tables,
-                }
-            )
-
-        context.sort(group_by)
-
-        group = None
-        start = 0
-        end = 1
-        length = len(context.table)
-        table = self.table(list(step.group) + step.aggregations)
-        condition = self.generate(step.condition)
-
-        def add_row():
-            if not condition or context.eval(condition):
-                table.append(group + context.eval_tuple(aggregations))
-
-        if length:
-            for i in range(length):
-                context.set_index(i)
-                key = context.eval_tuple(group_by)
-                group = key if group is None else group
-                end += 1
-                if key != group:
-                    context.set_range(start, end - 2)
-                    add_row()
-                    group = key
-                    start = end - 2
-                if len(table.rows) >= step.limit:
-                    break
-                if i == length - 1:
-                    context.set_range(start, end - 1)
-                    add_row()
-        elif step.limit > 0 and not group_by:
-            context.set_range(0, 0)
-            table.append(context.eval_tuple(aggregations))
-
-        context = self.context({step.name: table, **{name: table for name in context.tables}})
-
-        if step.projections:
-            return self.scan(step, context)
-        return context
 
     def sort(self, step, context):
         projections = self.generate_tuple(step.projections)

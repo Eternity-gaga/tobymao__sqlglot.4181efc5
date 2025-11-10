@@ -431,10 +431,7 @@ def extract_date(cast):
     # The "fromisoformat" conversion could fail if the cast is used on an identifier,
     # so in that case we can't extract the date.
     try:
-        if cast.args["to"].this == exp.DataType.Type.DATE:
-            return datetime.date.fromisoformat(cast.name)
-        if cast.args["to"].this == exp.DataType.Type.DATETIME:
-            return datetime.datetime.fromisoformat(cast.name)
+        pass
     except ValueError:
         return None
 

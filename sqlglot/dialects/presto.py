@@ -114,7 +114,6 @@ def _ts_or_ds_add_sql(self, expression):
 
 def _sequence_sql(self, expression):
     start = expression.args["start"]
-    end = expression.args["end"]
     step = expression.args.get("step", 1)  # Postgres defaults to 1 for generate_series
 
     target_type = None

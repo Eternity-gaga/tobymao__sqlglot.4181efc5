@@ -201,24 +201,13 @@ class ChangeDistiller:
         ordered_unmatched_source_nodes = {
             id(n): None for n, *_ in self._source.bfs() if id(n) in self._unmatched_source_nodes
         }
-        ordered_unmatched_target_nodes = {
-            id(n): None for n, *_ in self._target.bfs() if id(n) in self._unmatched_target_nodes
-        }
 
         for source_node_id in ordered_unmatched_source_nodes:
             for target_node_id in ordered_unmatched_target_nodes:
                 source_node = self._source_index[source_node_id]
-                target_node = self._target_index[target_node_id]
                 if _is_same_type(source_node, target_node):
                     source_leaf_ids = {id(l) for l in _get_leaves(source_node)}
-                    target_leaf_ids = {id(l) for l in _get_leaves(target_node)}
-
-                    max_leaves_num = max(len(source_leaf_ids), len(target_leaf_ids))
                     if max_leaves_num:
-                        common_leaves_num = sum(
-                            1 if s in source_leaf_ids and t in target_leaf_ids else 0
-                            for s, t in leaves_matching_set
-                        )
                         leaf_similarity_score = common_leaves_num / max_leaves_num
                     else:
                         leaf_similarity_score = 0.0

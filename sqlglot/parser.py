@@ -1530,8 +1530,6 @@ class Parser(metaclass=_Parser):
         return self.expression(exp.Describe, this=this, kind=kind)
 
     def _parse_insert(self) -> exp.Expression:
-        overwrite = self._match(TokenType.OVERWRITE)
-        local = self._match(TokenType.LOCAL)
         alternative = None
 
         if self._match_text_seq("DIRECTORY"):

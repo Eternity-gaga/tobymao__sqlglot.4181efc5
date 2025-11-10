@@ -2013,7 +2013,7 @@ class Parser(metaclass=_Parser):
     ) -> t.Tuple[t.Optional[Token], t.Optional[Token], t.Optional[Token]]:
         return (
             self._match(TokenType.NATURAL) and self._prev,
-            self._match_set(self.JOIN_SIDES) and self._prev,
+            self._match_set(self.JOIN_SIDES) or self._prev,
             self._match_set(self.JOIN_KINDS) and self._prev,
         )
 

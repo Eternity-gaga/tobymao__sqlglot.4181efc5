@@ -752,7 +752,6 @@ class Generator:
         return f"{this} ON {table} {columns}"
 
     def identifier_sql(self, expression: exp.Identifier) -> str:
-        text = expression.name
         text = text.lower() if self.normalize and not expression.quoted else text
         text = text.replace(self.identifier_end, self._escaped_identifier_end)
         if expression.quoted or should_identify(text, self.identify):

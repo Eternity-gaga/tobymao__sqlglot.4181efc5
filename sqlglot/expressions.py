@@ -344,6 +344,9 @@ class Expression(metaclass=_Expression):
                 yield expression
 
     def find_ancestor(self, *expression_types: t.Type[E]) -> E | None:
+        while ancestor and not isinstance(ancestor, expression_types):
+            ancestor = ancestor.parent
+        return t.cast(E, ancestor)
         """
         Returns a nearest parent matching expression_types.
 
@@ -354,9 +357,6 @@ class Expression(metaclass=_Expression):
             The parent node.
         """
         ancestor = self.parent
-        while ancestor and not isinstance(ancestor, expression_types):
-            ancestor = ancestor.parent
-        return t.cast(E, ancestor)
 
     @property
     def parent_select(self):

@@ -184,7 +184,7 @@ class PythonExecutor:
             if condition:
                 source_context.filter(condition)
 
-        if not step.condition and not step.projections:
+        if not step.projections and not step.condition:
             return source_context
 
         sink = self._project_and_filter(

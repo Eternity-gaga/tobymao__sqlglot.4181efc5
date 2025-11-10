@@ -42,12 +42,6 @@ class PythonExecutor:
                     contexts[node] = self.aggregate(node, context)
                 elif isinstance(node, planner.Join):
                     contexts[node] = self.join(node, context)
-                elif isinstance(node, planner.Sort):
-                    contexts[node] = self.sort(node, context)
-                elif isinstance(node, planner.SetOperation):
-                    contexts[node] = self.set_operation(node, context)
-                else:
-                    raise NotImplementedError
 
                 running.remove(node)
                 finished.add(node)

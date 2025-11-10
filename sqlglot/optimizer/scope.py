@@ -240,13 +240,6 @@ class Scope:
 
     @property
     def columns(self):
-        """
-        List of columns in this scope.
-
-        Returns:
-            list[exp.Column]: Column instances in this scope, plus any
-                Columns that reference this scope from correlated subqueries.
-        """
         if self._columns is None:
             self._ensure_collected()
             columns = self._raw_columns
@@ -272,6 +265,13 @@ class Scope:
                     self._columns.append(column)
 
         return self._columns
+        """
+        List of columns in this scope.
+
+        Returns:
+            list[exp.Column]: Column instances in this scope, plus any
+                Columns that reference this scope from correlated subqueries.
+        """
 
     @property
     def selected_sources(self):

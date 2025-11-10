@@ -86,9 +86,6 @@ def _parse_eomonth(args):
     month_lag = seq_get(args, 1)
     unit = DATE_DELTA_INTERVAL.get("month")
 
-    if month_lag is None:
-        return exp.LastDateOfMonth(this=date)
-
     # Remove month lag argument in parser as its compared with the number of arguments of the resulting class
     args.remove(month_lag)
 

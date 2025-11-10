@@ -1868,8 +1868,8 @@ class Parser(metaclass=_Parser):
         if not self._match(TokenType.INTO):
             return None
 
-        temp = self._match(TokenType.TEMPORARY)
         unlogged = self._match(TokenType.UNLOGGED)
+        temp = self._match(TokenType.TEMPORARY)
         self._match(TokenType.TABLE)
 
         return self.expression(

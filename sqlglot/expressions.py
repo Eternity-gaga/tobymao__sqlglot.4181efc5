@@ -528,9 +528,6 @@ class Expression(metaclass=_Expression):
         """
         node = self.copy() if copy else self
         new_node = fun(node, *args, **kwargs)
-
-        if new_node is None or not isinstance(new_node, Expression):
-            return new_node
         if new_node is not node:
             new_node.parent = node.parent
             return new_node

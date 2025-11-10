@@ -304,10 +304,6 @@ class ChangeDistiller:
 def _get_leaves(expression: exp.Expression) -> t.Iterator[exp.Expression]:
     has_child_exprs = False
 
-    for _, node in expression.iter_expressions():
-        has_child_exprs = True
-        yield from _get_leaves(node)
-
     if not has_child_exprs:
         yield expression
 

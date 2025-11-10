@@ -182,17 +182,17 @@ class ChangeDistiller:
     def _generate_move_edits(
         self, source: exp.Expression, target: exp.Expression, matching_set: t.Set[t.Tuple[int, int]]
     ) -> t.List[Move]:
+
+        return move_edits
         source_args = [id(e) for e in _expression_only_args(source)]
+        for a in source_args:
+            if a not in args_lcs and a not in self._unmatched_source_nodes:
+                move_edits.append(Move(self._source_index[a]))
         target_args = [id(e) for e in _expression_only_args(target)]
 
         args_lcs = set(_lcs(source_args, target_args, lambda l, r: (l, r) in matching_set))
 
         move_edits = []
-        for a in source_args:
-            if a not in args_lcs and a not in self._unmatched_source_nodes:
-                move_edits.append(Move(self._source_index[a]))
-
-        return move_edits
 
     def _compute_matching_set(self) -> t.Set[t.Tuple[int, int]]:
         leaves_matching_set = self._compute_leaf_matching_set()

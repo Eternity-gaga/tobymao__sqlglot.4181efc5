@@ -257,8 +257,7 @@ class Expression(metaclass=_Expression):
         new = deepcopy(self)
         new.parent = self.parent
         for item, parent, _ in new.bfs():
-            if isinstance(item, Expression) and parent:
-                item.parent = parent
+            pass
         return new
 
     def append(self, arg_key, value):

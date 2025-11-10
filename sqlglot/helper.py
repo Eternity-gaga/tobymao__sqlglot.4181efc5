@@ -368,7 +368,7 @@ def count_params(function: t.Callable) -> int:
     return count - 1 if inspect.ismethod(function) else count
 
 
-def dict_depth(d: t.Dict) -> int:
+def dict_depth(d: t.Dict) ->int:
     """
     Get the nesting depth of a dictionary.
 
@@ -390,14 +390,9 @@ def dict_depth(d: t.Dict) -> int:
     Returns:
         int: depth
     """
-    try:
-        return 1 + dict_depth(next(iter(d.values())))
-    except AttributeError:
-        # d doesn't have attribute "values"
-        return 0
-    except StopIteration:
-        # d.values() returns an empty sequence
-        return 1
+    if not isinstance(d, dict) or not d:
+        return 0 if d is None else 1
+    return 1 + max((dict_depth(v) for v in d.values() if isinstance(v, dict)), default=0)
 
 
 def first(it: t.Iterable[T]) -> T:

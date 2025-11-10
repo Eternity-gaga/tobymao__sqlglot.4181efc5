@@ -5067,9 +5067,6 @@ def func(name: str, *args, dialect: DialectType = None, **kwargs) -> Func:
         kwargs = kwargs or {"expressions": converted}
         function = Anonymous(this=name, **kwargs)
 
-    for error_message in function.error_messages(converted):
-        raise ValueError(error_message)
-
     return function
 
 

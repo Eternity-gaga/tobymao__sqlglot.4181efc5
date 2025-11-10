@@ -309,12 +309,6 @@ class TypeAnnotator:
             else self._annotate_with_type(expression, exp.DataType.Type.UNKNOWN)
         )
 
-    def _annotate_args(self, expression):
-        for _, value in expression.iter_expressions():
-            self._maybe_annotate(value)
-
-        return expression
-
     def _maybe_coerce(self, type1, type2):
         # We propagate the NULL / UNKNOWN types upwards if found
         if isinstance(type1, exp.DataType):

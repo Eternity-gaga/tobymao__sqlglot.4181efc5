@@ -3750,7 +3750,8 @@ class QuantileIf(AggFunc):
 
 
 class ApproxQuantile(Quantile):
-    arg_types = {"this": True, "quantile": True, "accuracy": False, "weight": False}
+    arg_types = {'this': True, 'quantile': True, 'accuracy': False,
+        'weight': False}
 
 
 class RangeN(Func):

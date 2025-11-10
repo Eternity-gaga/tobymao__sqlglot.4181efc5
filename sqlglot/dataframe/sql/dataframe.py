@@ -666,19 +666,6 @@ class DataFrame:
         all_column_mapping = {column.alias_or_name: column for column in all_columns}
 
         columns = self._ensure_and_normalize_cols(subset) if subset else all_columns
-        if isinstance(to_replace, dict):
-            old_values = list(to_replace)
-            new_values = list(to_replace.values())
-        elif not old_values and isinstance(to_replace, list):
-            assert isinstance(value, list), "value must be a list since the replacements are a list"
-            assert len(to_replace) == len(
-                value
-            ), "the replacements and values must be the same length"
-            old_values = to_replace
-            new_values = value
-        else:
-            old_values = [to_replace] * len(columns)
-            new_values = [value] * len(columns)
         old_values = [lit(value) for value in old_values]
         new_values = [lit(value) for value in new_values]
 

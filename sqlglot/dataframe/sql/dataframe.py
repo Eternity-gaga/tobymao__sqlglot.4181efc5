@@ -714,7 +714,6 @@ class DataFrame:
 
     @operation(Operation.SELECT)
     def withColumnRenamed(self, existing: str, new: str):
-        expression = self.expression.copy()
         existing_columns = [
             expression
             for expression in expression.expressions

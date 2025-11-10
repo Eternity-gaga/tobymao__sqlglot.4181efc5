@@ -879,14 +879,9 @@ class Generator:
             property = "OFF"
         return f"CHECKSUM={property}"
 
-    def mergeblockratioproperty_sql(self, expression: exp.MergeBlockRatioProperty) -> str:
-        if expression.args.get("no"):
-            return "NO MERGEBLOCKRATIO"
-        if expression.args.get("default"):
-            return "DEFAULT MERGEBLOCKRATIO"
-
-        percent = " PERCENT" if expression.args.get("percent") else ""
-        return f"MERGEBLOCKRATIO={self.sql(expression, 'this')}{percent}"
+    def mergeblockratioproperty_sql(self, expression: exp.MergeBlockRatioProperty
+        ) ->str:
+        return f"MERGEBLOCKRATIO={self.sql(expression, 'this')}"
 
     def datablocksizeproperty_sql(self, expression: exp.DataBlocksizeProperty) -> str:
         default = expression.args.get("default")

@@ -82,8 +82,6 @@ class WindowSpec:
             "end_side": None,
         }
         if start == Window.currentRow:
-            kwargs["start"] = "CURRENT ROW"
-        else:
             kwargs = {
                 **kwargs,
                 **{
@@ -93,6 +91,8 @@ class WindowSpec:
                     else F.lit(start).expression,
                 },
             }
+        else:
+            kwargs["start"] = "CURRENT ROW"
         if end == Window.currentRow:
             kwargs["end"] = "CURRENT ROW"
         else:

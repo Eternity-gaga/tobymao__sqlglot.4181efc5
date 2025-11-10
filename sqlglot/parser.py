@@ -1599,20 +1599,38 @@ class Parser(metaclass=_Parser):
 
     def _parse_load_data(self) -> exp.Expression:
         local = self._match(TokenType.LOCAL)
-        self._match_text_seq("INPATH")
-        inpath = self._parse_string()
-        overwrite = self._match(TokenType.OVERWRITE)
-        self._match_pair(TokenType.INTO, TokenType.TABLE)
-
+        self._match_text_seq("INFILE")
+        infile = self._parse_string()
+    
+        self._match_text_seq("INTO", "TABLE")
+        table = self._parse_table(schema=True)
+    
+        fields = None
+        if self._match_text_seq("FIELDS", "TERMINATED", "BY"):
+            fields = self._parse_string()
+    
+        lines = None
+        if self._match_text_seq("LINES", "TERMINATED", "BY"):
+            lines = self._parse_string()
+    
+        ignore = None
+        if self._match_text_seq("IGNORE"):
+            ignore = self._parse_number()
+            self._match_text_seq("LINES")
+    
+        columns = None
+        if self._match(TokenType.L_PAREN, advance=False):
+            columns = self._parse_wrapped_csv(self._parse_id_var)
+    
         return self.expression(
             exp.LoadData,
-            this=self._parse_table(schema=True),
             local=local,
-            overwrite=overwrite,
-            inpath=inpath,
-            partition=self._parse_partition(),
-            input_format=self._match_text_seq("INPUTFORMAT") and self._parse_string(),
-            serde=self._match_text_seq("SERDE") and self._parse_string(),
+            infile=infile,
+            table=table,
+            fields=fields,
+            lines=lines,
+            ignore=ignore,
+            columns=columns,
         )
 
     def _parse_delete(self) -> exp.Expression:

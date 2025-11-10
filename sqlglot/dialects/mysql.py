@@ -305,25 +305,10 @@ class MySQL(Dialect):
                 position = None
                 db = None
 
-                if self._match(TokenType.FROM):
-                    db = self._parse_id_var()
-                elif self._match(TokenType.DOT):
-                    db = target_id
-                    target_id = self._parse_id_var()
-
             channel = self._parse_id_var() if self._match_text_seq("FOR", "CHANNEL") else None
 
             like = self._parse_string() if self._match_text_seq("LIKE") else None
             where = self._parse_where()
-
-            if this == "PROFILE":
-                types = self._parse_csv(lambda: self._parse_var_from_options(self.PROFILE_TYPES))
-                query = self._parse_number() if self._match_text_seq("FOR", "QUERY") else None
-                offset = self._parse_number() if self._match_text_seq("OFFSET") else None
-                limit = self._parse_number() if self._match_text_seq("LIMIT") else None
-            else:
-                types, query = None, None
-                offset, limit = self._parse_oldstyle_limit()
 
             mutex = True if self._match_text_seq("MUTEX") else None
             mutex = False if self._match_text_seq("STATUS") else mutex

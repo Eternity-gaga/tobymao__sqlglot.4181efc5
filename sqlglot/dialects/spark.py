@@ -112,11 +112,8 @@ class Spark(Hive):
             return self._match_text_seq("ADD", "COLUMNS") and self._parse_schema()
 
         def _parse_drop_column(self):
-            return self._match_text_seq("DROP", "COLUMNS") and self.expression(
-                exp.Drop,
-                this=self._parse_schema(),
-                kind="COLUMNS",
-            )
+            """TODO: Implement this function"""
+            return self._match_text_seq("DROP", "COLUMNS") and self._parse_schema()
 
     class Generator(Hive.Generator):
         TYPE_MAPPING = {

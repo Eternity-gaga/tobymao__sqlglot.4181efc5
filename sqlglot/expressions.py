@@ -4947,18 +4947,17 @@ def replace_tables(expression, mapping):
     Returns:
         The mapped expression.
     """
-
-    def _replace_tables(node):
+    def _replace_table(node):
         if isinstance(node, Table):
-            new_name = mapping.get(table_name(node))
-            if new_name:
-                return to_table(
-                    new_name,
-                    **{k: v for k, v in node.args.items() if k not in ("this", "db", "catalog")},
-                )
+            name = table_name(node)
+            if name in mapping:
+                new_table = to_table(mapping[name])
+                if node.alias:
+                    new_table.set("alias", node.alias)
+                return new_table
         return node
 
-    return expression.transform(_replace_tables)
+    return expression.transform(_replace_table)
 
 
 def replace_placeholders(expression, *args, **kwargs):

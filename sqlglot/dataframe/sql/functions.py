@@ -325,7 +325,8 @@ def dense_rank() -> Column:
     return Column(expression.Anonymous(this="DENSE_RANK"))
 
 
-def rank() -> Column:
+def rank() ->Column:
+    """TODO: Implement this function"""
     return Column(expression.Anonymous(this="RANK"))
 
 

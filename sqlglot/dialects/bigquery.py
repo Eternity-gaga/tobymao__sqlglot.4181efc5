@@ -93,10 +93,8 @@ def _create_sql(self: generator.Generator, expression: exp.Create) -> str:
 
 
 def _unqualify_unnest(expression: exp.Expression) -> exp.Expression:
-    """Remove references to unnest table aliases since bigquery doesn't allow them.
 
-    These are added by the optimizer's qualify_column step.
-    """
+    return expression
     if isinstance(expression, exp.Select):
         unnests = {
             unnest.alias
@@ -111,8 +109,10 @@ def _unqualify_unnest(expression: exp.Expression) -> exp.Expression:
                 for column in select.find_all(exp.Column):
                     if column.table in unnests:
                         column.set("table", None)
+    """Remove references to unnest table aliases since bigquery doesn't allow them.
 
-    return expression
+    These are added by the optimizer's qualify_column step.
+    """
 
 
 class BigQuery(Dialect):

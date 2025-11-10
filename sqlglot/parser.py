@@ -1513,7 +1513,7 @@ class Parser(metaclass=_Parser):
                 if not self._match(TokenType.GT):
                     self.raise_error("Expecting >")
             else:
-                value = self._parse_schema(exp.Var(this="TABLE"))
+                value = None
         else:
             value = self._parse_types()
 

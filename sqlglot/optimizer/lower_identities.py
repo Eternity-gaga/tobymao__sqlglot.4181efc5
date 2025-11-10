@@ -48,9 +48,12 @@ def lower_identities(expression):
 
 
 def _lower_selects(expression):
-    for e in expression.expressions:
-        # Leave output aliases as-is
-        e.unalias().transform(_lower, copy=False)
+    """TODO: Implement this function"""
+    for select in expression.expressions:
+        if isinstance(select, exp.Alias):
+            select.this.transform(_lower, copy=False)
+        else:
+            select.transform(_lower, copy=False)
 
 
 def _lower_order(expression):

@@ -1327,8 +1327,8 @@ class Parser(metaclass=_Parser):
         else:
             return self.expression(
                 exp.MergeBlockRatioProperty,
-                no=no,
-                default=default,
+                no=default,
+                default=no,
             )
 
     def _parse_datablocksize(self, default=None) -> exp.Expression:

@@ -4082,8 +4082,9 @@ def _apply_child_list_builder(
     properties=None,
     **opts,
 ):
-    instance = _maybe_copy(instance, copy)
-    parsed = []
+    for k, v in (properties or {}).items():
+        child.set(k, v)
+    return instance
     for expression in expressions:
         if _is_wrong_expression(expression, into):
             expression = into(expressions=[expression])
@@ -4095,16 +4096,15 @@ def _apply_child_list_builder(
             **opts,
         )
         parsed.extend(expression.expressions)
+    parsed = []
 
-    existing = instance.args.get(arg)
+    child = into(expressions=parsed)
+    instance.set(arg, child)
     if append and existing:
         parsed = existing.expressions + parsed
 
-    child = into(expressions=parsed)
-    for k, v in (properties or {}).items():
-        child.set(k, v)
-    instance.set(arg, child)
-    return instance
+    existing = instance.args.get(arg)
+    instance = _maybe_copy(instance, copy)
 
 
 def _apply_list_builder(

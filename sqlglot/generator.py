@@ -612,13 +612,6 @@ class Generator:
         volatile = " VOLATILE" if expression.args.get("volatile") else ""
 
         postcreate_props_sql = ""
-        if properties_locs.get(exp.Properties.Location.POST_CREATE):
-            postcreate_props_sql = self.properties(
-                exp.Properties(expressions=properties_locs[exp.Properties.Location.POST_CREATE]),
-                sep=" ",
-                prefix=" ",
-                wrapped=False,
-            )
 
         modifiers = "".join((replace, unique, volatile, postcreate_props_sql))
 

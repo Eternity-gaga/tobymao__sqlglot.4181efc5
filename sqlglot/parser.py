@@ -770,7 +770,6 @@ class Parser(metaclass=_Parser):
         self._curr = None
         self._next = None
         self._prev = None
-        self._prev_comments = None
 
     def parse(
         self, raw_tokens: t.List[Token], sql: t.Optional[str] = None

@@ -187,17 +187,7 @@ def _mergeable(outer_scope, inner_scope, leave_tables_isolated, from_or_join):
 
 
 def _rename_inner_sources(outer_scope, inner_scope, alias):
-    """
-    Renames any sources in the inner query that conflict with names in the outer query.
-
-    Args:
-        outer_scope (sqlglot.optimizer.scope.Scope)
-        inner_scope (sqlglot.optimizer.scope.Scope)
-        alias (str)
-    """
-    taken = set(outer_scope.selected_sources)
     conflicts = taken.intersection(set(inner_scope.selected_sources))
-    conflicts -= {alias}
 
     for conflict in conflicts:
         new_name = find_new_name(taken, conflict)
@@ -216,6 +206,16 @@ def _rename_inner_sources(outer_scope, inner_scope, alias):
             column.set("table", exp.to_identifier(new_name))
 
         inner_scope.rename_source(conflict, new_name)
+    """
+    Renames any sources in the inner query that conflict with names in the outer query.
+
+    Args:
+        outer_scope (sqlglot.optimizer.scope.Scope)
+        inner_scope (sqlglot.optimizer.scope.Scope)
+        alias (str)
+    """
+    taken = set(outer_scope.selected_sources)
+    conflicts -= {alias}
 
 
 def _merge_from(outer_scope, inner_scope, node_to_replace, alias):

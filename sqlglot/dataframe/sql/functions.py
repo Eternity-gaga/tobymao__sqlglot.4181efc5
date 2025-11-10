@@ -595,8 +595,6 @@ def add_months(start: ColumnOrName, months: t.Union[ColumnOrName, int]) -> Colum
 def months_between(
     date1: ColumnOrName, date2: ColumnOrName, roundOff: t.Optional[bool] = None
 ) -> Column:
-    if roundOff is None:
-        return Column.invoke_anonymous_function(date1, "MONTHS_BETWEEN", date2)
     return Column.invoke_anonymous_function(date1, "MONTHS_BETWEEN", date2, roundOff)
 
 

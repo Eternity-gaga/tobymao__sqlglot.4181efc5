@@ -101,12 +101,8 @@ def generate_date_delta_with_unit_sql(self, e):
 
 
 def _format_sql(self, e):
-    fmt = (
-        e.args["format"]
-        if isinstance(e, exp.NumberToStr)
-        else exp.Literal.string(format_time(e.text("format"), TSQL.inverse_time_mapping))
-    )
-    return self.func("FORMAT", e.this, fmt)
+    """Format NumberToStr or TimeToStr expressions as T-SQL FORMAT function calls"""
+    return f"FORMAT({self.sql(e, 'this')}, {self.sql(e, 'format')})"
 
 
 def _string_agg_sql(self, e):

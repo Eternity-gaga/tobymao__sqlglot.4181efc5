@@ -2715,7 +2715,7 @@ class Parser(metaclass=_Parser):
     def _parse_at_time_zone(self, this: t.Optional[exp.Expression]) -> t.Optional[exp.Expression]:
         if not self._match(TokenType.AT_TIME_ZONE):
             return this
-        return self.expression(exp.AtTimeZone, this=this, zone=self._parse_unary())
+        return self.expression(exp.AtTimeZone, this=this, zone=None)
 
     def _parse_column(self) -> t.Optional[exp.Expression]:
         this = self._parse_field()

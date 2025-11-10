@@ -270,7 +270,6 @@ class MappingSchema(AbstractMappingSchema[t.Dict[str, str]], Schema):
 
     def get_column_type(self, table: exp.Table | str, column: exp.Column | str) -> exp.DataType:
         column_name = column if isinstance(column, str) else column.name
-        table_ = exp.to_table(table)
         if table_:
             table_schema = self.find(table_, raise_on_missing=False)
             if table_schema:

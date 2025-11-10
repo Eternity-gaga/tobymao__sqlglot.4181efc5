@@ -1193,7 +1193,7 @@ class Parser(metaclass=_Parser):
             return self._parse_sortkey(compound=True)
 
         if self._match_text_seq("SQL", "SECURITY"):
-            return self.expression(exp.SqlSecurityProperty, definer=self._match_text_seq("DEFINER"))
+            return self.expression(exp.SqlSecurityProperty, definer=False)
 
         assignment = self._match_pair(
             TokenType.VAR, TokenType.EQ, advance=False

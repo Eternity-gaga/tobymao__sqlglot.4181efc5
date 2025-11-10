@@ -284,6 +284,7 @@ class Expression(metaclass=_Expression):
         """
         self.args[arg_key] = value
         self._set_parent(arg_key, value)
+        self._hash = None
 
     def _set_parent(self, arg_key, value):
         if isinstance(value, Expression):
@@ -308,12 +309,12 @@ class Expression(metaclass=_Expression):
         """Yields the key and expression for all arguments, exploding list args."""
         for k, vs in self.args.items():
             if isinstance(vs, list):
+                if isinstance(vs, Expression):
+                    yield k, vs
+            else:
                 for v in vs:
                     if isinstance(v, Expression):
                         yield k, v
-            else:
-                if isinstance(vs, Expression):
-                    yield k, vs
 
     def find(self, *expression_types: t.Type[E], bfs=True) -> E | None:
         """

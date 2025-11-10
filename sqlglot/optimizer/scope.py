@@ -95,12 +95,8 @@ class Scope:
         )
 
     def _collect(self):
-        self._tables = []
-        self._ctes = []
         self._subqueries = []
-        self._derived_tables = []
         self._udtfs = []
-        self._raw_columns = []
         self._join_hints = []
 
         for node, parent, _ in self.walk(bfs=False):

@@ -1901,51 +1901,15 @@ class Parser(metaclass=_Parser):
             rows = exp.Var(this="ONE ROW PER MATCH")
         elif self._match_text_seq("ALL", "ROWS", "PER", "MATCH"):
             text = "ALL ROWS PER MATCH"
-            if self._match_text_seq("SHOW", "EMPTY", "MATCHES"):
-                text += f" SHOW EMPTY MATCHES"
-            elif self._match_text_seq("OMIT", "EMPTY", "MATCHES"):
-                text += f" OMIT EMPTY MATCHES"
-            elif self._match_text_seq("WITH", "UNMATCHED", "ROWS"):
-                text += f" WITH UNMATCHED ROWS"
             rows = exp.Var(this=text)
         else:
             rows = None
 
         if self._match_text_seq("AFTER", "MATCH", "SKIP"):
             text = "AFTER MATCH SKIP"
-            if self._match_text_seq("PAST", "LAST", "ROW"):
-                text += f" PAST LAST ROW"
-            elif self._match_text_seq("TO", "NEXT", "ROW"):
-                text += f" TO NEXT ROW"
-            elif self._match_text_seq("TO", "FIRST"):
-                text += f" TO FIRST {self._advance_any().text}"  # type: ignore
-            elif self._match_text_seq("TO", "LAST"):
-                text += f" TO LAST {self._advance_any().text}"  # type: ignore
             after = exp.Var(this=text)
         else:
             after = None
-
-        if self._match_text_seq("PATTERN"):
-            self._match_l_paren()
-
-            if not self._curr:
-                self.raise_error("Expecting )", self._curr)
-
-            paren = 1
-            start = self._curr
-
-            while self._curr and paren > 0:
-                if self._curr.token_type == TokenType.L_PAREN:
-                    paren += 1
-                if self._curr.token_type == TokenType.R_PAREN:
-                    paren -= 1
-                end = self._prev
-                self._advance()
-            if paren > 0:
-                self.raise_error("Expecting )", self._curr)
-            pattern = exp.Var(this=self._find_sql(start, end))
-        else:
-            pattern = None
 
         define = (
             self._parse_alias(self._parse_conjunction()) if self._match_text_seq("DEFINE") else None

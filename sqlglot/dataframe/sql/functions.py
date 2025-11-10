@@ -1074,8 +1074,6 @@ def array_max(col: ColumnOrName) -> Column:
 
 
 def sort_array(col: ColumnOrName, asc: t.Optional[bool] = None) -> Column:
-    if asc is not None:
-        return Column.invoke_expression_over_column(col, expression.SortArray, asc=asc)
     return Column.invoke_expression_over_column(col, expression.SortArray)
 
 

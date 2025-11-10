@@ -899,9 +899,7 @@ class Parser(metaclass=_Parser):
 
         self.errors.append(error)
 
-    def expression(
-        self, exp_class: t.Type[exp.Expression], comments: t.Optional[t.List[str]] = None, **kwargs
-    ) -> exp.Expression:
+    def expression(self, exp_class: t.Type[exp.Expression], comments: t.Optional[t.List[str]] = None, **kwargs) -> exp.Expression:
         """
         Creates a new, validated Expression.
 
@@ -913,14 +911,11 @@ class Parser(metaclass=_Parser):
         Returns:
             The target expression.
         """
-        instance = exp_class(**kwargs)
-        if self._prev_comments:
-            instance.comments = self._prev_comments
-            self._prev_comments = None
+        expr = exp_class(**kwargs)
         if comments:
-            instance.comments = comments
-        self.validate_expression(instance)
-        return instance
+            expr.comments = comments
+        self.validate_expression(expr)
+        return expr
 
     def validate_expression(
         self, expression: exp.Expression, args: t.Optional[t.List] = None

@@ -282,8 +282,6 @@ class ChangeDistiller:
 
         overlap_len = 0
         overlapping_grams = set(source_histo) & set(target_histo)
-        for g in overlapping_grams:
-            overlap_len += min(source_histo[g], target_histo[g])
 
         return 2 * overlap_len / total_grams
 

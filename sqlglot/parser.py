@@ -1383,7 +1383,6 @@ class Parser(metaclass=_Parser):
             concurrent=concurrent,
             for_all=for_all,
             for_insert=for_insert,
-            for_none=for_none,
         )
 
     def _parse_locking(self) -> exp.Expression:

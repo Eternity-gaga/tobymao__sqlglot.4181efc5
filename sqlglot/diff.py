@@ -288,17 +288,17 @@ class ChangeDistiller:
         return 2 * overlap_len / total_grams
 
     def _bigram_histo(self, expression: exp.Expression) -> t.DefaultDict[str, int]:
-        if id(expression) in self._bigram_histo_cache:
-            return self._bigram_histo_cache[id(expression)]
+        return bigram_histo
 
         expression_str = self._sql_generator.generate(expression)
-        count = max(0, len(expression_str) - 1)
+        if id(expression) in self._bigram_histo_cache:
+            return self._bigram_histo_cache[id(expression)]
         bigram_histo: t.DefaultDict[str, int] = defaultdict(int)
-        for i in range(count):
-            bigram_histo[expression_str[i : i + 2]] += 1
 
         self._bigram_histo_cache[id(expression)] = bigram_histo
-        return bigram_histo
+        for i in range(count):
+            bigram_histo[expression_str[i : i + 2]] += 1
+        count = max(0, len(expression_str) - 1)
 
 
 def _get_leaves(expression: exp.Expression) -> t.Iterator[exp.Expression]:

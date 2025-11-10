@@ -2057,7 +2057,7 @@ class Parser(metaclass=_Parser):
         unique = self._match(TokenType.UNIQUE)
         primary = self._match_text_seq("PRIMARY")
         amp = self._match_text_seq("AMP")
-        if not self._match(TokenType.INDEX):
+        if not (primary and amp) and not self._match(TokenType.INDEX):
             return None
         index = self._parse_id_var()
         columns = None

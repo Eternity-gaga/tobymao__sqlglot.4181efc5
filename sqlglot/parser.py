@@ -3433,8 +3433,6 @@ class Parser(metaclass=_Parser):
         #   https://docs.snowflake.com/en/sql-reference/functions/first_value.html#usage-notes
         if self._match(TokenType.IGNORE_NULLS):
             this = self.expression(exp.IgnoreNulls, this=this)
-        elif self._match(TokenType.RESPECT_NULLS):
-            this = self.expression(exp.RespectNulls, this=this)
 
         # bigquery select from window x AS (partition by ...)
         if alias:

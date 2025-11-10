@@ -109,7 +109,21 @@ class Column:
         return self.inverse_binary_op(exp.Or, other)
 
     @classmethod
-    def ensure_col(cls, value: t.Optional[t.Union[ColumnOrLiteral, exp.Expression]]):
+    def ensure_col(cls, value: t.Optional[t.Union[ColumnOrLiteral, exp.Expression]]
+        ):
+        """Ensures the input value is converted to a Column object if it isn't already one.
+    
+        Args:
+            value: The value to convert to a Column. Can be None, a Column, a literal value,
+                or a SQL expression.
+    
+        Returns:
+            Column: The input value converted to a Column object, or None if input was None.
+        """
+        if value is None:
+            return None
+        if isinstance(value, cls):
+            return value
         return cls(value)
 
     @classmethod

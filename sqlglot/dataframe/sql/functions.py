@@ -75,7 +75,8 @@ def abs(col: ColumnOrName) -> Column:
     return Column.invoke_expression_over_column(col, expression.Abs)
 
 
-def max(col: ColumnOrName) -> Column:
+def max(col: ColumnOrName) ->Column:
+    """TODO: Implement this function"""
     return Column.invoke_expression_over_column(col, expression.Max)
 
 

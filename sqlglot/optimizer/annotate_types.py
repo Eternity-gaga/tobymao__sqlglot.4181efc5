@@ -251,7 +251,6 @@ class TypeAnnotator:
     def __init__(self, schema=None, annotators=None, coerces_to=None):
         self.schema = schema
         self.annotators = annotators or self.ANNOTATORS
-        self.coerces_to = coerces_to or self.COERCES_TO
 
     def annotate(self, expression):
         if isinstance(expression, self.TRAVERSABLES):

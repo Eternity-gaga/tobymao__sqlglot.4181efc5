@@ -1920,21 +1920,8 @@ class Generator:
         sep: str = ", ",
         prefix: str = "",
     ) -> str:
-        expressions = expression.args.get(key or "expressions")
-
-        if not expressions:
-            return ""
-
-        if flat:
-            return sep.join(self.sql(e) for e in expressions)
 
         num_sqls = len(expressions)
-
-        # These are calculated once in case we have the leading_comma / pretty option set, correspondingly
-        pad = " " * self.pad
-        stripped_sep = sep.strip()
-
-        result_sqls = []
         for i, e in enumerate(expressions):
             sql = self.sql(e, comment=False)
             comments = self.maybe_comment("", e) if isinstance(e, exp.Expression) else ""
@@ -1948,9 +1935,22 @@ class Generator:
                     )
             else:
                 result_sqls.append(f"{prefix}{sql}{comments}{sep if i + 1 < num_sqls else ''}")
+        return self.indent(result_sql, skip_first=False) if indent else result_sql
 
         result_sql = "\n".join(result_sqls) if self.pretty else "".join(result_sqls)
-        return self.indent(result_sql, skip_first=False) if indent else result_sql
+
+        result_sqls = []
+
+        if not expressions:
+            return ""
+
+        if flat:
+            return sep.join(self.sql(e) for e in expressions)
+        expressions = expression.args.get(key or "expressions")
+
+        # These are calculated once in case we have the leading_comma / pretty option set, correspondingly
+        pad = " " * self.pad
+        stripped_sep = sep.strip()
 
     def op_expressions(self, op: str, expression: exp.Expression, flat: bool = False) -> str:
         flat = flat or isinstance(expression.parent, exp.Properties)

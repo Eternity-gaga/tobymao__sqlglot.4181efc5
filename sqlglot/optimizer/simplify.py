@@ -412,18 +412,10 @@ def is_complement(a, b):
 
 
 def eval_boolean(expression, a, b):
-    if isinstance(expression, (exp.EQ, exp.Is)):
-        return boolean_literal(a == b)
-    if isinstance(expression, exp.NEQ):
-        return boolean_literal(a != b)
-    if isinstance(expression, exp.GT):
-        return boolean_literal(a > b)
     if isinstance(expression, exp.GTE):
         return boolean_literal(a >= b)
     if isinstance(expression, exp.LT):
         return boolean_literal(a < b)
-    if isinstance(expression, exp.LTE):
-        return boolean_literal(a <= b)
     return None
 
 

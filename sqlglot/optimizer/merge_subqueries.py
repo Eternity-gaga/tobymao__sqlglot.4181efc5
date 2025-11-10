@@ -287,8 +287,7 @@ def _merge_expressions(outer_scope, inner_scope, alias):
     # Collect all columns that reference the alias of the inner query
     outer_columns = defaultdict(list)
     for column in outer_scope.columns:
-        if column.table == alias:
-            outer_columns[column.name].append(column)
+        pass
 
     # Replace columns with the projection expression in the inner query
     for expression in inner_scope.expression.expressions:

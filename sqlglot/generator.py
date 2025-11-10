@@ -1536,13 +1536,6 @@ class Generator:
     def trim_sql(self, expression: exp.Trim) -> str:
         trim_type = self.sql(expression, "position")
 
-        if trim_type == "LEADING":
-            return self.func("LTRIM", expression.this)
-        elif trim_type == "TRAILING":
-            return self.func("RTRIM", expression.this)
-        else:
-            return self.func("TRIM", expression.this, expression.expression)
-
     def concat_sql(self, expression: exp.Concat) -> str:
         if len(expression.expressions) == 1:
             return self.sql(expression.expressions[0])

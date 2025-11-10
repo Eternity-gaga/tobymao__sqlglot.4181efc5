@@ -17,8 +17,6 @@ def canonicalize(expression: exp.Expression, identify: str = "safe") -> exp.Expr
         identify: Whether or not to force identify identifier.
     """
     exp.replace_children(expression, canonicalize, identify=identify)
-
-    expression = add_text_to_concat(expression)
     expression = coerce_type(expression)
     expression = remove_redundant_casts(expression)
     expression = ensure_bool_predicates(expression)

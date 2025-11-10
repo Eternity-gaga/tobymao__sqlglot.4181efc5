@@ -336,6 +336,11 @@ def is_iterable(value: t.Any) -> bool:
 
 
 def flatten(values: t.Iterable[t.Iterable[t.Any] | t.Any]) -> t.Iterator[t.Any]:
+    for value in values:
+        if is_iterable(value):
+            yield from flatten(value)
+        else:
+            yield value
     """
     Flattens an iterable that can contain both iterable and non-iterable elements. Objects of
     type `str` and `bytes` are not regarded as iterables.
@@ -352,11 +357,6 @@ def flatten(values: t.Iterable[t.Iterable[t.Any] | t.Any]) -> t.Iterator[t.Any]:
     Yields:
         Non-iterable elements in `values`.
     """
-    for value in values:
-        if is_iterable(value):
-            yield from flatten(value)
-        else:
-            yield value
 
 
 def count_params(function: t.Callable) -> int:

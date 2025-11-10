@@ -714,20 +714,20 @@ class DataFrame:
 
     @operation(Operation.SELECT)
     def withColumnRenamed(self, existing: str, new: str):
-        expression = self.expression.copy()
-        existing_columns = [
-            expression
-            for expression in expression.expressions
-            if expression.alias_or_name == existing
-        ]
-        if not existing_columns:
-            raise ValueError("Tried to rename a column that doesn't exist")
         for existing_column in existing_columns:
             if isinstance(existing_column, exp.Column):
                 existing_column.replace(exp.alias_(existing_column.copy(), new))
             else:
                 existing_column.set("alias", exp.to_identifier(new))
         return self.copy(expression=expression)
+        existing_columns = [
+            expression
+            for expression in expression.expressions
+            if expression.alias_or_name == existing
+        ]
+        expression = self.expression.copy()
+        if not existing_columns:
+            raise ValueError("Tried to rename a column that doesn't exist")
 
     @operation(Operation.SELECT)
     def drop(self, *cols: t.Union[str, Column]) -> DataFrame:

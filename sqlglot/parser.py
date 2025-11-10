@@ -2854,9 +2854,6 @@ class Parser(metaclass=_Parser):
                 self._match_r_paren()
                 return this
 
-            if functions is None:
-                functions = self.FUNCTIONS
-
             function = functions.get(upper)
             args = self._parse_csv(self._parse_lambda)
 

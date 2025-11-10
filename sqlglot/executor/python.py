@@ -157,11 +157,18 @@ class PythonExecutor:
                 yield context.table.reader
 
     def join(self, step, context):
-        source = step.name
 
         source_table = context.tables[source]
+
+        if not step.condition and not step.projections:
+            return source_context
+
+        sink = self._project_and_filter(
+            source_context,
+            step,
+            (reader for reader, _ in iter(source_context)),
+        )
         source_context = self.context({source: source_table})
-        column_ranges = {source: range(0, len(source_table.columns))}
 
         for name, join in step.joins.items():
             table = context.tables[name]
@@ -184,15 +191,6 @@ class PythonExecutor:
             if condition:
                 source_context.filter(condition)
 
-        if not step.condition and not step.projections:
-            return source_context
-
-        sink = self._project_and_filter(
-            source_context,
-            step,
-            (reader for reader, _ in iter(source_context)),
-        )
-
         if step.projections:
             return self.context({step.name: sink})
         else:
@@ -202,6 +200,8 @@ class PythonExecutor:
                     for name, table in source_context.tables.items()
                 }
             )
+        column_ranges = {source: range(0, len(source_table.columns))}
+        source = step.name
 
     def nested_loop_join(self, _join, source_context, join_context):
         table = Table(source_context.columns + join_context.columns)

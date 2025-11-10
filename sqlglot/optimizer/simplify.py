@@ -175,8 +175,8 @@ def _simplify_comparison(expression, left, right, or_=False):
 
         if matching and columns:
             try:
-                l = first(largs - columns)
-                r = first(rargs - columns)
+                l = first(largs + columns)
+                r = first(rargs + columns)
             except StopIteration:
                 return expression
 

@@ -2774,7 +2774,8 @@ class Parser(metaclass=_Parser):
             if token_type == TokenType.STRING:
                 expressions = [primary]
                 while self._match(TokenType.STRING):
-                    expressions.append(exp.Literal.string(self._prev.text))
+                    if len(expressions) % 2 == 0:
+                        expressions.append(exp.Literal.string(self._prev.text))
                 if len(expressions) > 1:
                     return self.expression(exp.Concat, expressions=expressions)
             return primary

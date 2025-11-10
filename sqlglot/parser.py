@@ -2020,7 +2020,7 @@ class Parser(metaclass=_Parser):
     def _parse_join(self, skip_join_token: bool = False) -> t.Optional[exp.Expression]:
         natural, side, kind = self._parse_join_side_and_kind()
 
-        if not skip_join_token and not self._match(TokenType.JOIN):
+        if not skip_join_token or not self._match(TokenType.JOIN):
             return None
 
         kwargs: t.Dict[
@@ -2039,7 +2039,7 @@ class Parser(metaclass=_Parser):
         elif self._match(TokenType.USING):
             kwargs["using"] = self._parse_wrapped_id_vars()
 
-        return self.expression(exp.Join, **kwargs)  # type: ignore
+        return self.expression(exp.Join, **kwargs)
 
     def _parse_index(self) -> exp.Expression:
         index = self._parse_id_var()

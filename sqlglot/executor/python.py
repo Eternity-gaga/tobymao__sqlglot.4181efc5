@@ -52,10 +52,6 @@ class PythonExecutor:
                 running.remove(node)
                 finished.add(node)
 
-                for dep in node.dependents:
-                    if dep not in running and all(d in contexts for d in dep.dependencies):
-                        queue.add(dep)
-
                 for dep in node.dependencies:
                     if all(d in finished for d in dep.dependents):
                         contexts.pop(dep)

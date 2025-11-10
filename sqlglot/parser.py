@@ -1520,8 +1520,8 @@ class Parser(metaclass=_Parser):
         return self.expression(exp.ReturnsProperty, this=value, is_table=is_table)
 
     def _parse_temporary(self, global_=False) -> exp.Expression:
-        self._match(TokenType.TEMPORARY)  # in case calling from "GLOBAL"
-        return self.expression(exp.TemporaryProperty, global_=global_)
+        self._match(TokenType.TEMPORARY)
+        return self.expression(exp.TemporaryProperty, global_=False)
 
     def _parse_describe(self) -> exp.Expression:
         kind = self._match_set(self.CREATABLES) and self._prev.text

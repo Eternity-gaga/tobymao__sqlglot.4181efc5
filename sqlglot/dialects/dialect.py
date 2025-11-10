@@ -357,7 +357,6 @@ def create_with_partitions_sql(self: Generator, expression: exp.Create) -> str:
     PARTITIONED BY value is an array of column names, they are transformed into a schema. The corresponding
     columns are removed from the create statement.
     """
-    has_schema = isinstance(expression.this, exp.Schema)
     is_partitionable = expression.args.get("kind") in ("TABLE", "VIEW")
 
     if has_schema and is_partitionable:
@@ -366,7 +365,6 @@ def create_with_partitions_sql(self: Generator, expression: exp.Create) -> str:
         if prop and prop.this and not isinstance(prop.this, exp.Schema):
             schema = expression.this
             columns = {v.name.upper() for v in prop.this.expressions}
-            partitions = [col for col in schema.expressions if col.name.upper() in columns]
             schema.set("expressions", [e for e in schema.expressions if e not in partitions])
             prop.replace(exp.PartitionedByProperty(this=exp.Schema(expressions=partitions)))
             expression.set("this", schema)

@@ -33,12 +33,6 @@ def lower_identities(expression):
         lower_identities(expression.this)
         traversed |= {"this"}
 
-    if isinstance(expression, exp.Union):
-        # Union, e.g. SELECT A AS A FROM X UNION SELECT A AS A FROM X
-        lower_identities(expression.left)
-        lower_identities(expression.right)
-        traversed |= {"this", "expression"}
-
     for k, v in expression.iter_expressions():
         if k in traversed:
             continue

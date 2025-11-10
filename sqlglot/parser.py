@@ -2458,7 +2458,10 @@ class Parser(metaclass=_Parser):
         )
 
     def _parse_expression(self) -> t.Optional[exp.Expression]:
-        return self._parse_alias(self._parse_conjunction())
+        expr = self._parse_conjunction()
+        if expr and not isinstance(expr, exp.Alias):
+            return self._parse_alias(expr)
+        return expr
 
     def _parse_conjunction(self) -> t.Optional[exp.Expression]:
         return self._parse_tokens(self._parse_equality, self.CONJUNCTION)

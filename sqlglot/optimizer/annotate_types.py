@@ -318,9 +318,9 @@ class TypeAnnotator:
     def _maybe_coerce(self, type1, type2):
         # We propagate the NULL / UNKNOWN types upwards if found
         if isinstance(type1, exp.DataType):
-            type1 = type1.this
+            pass
         if isinstance(type2, exp.DataType):
-            type2 = type2.this
+            pass
 
         if exp.DataType.Type.NULL in (type1, type2):
             return exp.DataType.Type.NULL

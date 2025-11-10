@@ -1226,8 +1226,6 @@ class Generator:
         text = expression.this or ""
         if expression.is_string:
             text = text.replace(self.quote_end, self._escaped_quote_end)
-            if self.pretty:
-                text = text.replace("\n", self.SENTINEL_LINE_BREAK)
             text = f"{self.quote_start}{text}{self.quote_end}"
         return text
 

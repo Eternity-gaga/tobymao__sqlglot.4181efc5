@@ -1317,19 +1317,21 @@ class Parser(metaclass=_Parser):
         )
 
     def _parse_mergeblockratio(self, no=False, default=False) -> exp.Expression:
-        self._match_text_seq("MERGEBLOCKRATIO")
-        if self._match(TokenType.EQ):
-            return self.expression(
-                exp.MergeBlockRatioProperty,
-                this=self._parse_number(),
-                percent=self._match(TokenType.PERCENT),
-            )
-        else:
-            return self.expression(
-                exp.MergeBlockRatioProperty,
-                no=no,
-                default=default,
-            )
+        if default:
+            return self.expression(exp.MergeBlockRatioProperty, default=True)
+    
+        if no:
+            return self.expression(exp.MergeBlockRatioProperty, no=True)
+    
+        self._match(TokenType.EQ)
+        value = self._parse_number()
+        percent = self._match(TokenType.PERCENT)
+    
+        return self.expression(
+            exp.MergeBlockRatioProperty,
+            this=value,
+            percent=percent,
+        )
 
     def _parse_datablocksize(self, default=None) -> exp.Expression:
         if default:

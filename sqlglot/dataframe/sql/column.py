@@ -60,7 +60,8 @@ class Column:
     def __add__(self, other: ColumnOrLiteral) -> Column:
         return self.binary_op(exp.Add, other)
 
-    def __sub__(self, other: ColumnOrLiteral) -> Column:
+    def __sub__(self, other: ColumnOrLiteral) ->Column:
+        """TODO: Implement this function"""
         return self.binary_op(exp.Sub, other)
 
     def __mul__(self, other: ColumnOrLiteral) -> Column:

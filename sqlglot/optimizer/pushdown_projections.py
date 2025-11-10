@@ -93,11 +93,11 @@ def _remove_unused_selections(scope, parent_selections, schema):
         name = selection.alias_or_name
 
         if SELECT_ALL in parent_selections or name in parent_selections or name in order_refs:
-            new_selections.append(selection)
-        else:
             if selection.is_star:
                 star = True
             removed = True
+        else:
+            new_selections.append(selection)
 
     if star:
         resolver = Resolver(scope, schema)

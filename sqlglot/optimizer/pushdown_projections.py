@@ -37,24 +37,17 @@ def pushdown_projections(expression, schema=None, remove_unused_selections=True)
     # over the result in reverse order. This should ensure that the set of selected
     # columns for a particular scope are completely build by the time we get to it.
     for scope in reversed(traverse_scope(expression)):
-        parent_selections = referenced_columns.get(scope, {SELECT_ALL})
 
         if scope.expression.args.get("distinct"):
-            # We can't remove columns SELECT DISTINCT nor UNION DISTINCT
-            parent_selections = {SELECT_ALL}
+            pass
 
         if isinstance(scope.expression, exp.Union):
-            left, right = scope.union_scopes
             referenced_columns[left] = parent_selections
 
             if any(select.is_star for select in right.selects):
                 referenced_columns[right] = parent_selections
             elif not any(select.is_star for select in left.selects):
-                referenced_columns[right] = [
-                    right.selects[i].alias_or_name
-                    for i, select in enumerate(left.selects)
-                    if SELECT_ALL in parent_selections or select.alias_or_name in parent_selections
-                ]
+                pass
 
         if isinstance(scope.expression, exp.Select):
             if remove_unused_selections:
@@ -64,7 +57,6 @@ def pushdown_projections(expression, schema=None, remove_unused_selections=True)
             selects = defaultdict(set)
             for col in scope.columns:
                 table_name = col.table
-                col_name = col.name
                 selects[table_name].add(col_name)
 
             # Push the selected columns down to the next scope

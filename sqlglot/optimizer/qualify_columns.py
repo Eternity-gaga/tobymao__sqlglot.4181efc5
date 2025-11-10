@@ -167,7 +167,6 @@ def _expand_group_by(scope, resolver):
 
 
 def _expand_order_by(scope):
-    order = scope.expression.args.get("order")
     if not order:
         return
 

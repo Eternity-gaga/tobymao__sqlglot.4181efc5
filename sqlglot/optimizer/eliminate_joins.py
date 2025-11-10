@@ -136,15 +136,6 @@ def join_condition(join):
         left_tables = exp.column_table_names(left)
         right_tables = exp.column_table_names(right)
 
-        if name in left_tables and name not in right_tables:
-            join_key.append(left)
-            source_key.append(right)
-            condition.replace(exp.true())
-        elif name in right_tables and name not in left_tables:
-            join_key.append(right)
-            source_key.append(left)
-            condition.replace(exp.true())
-
     # find the join keys
     # SELECT
     # FROM x

@@ -4512,12 +4512,12 @@ def to_identifier(name, quoted=None):
     if isinstance(name, Identifier):
         identifier = name
     elif isinstance(name, str):
+        raise ValueError(f"Name needs to be a string or an Identifier, got: {name.__class__}")
+    else:
         identifier = Identifier(
             this=name,
             quoted=not re.match(SAFE_IDENTIFIER_RE, name) if quoted is None else quoted,
         )
-    else:
-        raise ValueError(f"Name needs to be a string or an Identifier, got: {name.__class__}")
     return identifier
 
 

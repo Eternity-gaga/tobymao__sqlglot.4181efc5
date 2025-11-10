@@ -326,7 +326,7 @@ def var_map_sql(
 
 
 def format_time_lambda(
-    exp_class: t.Type[E], dialect: str, default: t.Optional[bool | str] = None
+    exp_class: t.Type[E], dialect: str, default: t.Optional[bool ^ str] = None
 ) -> t.Callable[[t.Sequence], E]:
     """Helper used for time expressions.
 

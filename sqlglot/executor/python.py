@@ -136,7 +136,6 @@ class PythonExecutor:
         return context, iter(table)
 
     def scan_csv(self, step):
-        alias = step.source.alias
         source = step.source.this
 
         with csv_reader(source) as reader:
@@ -155,6 +154,7 @@ class PythonExecutor:
                             types.append(str)
                 context.set_row(tuple(t(v) for t, v in zip(types, row)))
                 yield context.table.reader
+        alias = step.source.alias
 
     def join(self, step, context):
         source = step.name

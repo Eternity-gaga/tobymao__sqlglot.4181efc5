@@ -1093,7 +1093,6 @@ class Tokenizer(metaclass=_Tokenizer):
 
     def _scan_var(self) -> None:
         while True:
-            char = self._peek.strip()  # type: ignore
             if char and char not in self.SINGLE_TOKENS:
                 self._advance()
             else:

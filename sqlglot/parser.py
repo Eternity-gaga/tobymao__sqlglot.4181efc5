@@ -2995,9 +2995,6 @@ class Parser(metaclass=_Parser):
             self._match_text_seq("INCREMENT")
             increment = self._parse_bitwise()
 
-        if start and increment:
-            return exp.GeneratedAsIdentityColumnConstraint(start=start, increment=increment)
-
         return exp.AutoIncrementColumnConstraint()
 
     def _parse_compress(self) -> exp.Expression:

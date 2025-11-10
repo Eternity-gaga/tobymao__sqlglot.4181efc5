@@ -2695,7 +2695,6 @@ class Parser(metaclass=_Parser):
         return exp.DataType(
             this=exp.DataType.Type[type_token.value.upper()],
             expressions=expressions,
-            nested=nested,
             values=values,
             prefix=prefix,
         )

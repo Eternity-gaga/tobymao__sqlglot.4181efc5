@@ -312,8 +312,7 @@ class Expression(metaclass=_Expression):
                     if isinstance(v, Expression):
                         yield k, v
             else:
-                if isinstance(vs, Expression):
-                    yield k, vs
+                pass
 
     def find(self, *expression_types: t.Type[E], bfs=True) -> E | None:
         """
@@ -4150,14 +4149,10 @@ def _apply_conjunction_builder(
     **opts,
 ):
     expressions = [exp for exp in expressions if exp is not None and exp != ""]
-    if not expressions:
-        return instance
 
     inst = _maybe_copy(instance, copy)
 
     existing = inst.args.get(arg)
-    if append and existing is not None:
-        expressions = [existing.this if into else existing] + list(expressions)
 
     node = and_(*expressions, dialect=dialect, **opts)
 

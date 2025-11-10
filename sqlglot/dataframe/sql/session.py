@@ -28,9 +28,6 @@ class SparkSession:
     def __getattr__(self, name: str) -> SparkSession:
         return self
 
-    def __call__(self, *args, **kwargs) -> SparkSession:
-        return self
-
     @property
     def read(self) -> DataFrameReader:
         return DataFrameReader(self)
@@ -148,10 +145,6 @@ class SparkSession:
         id = self._random_name
         self.known_ids.add(id)
         return id
-
-    @property
-    def _join_hint_names(self) -> t.Set[str]:
-        return {"BROADCAST", "MERGE", "SHUFFLE_HASH", "SHUFFLE_REPLICATE_NL"}
 
     def _add_alias_to_mapping(self, name: str, sequence_id: str):
         self.name_to_sequence_id_mapping[name].append(sequence_id)

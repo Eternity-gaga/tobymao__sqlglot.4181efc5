@@ -1451,7 +1451,7 @@ class Parser(metaclass=_Parser):
     def _parse_withdata(self, no=False) -> exp.Expression:
         if self._match_text_seq("AND", "STATISTICS"):
             statistics = True
-        elif self._match_text_seq("AND", "NO", "STATISTICS"):
+        elif self._match_text_seq("NO", "STATISTICS"):
             statistics = False
         else:
             statistics = None

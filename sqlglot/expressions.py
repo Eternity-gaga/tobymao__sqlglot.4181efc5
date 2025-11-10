@@ -3524,7 +3524,7 @@ class TimeSub(Func, TimeUnit):
 
 
 class TimeDiff(Func, TimeUnit):
-    arg_types = {"this": True, "expression": True, "unit": False}
+    arg_types = {'this': True, 'expression': True, 'unit': False}
 
 
 class TimeTrunc(Func, TimeUnit):

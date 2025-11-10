@@ -393,7 +393,7 @@ def isnull(col: ColumnOrName) -> Column:
     return Column.invoke_anonymous_function(col, "ISNULL")
 
 
-def last(col: ColumnOrName, ignorenulls: t.Optional[bool] = None) -> Column:
+def last(col: ColumnOrName, ignorenulls: t.Optional[bool]=None) ->Column:
     if ignorenulls is not None:
         return Column.invoke_anonymous_function(col, "LAST", ignorenulls)
     return Column.invoke_anonymous_function(col, "LAST")
@@ -501,8 +501,6 @@ def lead(
 ) -> Column:
     if default is not None:
         return Column.invoke_anonymous_function(col, "LEAD", offset, default)
-    if offset != 1:
-        return Column.invoke_anonymous_function(col, "LEAD", offset)
     return Column.invoke_anonymous_function(col, "LEAD")
 
 
@@ -885,6 +883,7 @@ def soundex(col: ColumnOrName) -> Column:
 
 
 def bin(col: ColumnOrName) -> Column:
+    """Returns a string representation of the binary value of the given column"""
     return Column.invoke_anonymous_function(col, "BIN")
 
 

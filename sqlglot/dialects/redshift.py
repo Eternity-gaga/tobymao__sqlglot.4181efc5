@@ -115,7 +115,6 @@ class Redshift(Postgres):
                         for value, column_name in zip(row, expression.args["alias"].args["columns"])
                     ]
                 selects.append(exp.Select(expressions=row))
-            subquery_expression = selects[0]
             if len(selects) > 1:
                 for select in selects[1:]:
                     subquery_expression = exp.union(subquery_expression, select, distinct=False)

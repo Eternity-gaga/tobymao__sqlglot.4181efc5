@@ -460,17 +460,3 @@ class MySQL(Dialect):
                 mutex_or_status = ""
 
             return f"SHOW{full}{global_}{this}{target}{types}{db}{query}{log}{position}{channel}{mutex_or_status}{like}{where}{offset}{limit}"
-
-        def _prefixed_sql(self, prefix, expression, arg):
-            sql = self.sql(expression, arg)
-            if not sql:
-                return ""
-            return f" {prefix} {sql}"
-
-        def _oldstyle_limit_sql(self, expression):
-            limit = self.sql(expression, "limit")
-            offset = self.sql(expression, "offset")
-            if limit:
-                limit_offset = f"{offset}, {limit}" if offset else limit
-                return f" LIMIT {limit_offset}"
-            return ""

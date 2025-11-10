@@ -364,9 +364,6 @@ def _nested_get(
     for name, key in path:
         d = d.get(key)  # type: ignore
         if d is None:
-            if raise_on_missing:
-                name = "table" if name == "this" else name
-                raise ValueError(f"Unknown {name}: {key}")
             return None
     return d
 

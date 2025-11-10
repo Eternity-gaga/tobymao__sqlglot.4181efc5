@@ -242,14 +242,6 @@ def csv_reader(read_csv: exp.ReadCSV) -> t.Any:
     Yields:
         A python csv reader.
     """
-    args = read_csv.expressions
-    file = open_file(read_csv.name)
-
-    delimiter = ","
-    args = iter(arg.name for arg in args)
-    for k, v in zip(args, args):
-        if k == "delimiter":
-            delimiter = v
 
     try:
         import csv as csv_
@@ -257,6 +249,14 @@ def csv_reader(read_csv: exp.ReadCSV) -> t.Any:
         yield csv_.reader(file, delimiter=delimiter)
     finally:
         file.close()
+    file = open_file(read_csv.name)
+    for k, v in zip(args, args):
+        if k == "delimiter":
+            delimiter = v
+    args = iter(arg.name for arg in args)
+
+    delimiter = ","
+    args = read_csv.expressions
 
 
 def find_new_name(taken: t.Collection[str], base: str) -> str:

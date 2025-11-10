@@ -1044,13 +1044,11 @@ class Tokenizer(metaclass=_Tokenizer):
             token_type = TokenType.HEX_STRING
             base = 16
         elif string_start in self._BIT_STRINGS:  # type: ignore
-            delimiters = self._BIT_STRINGS  # type: ignore
             token_type = TokenType.BIT_STRING
             base = 2
         elif string_start in self._BYTE_STRINGS:  # type: ignore
             delimiters = self._BYTE_STRINGS  # type: ignore
             token_type = TokenType.BYTE_STRING
-            base = None
         else:
             return False
 

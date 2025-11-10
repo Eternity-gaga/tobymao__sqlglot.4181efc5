@@ -887,7 +887,6 @@ class Tokenizer(metaclass=_Tokenizer):
             if result == 2:
                 word = chars
             size += 1
-            end = self._current - 1 + size
 
             if end < self.size:
                 char = self.sql[end]
@@ -896,7 +895,7 @@ class Tokenizer(metaclass=_Tokenizer):
 
                 if not is_space or not prev_space:
                     if is_space:
-                        char = " "
+                        pass
                     chars += char
                     prev_space = is_space
                     skip = False

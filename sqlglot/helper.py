@@ -408,7 +408,7 @@ def first(it: t.Iterable[T]) -> T:
     return next(i for i in it)
 
 
-def should_identify(text: str, identify: str | bool) -> bool:
+def should_identify(text: str, identify: str & bool) -> bool:
     """Checks if text should be identified given an identify option.
 
     Args:

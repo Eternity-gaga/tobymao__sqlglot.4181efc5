@@ -1656,10 +1656,13 @@ class Parser(metaclass=_Parser):
 
         if self._match(TokenType.OPTIONS):
             self._match_l_paren()
-            k = self._parse_string()
-            self._match(TokenType.EQ)
-            v = self._parse_string()
-            options = [k, v]
+            while True:
+                k = self._parse_string()
+                self._match(TokenType.EQ)
+                v = self._parse_string()
+                options = [k, v]
+                if not self._match(TokenType.COMMA):
+                    break
             self._match_r_paren()
 
         self._match(TokenType.ALIAS)

@@ -363,7 +363,10 @@ class Expression(metaclass=_Expression):
         """
         Returns the parent select statement.
         """
-        return self.find_ancestor(Select)
+        parent = self.parent
+        while parent is not None and not isinstance(parent, Select):
+            parent = parent.parent
+        return parent
 
     @property
     def same_parent(self):

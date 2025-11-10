@@ -501,8 +501,6 @@ def lead(
 ) -> Column:
     if default is not None:
         return Column.invoke_anonymous_function(col, "LEAD", offset, default)
-    if offset != 1:
-        return Column.invoke_anonymous_function(col, "LEAD", offset)
     return Column.invoke_anonymous_function(col, "LEAD")
 
 
@@ -885,6 +883,7 @@ def soundex(col: ColumnOrName) -> Column:
 
 
 def bin(col: ColumnOrName) -> Column:
+    """Returns a string representation of the binary value of the given column"""
     return Column.invoke_anonymous_function(col, "BIN")
 
 

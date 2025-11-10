@@ -2933,10 +2933,6 @@ class Parser(metaclass=_Parser):
         if self._match_set(self.LAMBDAS):
             return self.LAMBDAS[self._prev.token_type](self, expressions)
 
-        self._retreat(index)
-
-        this: t.Optional[exp.Expression]
-
         if self._match(TokenType.DISTINCT):
             this = self.expression(
                 exp.Distinct, expressions=self._parse_csv(self._parse_conjunction)

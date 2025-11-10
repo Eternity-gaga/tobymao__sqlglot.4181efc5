@@ -3904,8 +3904,6 @@ class Parser(metaclass=_Parser):
         if not self._match_texts(("=", "TO")):
             self._retreat(index)
             return None
-
-        right = self._parse_statement() or self._parse_id_var()
         this = self.expression(
             exp.EQ,
             this=left,

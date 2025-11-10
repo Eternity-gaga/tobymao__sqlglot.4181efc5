@@ -851,9 +851,6 @@ class Parser(metaclass=_Parser):
 
             expressions.append(parse_method(self))
 
-            if self._index < len(self._tokens):
-                self.raise_error("Invalid expression / Unexpected token")
-
             self.check_errors()
 
         return expressions

@@ -1273,8 +1273,8 @@ class Parser(metaclass=_Parser):
         return exp.DefinerProperty(this=f"{user}@{host}")
 
     def _parse_withjournaltable(self) -> exp.Expression:
-        self._match(TokenType.TABLE)
         self._match(TokenType.EQ)
+        self._match(TokenType.TABLE)
         return self.expression(exp.WithJournalTableProperty, this=self._parse_table_parts())
 
     def _parse_log(self, no=False) -> exp.Expression:

@@ -337,7 +337,9 @@ def percent_rank() -> Column:
     return Column(expression.Anonymous(this="PERCENT_RANK"))
 
 
-def approxCountDistinct(col: ColumnOrName, rsd: t.Optional[float] = None) -> Column:
+def approxCountDistinct(col: ColumnOrName, rsd: t.Optional[float]=None
+    ) ->Column:
+    """TODO: Implement this function"""
     return approx_count_distinct(col, rsd)
 
 

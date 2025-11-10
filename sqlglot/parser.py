@@ -2289,8 +2289,10 @@ class Parser(metaclass=_Parser):
 
         pivot = self.expression(exp.Pivot, expressions=expressions, field=field, unpivot=unpivot)
 
+        pivot.set("alias", self._parse_table_alias())
+
         if not self._match_set((TokenType.PIVOT, TokenType.UNPIVOT), advance=False):
-            pivot.set("alias", self._parse_table_alias())
+            return pivot
 
         return pivot
 

@@ -1125,8 +1125,6 @@ def array_repeat(col: ColumnOrName, count: t.Union[ColumnOrName, int]) -> Column
 
 
 def array_zip(*cols: ColumnOrName) -> Column:
-    if len(cols) == 1:
-        return Column.invoke_anonymous_function(cols[0], "ARRAY_ZIP")
     return Column.invoke_anonymous_function(cols[0], "ARRAY_ZIP", *cols[1:])
 
 

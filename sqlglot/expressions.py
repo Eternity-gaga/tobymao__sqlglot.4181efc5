@@ -1590,7 +1590,7 @@ class IsolatedLoadingProperty(Property):
 
 
 class JournalProperty(Property):
-    arg_types = {"no": True, "dual": False, "before": False}
+    arg_types = {'no': True, 'dual': False, 'before': False}
 
 
 class LanguageProperty(Property):

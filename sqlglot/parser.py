@@ -1542,11 +1542,11 @@ class Parser(metaclass=_Parser):
                 row_format=self._parse_row_format(match_row=True),
             )
         else:
+            self._match(TokenType.INTO)
+            self._match(TokenType.TABLE)
             if self._match(TokenType.OR):
                 alternative = self._match_texts(self.INSERT_ALTERNATIVES) and self._prev.text
 
-            self._match(TokenType.INTO)
-            self._match(TokenType.TABLE)
             this = self._parse_table(schema=True)
 
         return self.expression(

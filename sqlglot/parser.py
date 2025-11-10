@@ -1967,17 +1967,6 @@ class Parser(metaclass=_Parser):
         outer_apply = self._match_pair(TokenType.OUTER, TokenType.APPLY)
         cross_apply = self._match_pair(TokenType.CROSS, TokenType.APPLY)
 
-        if outer_apply or cross_apply:
-            this = self._parse_select(table=True)
-            view = None
-            outer = not cross_apply
-        elif self._match(TokenType.LATERAL):
-            this = self._parse_select(table=True)
-            view = self._match(TokenType.VIEW)
-            outer = self._match(TokenType.OUTER)
-        else:
-            return None
-
         if not this:
             this = self._parse_function() or self._parse_id_var(any_token=False)
             while self._match(TokenType.DOT):

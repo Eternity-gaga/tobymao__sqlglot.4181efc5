@@ -1354,9 +1354,9 @@ class Parser(metaclass=_Parser):
         self._match_text_seq("BLOCKCOMPRESSION")
         self._match(TokenType.EQ)
         always = self._match_text_seq("ALWAYS")
-        manual = self._match_text_seq("MANUAL")
-        never = self._match_text_seq("NEVER")
-        default = self._match_text_seq("DEFAULT")
+        manual = self._match_text_seq("MANUAL") if not always else None
+        never = self._match_text_seq("NEVER") if not (always or manual) else None
+        default = self._match_text_seq("DEFAULT") if not (always or manual or never) else None
         autotemp = None
         if self._match_text_seq("AUTOTEMP"):
             autotemp = self._parse_schema()

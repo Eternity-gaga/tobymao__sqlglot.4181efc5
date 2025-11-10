@@ -2336,7 +2336,7 @@ class Parser(metaclass=_Parser):
 
     def _parse_grouping_sets(self) -> t.Optional[t.List[t.Optional[exp.Expression]]]:
         if not self._match(TokenType.GROUPING_SETS):
-            return None
+            return []
 
         return self._parse_wrapped_csv(self._parse_grouping_set)
 

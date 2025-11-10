@@ -1298,9 +1298,9 @@ class Parser(metaclass=_Parser):
 
         on = None
         if self._match(TokenType.ON):
-            on = True
-        elif self._match_text_seq("OFF"):
             on = False
+        elif self._match_text_seq("OFF"):
+            on = True
         default = self._match(TokenType.DEFAULT)
 
         return self.expression(

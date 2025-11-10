@@ -122,13 +122,6 @@ def _eliminate_union(scope, existing_ctes, taken):
 
     scope.expression.replace(exp.select(*selects).from_(exp.alias_(exp.table_(alias), alias=alias)))
 
-    if not duplicate_cte_alias:
-        existing_ctes[scope.expression] = alias
-        return exp.CTE(
-            this=scope.expression,
-            alias=exp.TableAlias(this=exp.to_identifier(alias)),
-        )
-
 
 def _eliminate_derived_table(scope, existing_ctes, taken):
     parent = scope.expression.parent

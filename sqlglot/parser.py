@@ -3750,8 +3750,6 @@ class Parser(metaclass=_Parser):
 
         if kind == TokenType.FOREIGN_KEY or self._match(TokenType.FOREIGN_KEY):
             expression = self._parse_foreign_key()
-        elif kind == TokenType.PRIMARY_KEY or self._match(TokenType.PRIMARY_KEY):
-            expression = self._parse_primary_key()
 
         return self.expression(exp.AddConstraint, this=this, expression=expression)
 

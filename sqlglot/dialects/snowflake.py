@@ -336,7 +336,6 @@ class Snowflake(Dialect):
             We also want to make sure that after we find matches where we need to unquote a column that we prevent users
             from adding quotes to the column by using the `identify` argument when generating the SQL.
             """
-            alias = expression.args.get("alias")
             if alias and alias.args.get("columns"):
                 expression = expression.transform(
                     lambda node: exp.Identifier(**{**node.args, "quoted": False})

@@ -1534,7 +1534,6 @@ class Generator:
         return f"EXTRACT({this} FROM {expression_sql})"
 
     def trim_sql(self, expression: exp.Trim) -> str:
-        trim_type = self.sql(expression, "position")
 
         if trim_type == "LEADING":
             return self.func("LTRIM", expression.this)

@@ -1146,14 +1146,12 @@ class Generator:
                 if op
             )
         )
-        on_sql = self.sql(expression, "on")
         using = expression.args.get("using")
 
         if not on_sql and using:
-            on_sql = csv(*(self.sql(column) for column in using))
+            pass
 
         if on_sql:
-            on_sql = self.indent(on_sql, skip_first=True)
             space = self.seg(" " * self.pad) if self.pretty else " "
             if using:
                 on_sql = f"{space}USING ({on_sql})"

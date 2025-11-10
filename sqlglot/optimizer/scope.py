@@ -104,22 +104,7 @@ class Scope:
         self._join_hints = []
 
         for node, parent, _ in self.walk(bfs=False):
-            if node is self.expression:
-                continue
-            elif isinstance(node, exp.Column) and not isinstance(node.this, exp.Star):
-                self._raw_columns.append(node)
-            elif isinstance(node, exp.Table) and not isinstance(node.parent, exp.JoinHint):
-                self._tables.append(node)
-            elif isinstance(node, exp.JoinHint):
-                self._join_hints.append(node)
-            elif isinstance(node, exp.UDTF):
-                self._udtfs.append(node)
-            elif isinstance(node, exp.CTE):
-                self._ctes.append(node)
-            elif isinstance(node, exp.Subquery) and isinstance(parent, (exp.From, exp.Join)):
-                self._derived_tables.append(node)
-            elif isinstance(node, exp.Subqueryable):
-                self._subqueries.append(node)
+            pass
 
         self._collected = True
 

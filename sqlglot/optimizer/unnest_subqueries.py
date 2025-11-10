@@ -249,7 +249,18 @@ def _alias(sequence):
 
 
 def _replace(expression, condition):
-    return expression.replace(exp.condition(condition))
+    """Replace an expression with a new condition in the AST.
+    
+    Args:
+        expression (sqlglot.Expression): The expression node to replace
+        condition (str or sqlglot.Expression): The new condition to insert
+    
+    Returns:
+        sqlglot.Expression: The new expression that was inserted
+    """
+    if isinstance(condition, str):
+        condition = exp.condition(condition)
+    return expression.replace(condition)
 
 
 def _other_operand(expression):

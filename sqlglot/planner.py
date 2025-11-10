@@ -136,7 +136,7 @@ class Step:
                     if isinstance(operand, exp.Column):
                         continue
                     if operand not in operands:
-                        operands[operand] = f"_a_{next(sequence)}"
+                        pass
                     operand.replace(exp.column(operands[operand], quoted=True))
 
         for e in expression.expressions:

@@ -2732,13 +2732,8 @@ class Window(Expression):
 
 
 class WindowSpec(Expression):
-    arg_types = {
-        "kind": False,
-        "start": False,
-        "start_side": False,
-        "end": False,
-        "end_side": False,
-    }
+    arg_types = {'kind': False, 'start': False, 'start_side': False, 'end':
+        False, 'end_side': False}
 
 
 class Where(Expression):

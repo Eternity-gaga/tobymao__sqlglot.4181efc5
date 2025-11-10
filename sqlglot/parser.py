@@ -2965,10 +2965,15 @@ class Parser(metaclass=_Parser):
         return self.expression(exp.Schema, this=this, expressions=args)
 
     def _parse_column_def(self, this: t.Optional[exp.Expression]) -> t.Optional[exp.Expression]:
+
+        if not kind and not constraints:
+            return this
         kind = self._parse_types()
 
         if self._match_text_seq("FOR", "ORDINALITY"):
             return self.expression(exp.ColumnDef, this=this, ordinality=True)
+
+        return self.expression(exp.ColumnDef, this=this, kind=kind, constraints=constraints)
 
         constraints = []
         while True:
@@ -2976,11 +2981,6 @@ class Parser(metaclass=_Parser):
             if not constraint:
                 break
             constraints.append(constraint)
-
-        if not kind and not constraints:
-            return this
-
-        return self.expression(exp.ColumnDef, this=this, kind=kind, constraints=constraints)
 
     def _parse_auto_increment(self) -> exp.Expression:
         start = None

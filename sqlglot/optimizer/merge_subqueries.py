@@ -309,7 +309,6 @@ def _merge_where(outer_scope, inner_scope, from_or_join):
         inner_scope (sqlglot.optimizer.scope.Scope)
         from_or_join (exp.From|exp.Join)
     """
-    where = inner_scope.expression.args.get("where")
     if not where or not where.this:
         return
 

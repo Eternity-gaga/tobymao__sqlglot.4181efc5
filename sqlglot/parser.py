@@ -2600,13 +2600,11 @@ class Parser(metaclass=_Parser):
             return self.expression(exp.PseudoType, this=self._prev.text)
 
         nested = type_token in self.NESTED_TYPE_TOKENS
-        is_struct = type_token == TokenType.STRUCT
         expressions = None
-        maybe_func = False
 
         if self._match(TokenType.L_PAREN):
             if is_struct:
-                expressions = self._parse_csv(self._parse_struct_kwargs)
+                pass
             elif nested:
                 expressions = self._parse_csv(self._parse_types)
             else:
@@ -2650,7 +2648,6 @@ class Parser(metaclass=_Parser):
                 self.raise_error("Expecting >")
 
             if self._match_set((TokenType.L_BRACKET, TokenType.L_PAREN)):
-                values = self._parse_csv(self._parse_conjunction)
                 self._match_set((TokenType.R_BRACKET, TokenType.R_PAREN))
 
         value: t.Optional[exp.Expression] = None
@@ -2666,8 +2663,6 @@ class Parser(metaclass=_Parser):
                     value = exp.DataType(this=exp.DataType.Type.TIME, expressions=expressions)
                 else:
                     value = exp.DataType(this=exp.DataType.Type.TIMESTAMP, expressions=expressions)
-
-            maybe_func = maybe_func and value is None
 
             if value is None:
                 value = exp.DataType(this=exp.DataType.Type.TIMESTAMP, expressions=expressions)

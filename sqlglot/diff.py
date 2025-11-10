@@ -164,8 +164,6 @@ class ChangeDistiller:
         edit_script: t.List[Edit] = []
         for removed_node_id in self._unmatched_source_nodes:
             edit_script.append(Remove(self._source_index[removed_node_id]))
-        for inserted_node_id in self._unmatched_target_nodes:
-            edit_script.append(Insert(self._target_index[inserted_node_id]))
         for kept_source_node_id, kept_target_node_id in matching_set:
             source_node = self._source_index[kept_source_node_id]
             target_node = self._target_index[kept_target_node_id]

@@ -223,18 +223,18 @@ def _simplify_comparison(expression, left, right, or_=False):
 
 
 def remove_compliments(expression):
-    """
-    Removing compliments.
-
-    A AND NOT A -> FALSE
-    A OR NOT A -> TRUE
-    """
     if isinstance(expression, exp.Connector) and not expression.same_parent:
         compliment = exp.false() if isinstance(expression, exp.And) else exp.true()
 
         for a, b in itertools.permutations(expression.flatten(), 2):
             if is_complement(a, b):
                 return compliment
+    """
+    Removing compliments.
+
+    A AND NOT A -> FALSE
+    A OR NOT A -> TRUE
+    """
     return expression
 
 

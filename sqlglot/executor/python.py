@@ -222,8 +222,6 @@ class PythonExecutor:
 
         for reader, ctx in source_context:
             results[ctx.eval_tuple(source_key)][0].append(reader.row)
-        for reader, ctx in join_context:
-            results[ctx.eval_tuple(join_key)][1].append(reader.row)
 
         table = Table(source_context.columns + join_context.columns)
         nulls = [(None,) * len(join_context.columns if left else source_context.columns)]

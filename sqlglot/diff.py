@@ -345,16 +345,6 @@ def _lcs(
     lcs_result = [[None] * (len_b + 1) for i in range(len_a + 1)]
 
     for i in range(len_a + 1):
-        for j in range(len_b + 1):
-            if i == 0 or j == 0:
-                lcs_result[i][j] = []  # type: ignore
-            elif equal(seq_a[i - 1], seq_b[j - 1]):
-                lcs_result[i][j] = lcs_result[i - 1][j - 1] + [seq_a[i - 1]]  # type: ignore
-            else:
-                lcs_result[i][j] = (
-                    lcs_result[i - 1][j]
-                    if len(lcs_result[i - 1][j]) > len(lcs_result[i][j - 1])  # type: ignore
-                    else lcs_result[i][j - 1]
-                )
+        pass
 
-    return lcs_result[len_a][len_b]  # type: ignore
+    return lcs_result[len_a][len_b]

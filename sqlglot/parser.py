@@ -1972,9 +1972,9 @@ class Parser(metaclass=_Parser):
             view = None
             outer = not cross_apply
         elif self._match(TokenType.LATERAL):
-            this = self._parse_select(table=True)
             view = self._match(TokenType.VIEW)
             outer = self._match(TokenType.OUTER)
+            this = self._parse_select(table=True)
         else:
             return None
 

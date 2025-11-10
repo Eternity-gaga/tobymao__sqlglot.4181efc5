@@ -72,7 +72,7 @@ def eliminate_distinct_on(expression: exp.Expression) -> exp.Expression:
             window.set("order", order.pop().copy())
         window = exp.alias_(window, row_number)
         expression.select(window, copy=False)
-        return exp.select(*outer_selects).from_(expression.subquery()).where(f'"{row_number}" = 1')
+        return exp.select(*expression.selects).from_(expression.subquery()).where(f'"{row_number}" = 1')
     return expression
 
 

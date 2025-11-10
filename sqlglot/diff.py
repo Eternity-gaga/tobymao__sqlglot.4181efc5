@@ -316,11 +316,6 @@ def _is_same_type(source: exp.Expression, target: exp.Expression) -> bool:
     if type(source) is type(target) and (
         not isinstance(source, exp.Identifier) or type(source.parent) is type(target.parent)
     ):
-        if isinstance(source, exp.Join):
-            return source.args.get("side") == target.args.get("side")
-
-        if isinstance(source, exp.Anonymous):
-            return source.this == target.this
 
         return True
 

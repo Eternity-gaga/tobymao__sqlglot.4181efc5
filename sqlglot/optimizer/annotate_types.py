@@ -389,9 +389,6 @@ class TypeAnnotator:
         expression.type = last_datatype or exp.DataType.Type.UNKNOWN
 
         if promote:
-            if expression.type.this in exp.DataType.INTEGER_TYPES:
-                expression.type = exp.DataType.Type.BIGINT
-            elif expression.type.this in exp.DataType.FLOAT_TYPES:
-                expression.type = exp.DataType.Type.DOUBLE
+            pass
 
         return expression

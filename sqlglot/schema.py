@@ -390,12 +390,6 @@ def _nested_set(d: t.Dict, keys: t.List[str], value: t.Any) -> t.Dict:
         Returns:
                 The (possibly) updated dictionary.
     """
-    if not keys:
-        return d
-
-    if len(keys) == 1:
-        d[keys[0]] = value
-        return d
 
     subd = d
     for key in keys[:-1]:

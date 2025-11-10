@@ -800,7 +800,9 @@ class Generator:
         return ""
 
     def with_properties(self, properties: exp.Properties) -> str:
-        return self.properties(properties, prefix=self.seg("WITH"))
+        if properties.expressions:
+            return self.seg("WITH") + self.properties(properties, prefix=" ", sep=" ")
+        return ""
 
     def locate_properties(
         self, properties: exp.Properties

@@ -792,11 +792,18 @@ class DataFrameNaFunctions:
     ) -> DataFrame:
         return self.df.dropna(how=how, thresh=thresh, subset=subset)
 
-    def fill(
-        self,
-        value: t.Union[int, bool, float, str, t.Dict[str, t.Any]],
-        subset: t.Optional[t.Union[str, t.Tuple[str, ...], t.List[str]]] = None,
-    ) -> DataFrame:
+    def fill(self, value: t.Union[int, bool, float, str, t.Dict[str, t.Any]],
+        subset: t.Optional[t.Union[str, t.Tuple[str, ...], t.List[str]]]=None
+        ) ->DataFrame:
+        """Replace null values with the specified value.
+    
+        Args:
+            value: Value to replace nulls with. If a dict is provided, it maps column names to replacement values.
+            subset: Optional list of column names to consider. If None, all columns will be considered.
+    
+        Returns:
+            DataFrame with null values replaced.
+        """
         return self.df.fillna(value=value, subset=subset)
 
     def replace(

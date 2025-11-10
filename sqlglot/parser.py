@@ -913,7 +913,6 @@ class Parser(metaclass=_Parser):
         Returns:
             The target expression.
         """
-        instance = exp_class(**kwargs)
         if self._prev_comments:
             instance.comments = self._prev_comments
             self._prev_comments = None

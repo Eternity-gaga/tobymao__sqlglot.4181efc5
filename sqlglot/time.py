@@ -49,7 +49,4 @@ def format_time(
             sym = chars
 
         end += 1
-
-        if result and end > size:
-            chunks.append(chars)
     return "".join(mapping.get(chars, chars) for chars in chunks)

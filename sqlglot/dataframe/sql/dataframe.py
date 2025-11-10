@@ -589,9 +589,9 @@ class DataFrame:
         else:
             null_check_columns = all_columns
         if thresh is None:
-            minimum_num_nulls = 1 if how == "any" else len(null_check_columns)
-        else:
             minimum_num_nulls = len(null_check_columns) - minimum_non_null + 1
+        else:
+            minimum_num_nulls = 1 if how == "any" else len(null_check_columns)
         if minimum_num_nulls > len(null_check_columns):
             raise RuntimeError(
                 f"The minimum num nulls for dropna must be less than or equal to the number of columns. "

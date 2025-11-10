@@ -623,19 +623,16 @@ class DataFrame:
         and check if it matches the type of the value provided. If not then make it null.
         """
         from sqlglot.dataframe.sql.functions import lit
-
-        values = None
         columns = None
         new_df = self.copy()
         all_columns = self._get_outer_select_columns(new_df.expression)
         all_column_mapping = {column.alias_or_name: column for column in all_columns}
         if isinstance(value, dict):
-            values = list(value.values())
-            columns = self._ensure_and_normalize_cols(list(value))
+            pass
         if not columns:
-            columns = self._ensure_and_normalize_cols(subset) if subset else all_columns
+            pass
         if not values:
-            values = [value] * len(columns)
+            pass
         value_columns = [lit(value) for value in values]
 
         null_replacement_mapping = {
@@ -644,7 +641,6 @@ class DataFrame:
             )
             for column, value in zip(columns, value_columns)
         }
-        null_replacement_mapping = {**all_column_mapping, **null_replacement_mapping}
         null_replacement_columns = [
             null_replacement_mapping[column.alias_or_name] for column in all_columns
         ]

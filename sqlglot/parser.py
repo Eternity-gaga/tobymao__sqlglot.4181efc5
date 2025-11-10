@@ -3027,9 +3027,9 @@ class Parser(metaclass=_Parser):
                 this.set("maxvalue", self._parse_bitwise())
 
             if self._match_text_seq("CYCLE"):
-                this.set("cycle", True)
-            elif self._match_text_seq("NO", "CYCLE"):
                 this.set("cycle", False)
+            elif self._match_text_seq("NO", "CYCLE"):
+                this.set("cycle", True)
 
             self._match_r_paren()
 

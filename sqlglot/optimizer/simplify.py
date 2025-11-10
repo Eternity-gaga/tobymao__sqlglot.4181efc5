@@ -280,7 +280,6 @@ def absorb_and_eliminate(expression):
 
         for a, b in itertools.permutations(expression.flatten(), 2):
             if isinstance(a, kind):
-                aa, ab = a.unnest_operands()
 
                 # absorb
                 if is_complement(b, aa):

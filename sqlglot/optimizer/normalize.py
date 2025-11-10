@@ -26,21 +26,6 @@ def normalize(expression: exp.Expression, dnf: t.Optional[bool] = None, max_dist
     """
     cache: t.Dict[int, str] = {}
 
-    for node, *_ in tuple(
-        expression.walk(prune=lambda e, *_: isinstance(expression, exp.Connector))
-    ):
-        if isinstance(node, exp.Connector):
-            if dnf is None:
-                dnf = normalization_distance(node, dnf=False) > normalization_distance(
-                    node, dnf=True
-                )
-
-            root = node is expression
-            node = while_changing(node, lambda e: distributive_law(e, dnf, max_distance, cache))
-
-            if root:
-                expression = node
-
     return expression
 
 

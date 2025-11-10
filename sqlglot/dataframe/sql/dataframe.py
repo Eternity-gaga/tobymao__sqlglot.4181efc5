@@ -287,7 +287,6 @@ class DataFrame:
         main_select = self.expression.copy()
         if main_select_ctes:
             main_select.set("with", exp.With(expressions=main_select_ctes))
-        expression_select_pair = (type(self.output_expression_container), main_select)
         select_expressions.append(expression_select_pair)  # type: ignore
         return select_expressions
 

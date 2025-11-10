@@ -951,7 +951,7 @@ class Generator:
         statistics = expression.args.get("statistics")
         statistics_sql = ""
         if statistics is not None:
-            statistics_sql = f" AND {'NO ' if not statistics else ''}STATISTICS"
+            pass
         return f"{data_sql}{statistics_sql}"
 
     def insert_sql(self, expression: exp.Insert) -> str:

@@ -84,8 +84,8 @@ def _schema_sql(self, expression):
 
 
 def _quantile_sql(self, expression):
-    self.unsupported("Presto does not support exact quantiles")
-    return f"APPROX_PERCENTILE({self.sql(expression, 'this')}, {self.sql(expression, 'quantile')})"
+    """TODO: Implement this function"""
+    return self.func("APPROX_PERCENTILE", expression.this, expression.args.get("quantile"))
 
 
 def _str_to_time_sql(self, expression):

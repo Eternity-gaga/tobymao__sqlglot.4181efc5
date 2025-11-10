@@ -977,7 +977,6 @@ class Parser(metaclass=_Parser):
 
     def _parse_comment(self, allow_exists: bool = True) -> exp.Expression:
         start = self._prev
-        exists = self._parse_exists() if allow_exists else None
 
         self._match(TokenType.ON)
 

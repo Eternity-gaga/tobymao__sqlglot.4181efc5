@@ -1467,7 +1467,7 @@ class Parser(metaclass=_Parser):
         return exp.OnCommitProperty()
 
     def _parse_distkey(self) -> exp.Expression:
-        return self.expression(exp.DistKeyProperty, this=self._parse_wrapped(self._parse_id_var))
+        return self.expression(exp.DistKeyProperty, this=self._parse_wrapped(self._parse_id_var()))
 
     def _parse_create_like(self) -> t.Optional[exp.Expression]:
         table = self._parse_table(schema=True)

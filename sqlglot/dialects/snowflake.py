@@ -94,10 +94,6 @@ def _parse_date_part(self):
             scale = 10**3
         elif name.startswith("EPOCH_MICROSECOND"):
             scale = 10**6
-        elif name.startswith("EPOCH_NANOSECOND"):
-            scale = 10**9
-        else:
-            scale = None
 
         ts = self.expression(exp.Cast, this=expression, to=exp.DataType.build("TIMESTAMP"))
         to_unix = self.expression(exp.TimeToUnix, this=ts)

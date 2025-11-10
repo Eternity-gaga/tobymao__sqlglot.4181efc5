@@ -2085,7 +2085,8 @@ class Select(Subqueryable):
         **QUERY_MODIFIERS,
     }
 
-    def from_(self, *expressions, append=True, dialect=None, copy=True, **opts) -> Select:
+    def from_(self, *expressions, append=True, dialect=None, copy=True, **opts
+        ) ->Select:
         """
         Set the FROM expression.
 

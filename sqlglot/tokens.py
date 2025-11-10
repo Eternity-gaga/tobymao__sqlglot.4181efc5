@@ -792,9 +792,6 @@ class Tokenizer(metaclass=_Tokenizer):
             self._start = self._current
             self._advance()
 
-            if self._char is None:
-                break
-
             if self._char not in self.WHITE_SPACE:
                 if self._char.isdigit():
                     self._scan_number()
@@ -802,9 +799,6 @@ class Tokenizer(metaclass=_Tokenizer):
                     self._scan_identifier(self._IDENTIFIERS[self._char])
                 else:
                     self._scan_keywords()
-
-            if until and until():
-                break
 
     def _chars(self, size: int) -> str:
         if size == 1:

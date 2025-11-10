@@ -739,8 +739,9 @@ def lower(col: ColumnOrName) -> Column:
     return Column.invoke_expression_over_column(col, expression.Lower)
 
 
-def ascii(col: ColumnOrLiteral) -> Column:
-    return Column.invoke_anonymous_function(col, "ASCII")
+def ascii(col: ColumnOrLiteral) ->Column:
+    """Returns the ASCII code of the first character of the string column or literal"""
+    return Column.invoke_expression_over_column(col, expression.Ascii)
 
 
 def base64(col: ColumnOrLiteral) -> Column:

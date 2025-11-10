@@ -32,11 +32,6 @@ def eliminate_subqueries(expression):
 
     root = build_scope(expression)
 
-    # Map of alias->Scope|Table
-    # These are all aliases that are already used in the expression.
-    # We don't want to create new CTEs that conflict with these names.
-    taken = {}
-
     # All CTE aliases in the root scope are taken
     for scope in root.cte_scopes:
         taken[scope.expression.parent.alias] = scope
@@ -50,12 +45,6 @@ def eliminate_subqueries(expression):
                 if isinstance(source, exp.Table)
             }
         )
-
-    # Map of Expression->alias
-    # Existing CTES in the root expression. We'll use this for deduplication.
-    existing_ctes = {}
-
-    with_ = root.expression.args.get("with")
     recursive = False
     if with_:
         recursive = with_.args.get("recursive")

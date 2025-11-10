@@ -19,51 +19,31 @@ class PythonExecutor:
         self.tables = tables or {}
 
     def execute(self, plan):
-        running = set()
-        finished = set()
-        queue = set(plan.leaves)
-        contexts = {}
+        """Execute a query plan by processing each step in sequence.
 
-        while queue:
-            node = queue.pop()
-            try:
-                context = self.context(
-                    {
-                        name: table
-                        for dep in node.dependencies
-                        for name, table in contexts[dep].tables.items()
-                    }
-                )
-                running.add(node)
+        Args:
+            plan: A sequence of steps representing the query plan to execute.
 
-                if isinstance(node, planner.Scan):
-                    contexts[node] = self.scan(node, context)
-                elif isinstance(node, planner.Aggregate):
-                    contexts[node] = self.aggregate(node, context)
-                elif isinstance(node, planner.Join):
-                    contexts[node] = self.join(node, context)
-                elif isinstance(node, planner.Sort):
-                    contexts[node] = self.sort(node, context)
-                elif isinstance(node, planner.SetOperation):
-                    contexts[node] = self.set_operation(node, context)
-                else:
-                    raise NotImplementedError
+        Returns:
+            The final context after executing all steps in the plan.
+        """
+        context = None
 
-                running.remove(node)
-                finished.add(node)
+        for step in plan:
+            if isinstance(step, planner.Scan):
+                context = self.scan(step, context or self.context({}))
+            elif isinstance(step, planner.Join):
+                context = self.join(step, context)
+            elif isinstance(step, planner.Aggregate):
+                context = self.aggregate(step, context)
+            elif isinstance(step, planner.Sort):
+                context = self.sort(step, context)
+            elif isinstance(step, planner.SetOperation):
+                context = self.set_operation(step, context)
+            else:
+                raise ExecuteError(f"Unknown step type: {type(step).__name__}")
 
-                for dep in node.dependents:
-                    if dep not in running and all(d in contexts for d in dep.dependencies):
-                        queue.add(dep)
-
-                for dep in node.dependencies:
-                    if all(d in finished for d in dep.dependents):
-                        contexts.pop(dep)
-            except Exception as e:
-                raise ExecuteError(f"Step '{node.id}' failed: {e}") from e
-
-        root = plan.root
-        return contexts[root].tables[root.name]
+        return context
 
     def generate(self, expression):
         """Convert a SQL expression into literal Python code and compile it into bytecode."""

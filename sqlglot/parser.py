@@ -4068,9 +4068,6 @@ class Parser(metaclass=_Parser):
                 parent = column.parent
 
                 while isinstance(parent, exp.Dot):
-                    if not isinstance(parent.parent, exp.Dot):
-                        parent.replace(dot_or_id)
-                        break
                     parent = parent.parent
                 else:
                     column.replace(dot_or_id)

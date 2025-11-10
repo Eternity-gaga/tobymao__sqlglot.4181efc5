@@ -150,19 +150,29 @@ def _serial_to_generated(expression):
 
 
 def _generate_series(args):
-    # The goal is to convert step values like '1 day' or INTERVAL '1 day' into INTERVAL '1' day
-    step = seq_get(args, 2)
-
-    if step is None:
-        # Postgres allows calls with just two arguments -- the "step" argument defaults to 1
-        return exp.GenerateSeries.from_arg_list(args)
-
-    if step.is_string:
-        args[2] = exp.to_interval(step.this)
-    elif isinstance(step, exp.Interval) and not step.args.get("unit"):
-        args[2] = exp.to_interval(step.this.this)
-
-    return exp.GenerateSeries.from_arg_list(args)
+    """Generate a series of values between start and stop points.
+    
+    Args:
+        args: List of arguments which could be:
+            - start, stop
+            - start, stop, step
+            - start, stop, step interval
+    
+    Returns:
+        exp.GenerateSeries expression
+    """
+    if len(args) == 2:
+        return exp.GenerateSeries(this=args[0], expression=args[1])
+    elif len(args) == 3:
+        if isinstance(args[2], exp.Interval):
+            return exp.GenerateSeries(
+                this=args[0],
+                expression=args[1],
+                incremental=args[2].this,
+                unit=args[2].args.get("unit"),
+            )
+        return exp.GenerateSeries(this=args[0], expression=args[1], incremental=args[2])
+    return exp.GenerateSeries()
 
 
 def _to_timestamp(args):

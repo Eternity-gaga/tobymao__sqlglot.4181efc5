@@ -127,14 +127,12 @@ def join_condition(join):
             Tuple of (source key, join key, remaining predicate)
     """
     name = join.this.alias_or_name
-    on = (join.args.get("on") or exp.true()).copy()
     source_key = []
     join_key = []
 
     def extract_condition(condition):
         left, right = condition.unnest_operands()
         left_tables = exp.column_table_names(left)
-        right_tables = exp.column_table_names(right)
 
         if name in left_tables and name not in right_tables:
             join_key.append(left)
@@ -162,7 +160,6 @@ def join_condition(join):
         conditions = None
 
         for condition in on.flatten():
-            parts = [part for part in condition.flatten() if isinstance(part, exp.EQ)]
             if conditions is None:
                 conditions = parts
             else:

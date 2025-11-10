@@ -63,28 +63,6 @@ def eliminate_subqueries(expression):
             existing_ctes[cte.this] = cte.alias
     new_ctes = []
 
-    # We're adding more CTEs, but we want to maintain the DAG order.
-    # Derived tables within an existing CTE need to come before the existing CTE.
-    for cte_scope in root.cte_scopes:
-        # Append all the new CTEs from this existing CTE
-        for scope in cte_scope.traverse():
-            if scope is cte_scope:
-                # Don't try to eliminate this CTE itself
-                continue
-            new_cte = _eliminate(scope, existing_ctes, taken)
-            if new_cte:
-                new_ctes.append(new_cte)
-
-        # Append the existing CTE itself
-        new_ctes.append(cte_scope.expression.parent)
-
-    # Now append the rest
-    for scope in itertools.chain(root.union_scopes, root.subquery_scopes, root.table_scopes):
-        for child_scope in scope.traverse():
-            new_cte = _eliminate(child_scope, existing_ctes, taken)
-            if new_cte:
-                new_ctes.append(new_cte)
-
     if new_ctes:
         expression.set("with", exp.With(expressions=new_ctes, recursive=recursive))
 

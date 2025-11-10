@@ -1272,7 +1272,6 @@ class Generator:
         nulls_last = not nulls_first
         nulls_are_large = self.null_ordering == "nulls_are_large"
         nulls_are_small = self.null_ordering == "nulls_are_small"
-        nulls_are_last = self.null_ordering == "nulls_are_last"
 
         sort_order = " DESC" if desc else ""
         nulls_sort_change = ""

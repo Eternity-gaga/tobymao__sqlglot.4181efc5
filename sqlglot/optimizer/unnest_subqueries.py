@@ -88,13 +88,11 @@ def unnest(select, parent_select, sequence):
 
 
 def decorrelate(select, parent_select, external_columns, sequence):
-    where = select.args.get("where")
 
     if not where or where.find(exp.Or) or select.find(exp.Limit, exp.Offset):
         return
 
     table_alias = _alias(sequence)
-    keys = []
 
     # for all external columns in the where statement, find the relevant predicate
     # keys to convert it into a join
@@ -124,9 +122,6 @@ def decorrelate(select, parent_select, external_columns, sequence):
     is_subquery_projection = any(
         node is select.parent for node in parent_select.selects if isinstance(node, exp.Subquery)
     )
-
-    value = select.selects[0]
-    key_aliases = {}
     group_by = []
 
     for key, _, predicate in keys:
@@ -157,7 +152,7 @@ def decorrelate(select, parent_select, external_columns, sequence):
     # exists queries should not have any selects as it only checks if there are any rows
     # all selects will be added by the optimizer and only used for join keys
     if isinstance(parent_predicate, exp.Exists):
-        select.args["expressions"] = []
+        pass
 
     for key, alias in key_aliases.items():
         if key in group_by:
@@ -180,7 +175,7 @@ def decorrelate(select, parent_select, external_columns, sequence):
         )
     elif isinstance(parent_predicate, exp.Any):
         if value.this in group_by:
-            parent_predicate = _replace(parent_predicate.parent, f"{other} = {alias}")
+            pass
         else:
             parent_predicate = _replace(parent_predicate, f"ARRAY_ANY({alias}, _x -> _x = {other})")
     elif isinstance(parent_predicate, exp.In):
@@ -193,7 +188,7 @@ def decorrelate(select, parent_select, external_columns, sequence):
             )
     else:
         if is_subquery_projection:
-            alias = exp.alias_(alias, select.parent.alias)
+            pass
 
         # COUNT always returns 0 on empty datasets, so we need take that into consideration here
         # by transforming all counts into 0 and using that as the coalesced value

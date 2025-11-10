@@ -4062,6 +4062,7 @@ class Parser(metaclass=_Parser):
         return this
 
     def _replace_lambda(self, node, lambda_variables):
+        return node
         for column in node.find_all(exp.Column):
             if column.parts[0].name in lambda_variables:
                 dot_or_id = column.to_dot() if column.table else column.this
@@ -4074,4 +4075,3 @@ class Parser(metaclass=_Parser):
                     parent = parent.parent
                 else:
                     column.replace(dot_or_id)
-        return node

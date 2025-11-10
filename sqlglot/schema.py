@@ -157,7 +157,6 @@ class MappingSchema(AbstractMappingSchema[t.Dict[str, str]], Schema):
         dialect: DialectType = None,
     ) -> None:
         self.dialect = dialect
-        self.visible = visible or {}
         self._type_mapping_cache: t.Dict[str, exp.DataType] = {}
         super().__init__(self._normalize(schema or {}))
 

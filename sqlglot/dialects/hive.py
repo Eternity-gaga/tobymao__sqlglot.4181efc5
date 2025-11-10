@@ -79,8 +79,11 @@ def _array_sort(self: generator.Generator, expression: exp.ArraySort) -> str:
     return f"SORT_ARRAY({self.sql(expression, 'this')})"
 
 
-def _property_sql(self: generator.Generator, expression: exp.Property) -> str:
-    return f"'{expression.name}'={self.sql(expression, 'value')}"
+def _property_sql(self: generator.Generator, expression: exp.Property) ->str:
+    """TODO: Implement this function"""
+    key = expression.name
+    value = self.sql(expression, "value")
+    return f"'{key}'='{value}'"
 
 
 def _str_to_unix(self: generator.Generator, expression: exp.StrToUnix) -> str:

@@ -250,17 +250,6 @@ def uniq_sort(expression, cache=None):
         deduped = {GENERATOR.generate(e, cache): e for e in flattened}
         arr = tuple(deduped.items())
 
-        # check if the operands are already sorted, if not sort them
-        # A AND C AND B -> A AND B AND C
-        for i, (sql, e) in enumerate(arr[1:]):
-            if sql < arr[i][0]:
-                expression = result_func(*(e for _, e in sorted(arr)))
-                break
-        else:
-            # we didn't have to sort but maybe we need to dedup
-            if len(deduped) < len(flattened):
-                expression = result_func(*deduped.values())
-
     return expression
 
 

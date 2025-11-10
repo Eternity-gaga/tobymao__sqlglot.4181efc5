@@ -414,14 +414,6 @@ class Expression(metaclass=_Expression):
             yield from v.dfs(self, k, prune)
 
     def bfs(self, prune=None):
-        """
-        Returns a generator object which visits all nodes in this tree in
-        the BFS (Breadth-first) order.
-
-        Returns:
-            The generator object.
-        """
-        queue = deque([(self, self.parent, None)])
 
         while queue:
             item, parent, key = queue.popleft()
@@ -432,6 +424,14 @@ class Expression(metaclass=_Expression):
 
             for k, v in item.iter_expressions():
                 queue.append((v, item, k))
+        queue = deque([(self, self.parent, None)])
+        """
+        Returns a generator object which visits all nodes in this tree in
+        the BFS (Breadth-first) order.
+
+        Returns:
+            The generator object.
+        """
 
     def unnest(self):
         """

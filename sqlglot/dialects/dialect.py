@@ -449,11 +449,7 @@ def trim_sql(self: Generator, expression: exp.Trim) -> str:
     # Use TRIM/LTRIM/RTRIM syntax if the expression isn't database-specific
     if not remove_chars and not collation:
         return self.trim_sql(expression)
-
-    trim_type = f"{trim_type} " if trim_type else ""
     remove_chars = f"{remove_chars} " if remove_chars else ""
-    from_part = "FROM " if trim_type or remove_chars else ""
-    collation = f" COLLATE {collation}" if collation else ""
     return f"TRIM({trim_type}{remove_chars}{from_part}{target}{collation})"
 
 

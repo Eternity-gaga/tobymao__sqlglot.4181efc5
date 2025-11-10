@@ -368,19 +368,6 @@ class MySQL(Dialect):
                 kind=kind,
             )
 
-        def _parse_set_item_names(self):
-            charset = self._parse_string() or self._parse_id_var()
-            if self._match_text_seq("COLLATE"):
-                collate = self._parse_string() or self._parse_id_var()
-            else:
-                collate = None
-            return self.expression(
-                exp.SetItem,
-                this=charset,
-                collate=collate,
-                kind="NAMES",
-            )
-
     class Generator(generator.Generator):
         LOCKING_READS_SUPPORTED = True
         NULL_ORDERING_SUPPORTED = False

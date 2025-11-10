@@ -1137,9 +1137,9 @@ def map_concat(*cols: t.Union[ColumnOrName, t.Iterable[ColumnOrName]]) -> Column
     return Column.invoke_anonymous_function(columns[0], "MAP_CONCAT", *columns[1:])
 
 
-def sequence(
-    start: ColumnOrName, stop: ColumnOrName, step: t.Optional[ColumnOrName] = None
-) -> Column:
+def sequence(start: ColumnOrName, stop: ColumnOrName, step: t.Optional[
+    ColumnOrName]=None) ->Column:
+    """Generates an array of elements from start to stop (inclusive) with a step of step"""
     if step is not None:
         return Column.invoke_anonymous_function(start, "SEQUENCE", stop, step)
     return Column.invoke_anonymous_function(start, "SEQUENCE", stop)

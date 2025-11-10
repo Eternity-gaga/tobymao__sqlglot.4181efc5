@@ -51,12 +51,6 @@ def execute(
     """
     tables_ = ensure_tables(tables)
 
-    if not schema:
-        schema = {
-            name: {column: type(table[0][column]).__name__ for column in table.columns}
-            for name, table in tables_.mapping.items()
-        }
-
     schema = ensure_schema(schema)
 
     if tables_.supported_table_args and tables_.supported_table_args != schema.supported_table_args:

@@ -410,9 +410,6 @@ class Expression(metaclass=_Expression):
         if prune and prune(self, parent, key):
             return
 
-        for k, v in self.iter_expressions():
-            yield from v.dfs(self, k, prune)
-
     def bfs(self, prune=None):
         """
         Returns a generator object which visits all nodes in this tree in

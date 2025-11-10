@@ -4046,24 +4046,29 @@ def _is_wrong_expression(expression, into):
     return isinstance(expression, Expression) and not isinstance(expression, into)
 
 
-def _apply_builder(
-    expression,
-    instance,
-    arg,
-    copy=True,
-    prefix=None,
-    into=None,
-    dialect=None,
-    **opts,
-):
-    if _is_wrong_expression(expression, into):
-        expression = into(this=expression)
+def _apply_builder(expression, instance, arg, copy=True, prefix=None, into=None, dialect=None, **opts):
+    """
+    Applies a builder pattern to modify an expression instance.
+
+    Args:
+        expression: The expression to apply. Can be a string or Expression.
+        instance: The instance to modify.
+        arg: The argument name to set on the instance.
+        copy: Whether to copy the instance before modifying.
+        prefix: Optional prefix for parsing the expression.
+        into: Optional type to parse the expression into.
+        dialect: The dialect to use for parsing.
+        **opts: Additional options for parsing.
+
+    Returns:
+        The modified instance with the expression applied.
+    """
     instance = _maybe_copy(instance, copy)
     expression = maybe_parse(
-        sql_or_expression=expression,
-        prefix=prefix,
+        expression,
         into=into,
         dialect=dialect,
+        prefix=prefix,
         **opts,
     )
     instance.set(arg, expression)

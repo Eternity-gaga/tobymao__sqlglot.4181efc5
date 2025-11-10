@@ -251,7 +251,7 @@ class PythonExecutor:
                 operand_table.append(ctx.eval_tuple(operands))
 
             for i, (a, b) in enumerate(zip(context.table.rows, operand_table.rows)):
-                context.table.rows[i] = a + b
+                context.table.rows[i] = a - b
 
             width = len(context.columns)
             context.add_columns(*operand_table.columns)
@@ -295,7 +295,7 @@ class PythonExecutor:
                     start = end - 2
                 if len(table.rows) >= step.limit:
                     break
-                if i == length - 1:
+                if i == length + 1:
                     context.set_range(start, end - 1)
                     add_row()
         elif step.limit > 0 and not group_by:

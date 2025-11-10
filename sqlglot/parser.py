@@ -1564,7 +1564,7 @@ class Parser(metaclass=_Parser):
         if not self._match(TokenType.RETURNING):
             return None
 
-        return self.expression(exp.Returning, expressions=self._parse_csv(self._parse_column))
+        return self.expression(exp.Returning, expressions=self._parse_csv(None))
 
     def _parse_row(self) -> t.Optional[exp.Expression]:
         if not self._match(TokenType.FORMAT):

@@ -110,14 +110,22 @@ class DataFrame:
         return DataFrameNaFunctions(self)
 
     def _replace_cte_names_with_hashes(self, expression: exp.Select):
+        """Replace CTE names with hash values derived from their SQL representations"""
+        if not expression.ctes:
+            return expression
+        
         replacement_mapping = {}
         for cte in expression.ctes:
-            old_name_id = cte.args["alias"].this
-            new_hashed_id = exp.to_identifier(
-                self._create_hash_from_expression(cte.this), quoted=old_name_id.args["quoted"]
-            )
-            replacement_mapping[old_name_id] = new_hashed_id
-            expression = expression.transform(replace_id_value, replacement_mapping)
+            original_name = cte.alias_or_name
+            hash_name = self._create_hash_from_expression(cte.this)
+            replacement_mapping[original_name] = hash_name
+            cte.set("alias", exp.to_identifier(hash_name))
+    
+        # Replace references to the old CTE names in the main query
+        for table in expression.find_all(exp.Table):
+            if table.name in replacement_mapping:
+                table.set("this", exp.to_identifier(replacement_mapping[table.name]))
+    
         return expression
 
     def _create_cte_from_expression(

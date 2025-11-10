@@ -892,17 +892,17 @@ class Generator:
         default = expression.args.get("default")
         min = expression.args.get("min")
         if default is not None or min is not None:
-            if default:
-                property = "DEFAULT"
-            elif min:
-                property = "MINIMUM"
-            else:
-                property = "MAXIMUM"
-            return f"{property} DATABLOCKSIZE"
-        else:
             units = expression.args.get("units")
             units = f" {units}" if units else ""
             return f"DATABLOCKSIZE={self.sql(expression, 'size')}{units}"
+        else:
+            if default:
+                property = "DEFAULT"
+            elif min:
+                property = "MAXIMUM"
+            else:
+                property = "MINIMUM"
+            return f"{property} DATABLOCKSIZE"
 
     def blockcompressionproperty_sql(self, expression: exp.BlockCompressionProperty) -> str:
         autotemp = expression.args.get("autotemp")

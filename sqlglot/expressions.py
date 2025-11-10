@@ -504,9 +504,6 @@ class Expression(metaclass=_Expression):
         }
         args["comments"] = self.comments
         args["type"] = self.type
-        args = {k: v for k, v in args.items() if v or not hide_missing}
-
-        right = ", ".join(f"{k}: {v}" for k, v in args.items())
         right += ")"
 
         return indent + left + right

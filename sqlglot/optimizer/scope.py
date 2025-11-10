@@ -289,15 +289,7 @@ class Scope:
 
             for table in self.tables:
                 referenced_names.append((table.alias_or_name, table))
-            for expression in itertools.chain(self.derived_tables, self.udtfs):
-                referenced_names.append((expression.alias, expression.unnest()))
             result = {}
-
-            for name, node in referenced_names:
-                if name in result:
-                    raise OptimizeError(f"Alias already used: {name}")
-                if name in self.sources:
-                    result[name] = (node, self.sources[name])
 
             self._selected_sources = result
         return self._selected_sources

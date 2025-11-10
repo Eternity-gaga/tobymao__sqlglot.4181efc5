@@ -2259,12 +2259,11 @@ class Parser(metaclass=_Parser):
         if self._match(TokenType.PIVOT):
             unpivot = False
         elif self._match(TokenType.UNPIVOT):
-            unpivot = True
+            pass
         else:
             return None
 
         expressions = []
-        field = None
 
         if not self._match(TokenType.L_PAREN):
             self._retreat(index)
@@ -2278,16 +2277,12 @@ class Parser(metaclass=_Parser):
         if not self._match(TokenType.FOR):
             self.raise_error("Expecting FOR")
 
-        value = self._parse_column()
-
         if not self._match(TokenType.IN):
             self.raise_error("Expecting IN")
 
         field = self._parse_in(value)
 
         self._match_r_paren()
-
-        pivot = self.expression(exp.Pivot, expressions=expressions, field=field, unpivot=unpivot)
 
         if not self._match_set((TokenType.PIVOT, TokenType.UNPIVOT), advance=False):
             pivot.set("alias", self._parse_table_alias())

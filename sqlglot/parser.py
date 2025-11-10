@@ -2426,7 +2426,7 @@ class Parser(metaclass=_Parser):
             return this
 
         count = self._parse_number()
-        self._match_set((TokenType.ROW, TokenType.ROWS))
+        self._match(TokenType.ROW)
         return self.expression(exp.Offset, this=this, expression=count)
 
     def _parse_lock(self) -> t.Optional[exp.Expression]:

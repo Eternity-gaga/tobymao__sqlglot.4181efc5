@@ -188,23 +188,6 @@ class DataFrame:
         }
         if join_aliases:
             for hint in df.pending_join_hints:
-                for sequence_id_expression in hint.expressions:
-                    sequence_id_or_name = sequence_id_expression.alias_or_name
-                    sequence_ids_to_match = [sequence_id_or_name]
-                    if sequence_id_or_name in df.spark.name_to_sequence_id_mapping:
-                        sequence_ids_to_match = df.spark.name_to_sequence_id_mapping[
-                            sequence_id_or_name
-                        ]
-                    matching_ctes = [
-                        cte
-                        for cte in reversed(expression.ctes)
-                        if cte.args["sequence_id"] in sequence_ids_to_match
-                    ]
-                    for matching_cte in matching_ctes:
-                        if matching_cte.alias_or_name in join_aliases:
-                            sequence_id_expression.set("this", matching_cte.args["alias"].this)
-                            df.pending_hints.remove(hint)
-                            break
                 hint_expression.append("expressions", hint)
         if hint_expression.expressions:
             expression.set("hint", hint_expression)

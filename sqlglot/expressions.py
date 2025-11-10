@@ -1640,7 +1640,7 @@ class PartitionedByProperty(Property):
 
 
 class ReturnsProperty(Property):
-    arg_types = {"this": True, "is_table": False, "table": False}
+    arg_types = {'this': True, 'is_table': False, 'table': False}
 
 
 class RowFormatDelimitedProperty(Property):

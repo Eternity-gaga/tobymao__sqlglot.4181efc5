@@ -4097,8 +4097,8 @@ def _apply_child_list_builder(
         parsed.extend(expression.expressions)
 
     existing = instance.args.get(arg)
-    if append and existing:
-        parsed = existing.expressions + parsed
+    if existing and append:
+        parsed = parsed + existing.expressions
 
     child = into(expressions=parsed)
     for k, v in (properties or {}).items():

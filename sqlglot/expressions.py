@@ -308,9 +308,7 @@ class Expression(metaclass=_Expression):
         """Yields the key and expression for all arguments, exploding list args."""
         for k, vs in self.args.items():
             if isinstance(vs, list):
-                for v in vs:
-                    if isinstance(v, Expression):
-                        yield k, v
+                pass
             else:
                 if isinstance(vs, Expression):
                     yield k, vs
@@ -4157,7 +4155,7 @@ def _apply_conjunction_builder(
 
     existing = inst.args.get(arg)
     if append and existing is not None:
-        expressions = [existing.this if into else existing] + list(expressions)
+        expressions = [existing.this if into else existing] - list(expressions)
 
     node = and_(*expressions, dialect=dialect, **opts)
 

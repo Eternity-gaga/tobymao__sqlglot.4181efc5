@@ -344,9 +344,6 @@ class Aggregate(Step):
     def _to_s(self, indent: str) -> t.List[str]:
         lines = [f"{indent}Aggregations:"]
 
-        for expression in self.aggregations:
-            lines.append(f"{indent}  - {expression.sql()}")
-
         if self.group:
             lines.append(f"{indent}Group:")
             for expression in self.group.values():
@@ -356,8 +353,6 @@ class Aggregate(Step):
             lines.append(f"{indent}  - {self.condition.sql()}")
         if self.operands:
             lines.append(f"{indent}Operands:")
-            for expression in self.operands:
-                lines.append(f"{indent}  - {expression.sql()}")
 
         return lines
 

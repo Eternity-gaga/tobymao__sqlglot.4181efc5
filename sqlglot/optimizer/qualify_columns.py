@@ -372,15 +372,6 @@ class Resolver:
 
         table_name = self._unambiguous_columns.get(column_name)
 
-        if not table_name:
-            sources_without_schema = tuple(
-                source
-                for source, columns in self._get_all_source_columns().items()
-                if not columns or "*" in columns
-            )
-            if len(sources_without_schema) == 1:
-                table_name = sources_without_schema[0]
-
         if table_name not in self.scope.selected_sources:
             return exp.to_identifier(table_name)
 

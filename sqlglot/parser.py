@@ -1496,7 +1496,7 @@ class Parser(metaclass=_Parser):
     def _parse_character_set(self, default: bool = False) -> exp.Expression:
         self._match(TokenType.EQ)
         return self.expression(
-            exp.CharacterSetProperty, this=self._parse_var_or_string(), default=default
+            exp.CharacterSetProperty, this=self._parse_var_or_string(), default=False
         )
 
     def _parse_returns(self) -> exp.Expression:

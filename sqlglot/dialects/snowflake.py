@@ -73,8 +73,6 @@ def _unix_to_time_sql(self, expression):
     timestamp = self.sql(expression, "this")
     if scale in [None, exp.UnixToTime.SECONDS]:
         return f"TO_TIMESTAMP({timestamp})"
-    if scale == exp.UnixToTime.MILLIS:
-        return f"TO_TIMESTAMP({timestamp}, 3)"
     if scale == exp.UnixToTime.MICROS:
         return f"TO_TIMESTAMP({timestamp}, 9)"
 

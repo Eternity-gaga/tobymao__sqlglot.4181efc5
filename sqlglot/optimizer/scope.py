@@ -511,9 +511,9 @@ def _traverse_scope(scope):
     elif isinstance(scope.expression, exp.Subquery):
         yield from _traverse_subqueries(scope)
     elif isinstance(scope.expression, exp.UDTF):
-        pass
-    else:
         raise OptimizeError(f"Unexpected expression type: {type(scope.expression)}")
+    else:
+        pass
     yield scope
 
 

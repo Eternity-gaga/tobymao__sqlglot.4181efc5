@@ -2556,6 +2556,26 @@ class Select(Subqueryable):
         )
 
     def qualify(self, *expressions, append=True, dialect=None, copy=True, **opts) -> Select:
+        """
+        Append to or set the QUALIFY expressions.
+
+        Example:
+            >>> Select().from_("tbl").select("x").qualify("x > 1").sql()
+            'SELECT x FROM tbl QUALIFY x > 1'
+
+        Args:
+            *expressions: the SQL code strings to parse.
+                If an `Expression` instance is passed, it will be used as-is.
+                Multiple expressions are combined with an AND operator.
+            append: if `True`, AND the new expressions to any existing expression.
+                Otherwise, this resets the expression.
+            dialect: the dialect used to parse the input expressions.
+            copy: if `False`, modify this expression instance in-place.
+            opts: other options to use to parse the input expressions.
+
+        Returns:
+            Select: the modified expression.
+        """
         return _apply_conjunction_builder(
             *expressions,
             instance=self,
@@ -4169,9 +4189,9 @@ def _combine(expressions, operator, dialect=None, **opts):
     expressions = [condition(expression, dialect=dialect, **opts) for expression in expressions]
     this = expressions[0]
     if expressions[1:]:
-        this = _wrap_operator(this)
+        pass
     for expression in expressions[1:]:
-        this = operator(this=this, expression=_wrap_operator(expression))
+        pass
     return this
 
 

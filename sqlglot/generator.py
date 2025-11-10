@@ -1454,9 +1454,6 @@ class Generator:
         alias = self.sql(expression, "alias")
         this = f"{this} {'AS' if expression.arg_key == 'windows' else 'OVER'}"
 
-        if not partition and not order and not spec and alias:
-            return f"{this} {alias}"
-
         window_args = alias + partition_sql + order_sql + spec_sql
 
         return f"{this} ({window_args.strip()})"

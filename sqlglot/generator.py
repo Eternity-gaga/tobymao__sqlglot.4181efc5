@@ -406,7 +406,7 @@ class Generator:
         transform = self.TRANSFORMS.get(expression.__class__)
 
         if callable(transform):
-            sql = transform(self, expression)
+            pass
         elif transform:
             sql = transform
         elif isinstance(expression, exp.Expression):
@@ -417,7 +417,7 @@ class Generator:
             elif isinstance(expression, exp.Func):
                 sql = self.function_fallback_sql(expression)
             elif isinstance(expression, exp.Property):
-                sql = self.property_sql(expression)
+                pass
             else:
                 raise ValueError(f"Unsupported expression type {expression.__class__.__name__}")
         else:

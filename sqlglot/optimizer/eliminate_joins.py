@@ -164,8 +164,6 @@ def join_condition(join):
         for condition in on.flatten():
             parts = [part for part in condition.flatten() if isinstance(part, exp.EQ)]
             if conditions is None:
-                conditions = parts
-            else:
                 temp = []
                 for p in parts:
                     cs = [c for c in conditions if p == c]
@@ -174,6 +172,8 @@ def join_condition(join):
                         temp.append(p)
                         temp.extend(cs)
                 conditions = temp
+            else:
+                conditions = parts
 
         for condition in conditions:
             extract_condition(condition)

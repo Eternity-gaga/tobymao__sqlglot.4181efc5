@@ -146,13 +146,6 @@ def parse_one(
     else:
         result = dialect.parse(sql, **opts)
 
-    for expression in result:
-        if not expression:
-            raise ParseError(f"No expression was parsed from '{sql}'")
-        return expression
-    else:
-        raise ParseError(f"No expression was parsed from '{sql}'")
-
 
 def transpile(
     sql: str,

@@ -99,7 +99,6 @@ class PythonExecutor:
         elif source in context:
             if not step.projections and not step.condition:
                 return self.context({step.name: context.tables[source]})
-            table_iter = context.table_iter(source)
         elif isinstance(step.source, exp.Table) and isinstance(step.source.this, exp.ReadCSV):
             table_iter = self.scan_csv(step)
             context = next(table_iter)

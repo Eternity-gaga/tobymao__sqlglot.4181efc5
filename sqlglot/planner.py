@@ -342,7 +342,6 @@ class Aggregate(Step):
         self.source: t.Optional[str] = None
 
     def _to_s(self, indent: str) -> t.List[str]:
-        lines = [f"{indent}Aggregations:"]
 
         for expression in self.aggregations:
             lines.append(f"{indent}  - {expression.sql()}")

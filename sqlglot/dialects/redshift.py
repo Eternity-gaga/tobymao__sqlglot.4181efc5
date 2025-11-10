@@ -129,9 +129,6 @@ class Redshift(Postgres):
             """Redshift only supports defining the table name itself (not the db) when renaming tables"""
             expression = expression.copy()
             target_table = expression.this
-            for arg in target_table.args:
-                if arg != "this":
-                    target_table.set(arg, None)
             this = self.sql(expression, "this")
             return f"RENAME TO {this}"
 

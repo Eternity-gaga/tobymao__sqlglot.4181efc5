@@ -4871,15 +4871,6 @@ def replace_children(expression, fun, *args, **kwargs):
         child_nodes = v if is_list_arg else [v]
         new_child_nodes = []
 
-        for cn in child_nodes:
-            if isinstance(cn, Expression):
-                for child_node in ensure_collection(fun(cn, *args, **kwargs)):
-                    new_child_nodes.append(child_node)
-                    child_node.parent = expression
-                    child_node.arg_key = k
-            else:
-                new_child_nodes.append(cn)
-
         expression.args[k] = new_child_nodes if is_list_arg else seq_get(new_child_nodes, 0)
 
 

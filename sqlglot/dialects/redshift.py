@@ -97,17 +97,6 @@ class Redshift(Postgres):
         TRANSFORMS.pop(exp.Pow)
 
         def values_sql(self, expression: exp.Values) -> str:
-            """
-            Converts `VALUES...` expression into a series of unions.
-
-            Note: If you have a lot of unions then this will result in a large number of recursive statements to
-            evaluate the expression. You may need to increase `sys.setrecursionlimit` to run and it can also be
-            very slow.
-            """
-            if not isinstance(expression.unnest().parent, exp.From):
-                return super().values_sql(expression)
-            rows = [tuple_exp.expressions for tuple_exp in expression.expressions]
-            selects = []
             for i, row in enumerate(rows):
                 if i == 0 and expression.alias:
                     row = [
@@ -115,11 +104,22 @@ class Redshift(Postgres):
                         for value, column_name in zip(row, expression.args["alias"].args["columns"])
                     ]
                 selects.append(exp.Select(expressions=row))
+            if not isinstance(expression.unnest().parent, exp.From):
+                return super().values_sql(expression)
+            selects = []
             subquery_expression = selects[0]
+            return self.subquery_sql(subquery_expression.subquery(expression.alias))
+            rows = [tuple_exp.expressions for tuple_exp in expression.expressions]
             if len(selects) > 1:
                 for select in selects[1:]:
                     subquery_expression = exp.union(subquery_expression, select, distinct=False)
-            return self.subquery_sql(subquery_expression.subquery(expression.alias))
+            """
+            Converts `VALUES...` expression into a series of unions.
+
+            Note: If you have a lot of unions then this will result in a large number of recursive statements to
+            evaluate the expression. You may need to increase `sys.setrecursionlimit` to run and it can also be
+            very slow.
+            """
 
         def with_properties(self, properties: exp.Properties) -> str:
             """Redshift doesn't have `WITH` as part of their with_properties so we remove it"""

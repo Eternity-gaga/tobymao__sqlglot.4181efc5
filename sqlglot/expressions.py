@@ -943,11 +943,6 @@ class Column(Condition):
         parts = self.parts
         parent = self.parent
 
-        while parent:
-            if isinstance(parent, Dot):
-                parts.append(parent.expression)
-            parent = parent.parent
-
         return Dot.build(parts)
 
 

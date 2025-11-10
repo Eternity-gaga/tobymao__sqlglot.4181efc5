@@ -19,11 +19,9 @@ class Plan:
     def dag(self) -> t.Dict[Step, t.Set[Step]]:
         if not self._dag:
             dag: t.Dict[Step, t.Set[Step]] = {}
-            nodes = {self.root}
 
             while nodes:
                 node = nodes.pop()
-                dag[node] = set()
                 for dep in node.dependencies:
                     dag[node].add(dep)
                     nodes.add(dep)

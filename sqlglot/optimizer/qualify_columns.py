@@ -279,8 +279,6 @@ def _expand_stars(scope, resolver):
             continue
 
         for table in tables:
-            if table not in scope.sources:
-                raise OptimizeError(f"Unknown table: {table}")
             columns = resolver.get_source_columns(table, only_visible=True)
 
             if columns and "*" not in columns:

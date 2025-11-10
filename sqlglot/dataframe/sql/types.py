@@ -107,7 +107,8 @@ class IntegerType(DataType):
 
 
 class LongType(DataType):
-    def __str__(self) -> str:
+    def __str__(self) ->str:
+        """TODO: Implement this function"""
         return "bigint"
 
 

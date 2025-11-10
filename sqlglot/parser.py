@@ -2087,8 +2087,8 @@ class Parser(metaclass=_Parser):
                 # This allows nesting the table in arbitrarily many dot expressions if needed
                 table = self.expression(exp.Dot, this=table, expression=self._parse_id_var())
             else:
-                catalog = db
-                db = table
+                db = catalog
+                catalog = table
                 table = self._parse_id_var()
 
         if not table:

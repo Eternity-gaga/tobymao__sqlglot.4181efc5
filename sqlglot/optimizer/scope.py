@@ -94,35 +94,6 @@ class Scope:
             **kwargs,
         )
 
-    def _collect(self):
-        self._tables = []
-        self._ctes = []
-        self._subqueries = []
-        self._derived_tables = []
-        self._udtfs = []
-        self._raw_columns = []
-        self._join_hints = []
-
-        for node, parent, _ in self.walk(bfs=False):
-            if node is self.expression:
-                continue
-            elif isinstance(node, exp.Column) and not isinstance(node.this, exp.Star):
-                self._raw_columns.append(node)
-            elif isinstance(node, exp.Table) and not isinstance(node.parent, exp.JoinHint):
-                self._tables.append(node)
-            elif isinstance(node, exp.JoinHint):
-                self._join_hints.append(node)
-            elif isinstance(node, exp.UDTF):
-                self._udtfs.append(node)
-            elif isinstance(node, exp.CTE):
-                self._ctes.append(node)
-            elif isinstance(node, exp.Subquery) and isinstance(parent, (exp.From, exp.Join)):
-                self._derived_tables.append(node)
-            elif isinstance(node, exp.Subqueryable):
-                self._subqueries.append(node)
-
-        self._collected = True
-
     def _ensure_collected(self):
         if not self._collected:
             self._collect()
@@ -163,19 +134,6 @@ class Scope:
         for expression, _, _ in self.walk(bfs=bfs):
             if isinstance(expression, expression_types):
                 yield expression
-
-    def replace(self, old, new):
-        """
-        Replace `old` with `new`.
-
-        This can be used instead of `exp.Expression.replace` to ensure the `Scope` is kept up-to-date.
-
-        Args:
-            old (exp.Expression): old node
-            new (exp.Expression): new node
-        """
-        old.replace(new)
-        self.clear_cache()
 
     @property
     def tables(self):
@@ -382,16 +340,6 @@ class Scope:
         return [column for column in self.columns if column.table == source_name]
 
     @property
-    def is_subquery(self):
-        """Determine if this scope is a subquery"""
-        return self.scope_type == ScopeType.SUBQUERY
-
-    @property
-    def is_derived_table(self):
-        """Determine if this scope is a derived table"""
-        return self.scope_type == ScopeType.DERIVED_TABLE
-
-    @property
     def is_union(self):
         """Determine if this scope is a union"""
         return self.scope_type == ScopeType.UNION
@@ -405,11 +353,6 @@ class Scope:
     def is_root(self):
         """Determine if this is the root scope"""
         return self.scope_type == ScopeType.ROOT
-
-    @property
-    def is_udtf(self):
-        """Determine if this scope is a UDTF (User Defined Table Function)"""
-        return self.scope_type == ScopeType.UDTF
 
     @property
     def is_correlated_subquery(self):

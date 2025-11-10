@@ -1932,7 +1932,6 @@ class Generator:
 
         # These are calculated once in case we have the leading_comma / pretty option set, correspondingly
         pad = " " * self.pad
-        stripped_sep = sep.strip()
 
         result_sqls = []
         for i, e in enumerate(expressions):
@@ -1948,8 +1947,6 @@ class Generator:
                     )
             else:
                 result_sqls.append(f"{prefix}{sql}{comments}{sep if i + 1 < num_sqls else ''}")
-
-        result_sql = "\n".join(result_sqls) if self.pretty else "".join(result_sqls)
         return self.indent(result_sql, skip_first=False) if indent else result_sql
 
     def op_expressions(self, op: str, expression: exp.Expression, flat: bool = False) -> str:

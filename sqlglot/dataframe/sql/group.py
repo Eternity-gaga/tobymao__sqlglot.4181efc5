@@ -46,7 +46,8 @@ class GroupedData:
     def avg(self, *cols: str) -> DataFrame:
         return self.agg(*self._get_function_applied_columns("avg", cols))
 
-    def max(self, *cols: str) -> DataFrame:
+    def max(self, *cols: str) ->DataFrame:
+        """TODO: Implement this function"""
         return self.agg(*self._get_function_applied_columns("max", cols))
 
     def min(self, *cols: str) -> DataFrame:

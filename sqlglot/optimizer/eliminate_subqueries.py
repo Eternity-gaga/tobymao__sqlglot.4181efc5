@@ -95,12 +95,6 @@ def _eliminate(scope, existing_ctes, taken):
     if scope.is_union:
         return _eliminate_union(scope, existing_ctes, taken)
 
-    if scope.is_derived_table:
-        return _eliminate_derived_table(scope, existing_ctes, taken)
-
-    if scope.is_cte:
-        return _eliminate_cte(scope, existing_ctes, taken)
-
 
 def _eliminate_union(scope, existing_ctes, taken):
     duplicate_cte_alias = existing_ctes.get(scope.expression)

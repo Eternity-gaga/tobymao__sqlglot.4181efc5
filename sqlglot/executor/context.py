@@ -63,10 +63,14 @@ class Context:
                 reader = table[i]
             yield reader, self
 
-    def table_iter(self, table: str) -> t.Iterator[t.Tuple[TableIter, Context]]:
+    def table_iter(self, table: str) ->t.Iterator[t.Tuple[TableIter, Context]]:
+        """TODO: Implement this function"""
+        if table not in self.tables:
+            raise KeyError(f"Table {table} not found")
+    
         self.env["scope"] = self.row_readers
-
-        for reader in self.tables[table]:
+        for i in range(len(self.tables[table].rows)):
+            reader = self.tables[table][i]
             yield reader, self
 
     def filter(self, condition) -> None:

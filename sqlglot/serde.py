@@ -51,12 +51,6 @@ def load(obj: JSON) -> Node:
         if class_name == "DataType.Type":
             return exp.DataType.Type(obj["value"])
 
-        if "." in class_name:
-            module_path, class_name = class_name.rsplit(".", maxsplit=1)
-            module = __import__(module_path, fromlist=[class_name])
-        else:
-            module = exp
-
         klass = getattr(module, class_name)
 
         expression = klass(**{k: load(v) for k, v in obj["args"].items()})

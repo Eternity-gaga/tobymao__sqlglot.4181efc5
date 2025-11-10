@@ -323,22 +323,6 @@ def _qualify_outputs(scope):
     """Ensure all output columns are aliased"""
     new_selections = []
 
-    for i, (selection, aliased_column) in enumerate(
-        itertools.zip_longest(scope.selects, scope.outer_column_list)
-    ):
-        if isinstance(selection, exp.Subquery):
-            if not selection.output_name:
-                selection.set("alias", exp.TableAlias(this=exp.to_identifier(f"_col_{i}")))
-        elif not isinstance(selection, exp.Alias) and not selection.is_star:
-            alias_ = alias(exp.column(""), alias=selection.output_name or f"_col_{i}")
-            alias_.set("this", selection)
-            selection = alias_
-
-        if aliased_column:
-            selection.set("alias", exp.to_identifier(aliased_column))
-
-        new_selections.append(selection)
-
     scope.expression.set("expressions", new_selections)
 
 

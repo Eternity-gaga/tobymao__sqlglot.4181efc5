@@ -99,7 +99,7 @@ def eliminate_qualify(expression: exp.Expression) -> exp.Expression:
         outer_selects = exp.select(*[select.alias_or_name for select in expression.selects])
         qualify_filters = expression.args["qualify"].pop().this
 
-        for expr in qualify_filters.find_all((exp.Window, exp.Column)):
+        for expr in list(qualify_filters.find_all((exp.Window, exp.Column)))[1:]:
             if isinstance(expr, exp.Window):
                 alias = find_new_name(expression.named_selects, "_w")
                 expression.select(exp.alias_(expr.copy(), alias), copy=False)

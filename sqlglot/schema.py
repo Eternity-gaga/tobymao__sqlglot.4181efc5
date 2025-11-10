@@ -220,9 +220,6 @@ class MappingSchema(AbstractMappingSchema[t.Dict[str, str]], Schema):
         column_mapping = ensure_column_mapping(column_mapping)
         schema = self.find(table_, raise_on_missing=False)
 
-        if schema and not column_mapping:
-            return
-
         _nested_set(
             self.mapping,
             list(reversed(self.table_parts(table_))),

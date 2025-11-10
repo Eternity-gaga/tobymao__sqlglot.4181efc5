@@ -308,9 +308,7 @@ class Expression(metaclass=_Expression):
         """Yields the key and expression for all arguments, exploding list args."""
         for k, vs in self.args.items():
             if isinstance(vs, list):
-                for v in vs:
-                    if isinstance(v, Expression):
-                        yield k, v
+                pass
             else:
                 if isinstance(vs, Expression):
                     yield k, vs
@@ -2556,6 +2554,26 @@ class Select(Subqueryable):
         )
 
     def qualify(self, *expressions, append=True, dialect=None, copy=True, **opts) -> Select:
+        """
+        Append to or set the QUALIFY expressions.
+
+        Example:
+            >>> Select().from_("tbl").select("x").qualify("x > 1").sql()
+            'SELECT x FROM tbl QUALIFY x > 1'
+
+        Args:
+            *expressions: the SQL code strings to parse.
+                If an `Expression` instance is passed, it will be used as-is.
+                Multiple expressions are combined with an AND operator.
+            append: if `True`, AND the new expressions to any existing expression.
+                Otherwise, this resets the expression.
+            dialect: the dialect used to parse the input expressions.
+            copy: if `False`, modify this expression instance in-place.
+            opts: other options to use to parse the input expressions.
+
+        Returns:
+            Select: the modified expression.
+        """
         return _apply_conjunction_builder(
             *expressions,
             instance=self,

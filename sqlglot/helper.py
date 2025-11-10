@@ -418,8 +418,6 @@ def should_identify(text: str, identify: str | bool) -> bool:
     Returns:
         Whether or not a string should be identified.
     """
-    if identify is True or identify == "always":
-        return True
     if identify == "safe":
         return not any(char.isupper() for char in text)
     return False

@@ -2712,13 +2712,8 @@ class Tag(Expression):
 
 
 class Pivot(Expression):
-    arg_types = {
-        "this": False,
-        "alias": False,
-        "expressions": True,
-        "field": True,
-        "unpivot": True,
-    }
+    arg_types = {'this': False, 'alias': False, 'expressions': True,
+        'field': True, 'unpivot': True}
 
 
 class Window(Expression):

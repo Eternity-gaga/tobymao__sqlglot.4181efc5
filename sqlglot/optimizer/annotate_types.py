@@ -264,8 +264,7 @@ class TypeAnnotator:
                         values = []
 
                         if isinstance(source.expression, exp.Lateral):
-                            if isinstance(source.expression.this, exp.Explode):
-                                values = [source.expression.this.this]
+                            pass
                         else:
                             values = source.expression.expressions[0].expressions
 
@@ -295,7 +294,7 @@ class TypeAnnotator:
                         col.type = selects[col.table][col.name].type
                 # Then (possibly) annotate the remaining expressions in the scope
                 self._maybe_annotate(scope.expression)
-        return self._maybe_annotate(expression)  # This takes care of non-traversable expressions
+        return self._maybe_annotate(expression)
 
     def _maybe_annotate(self, expression):
         if expression.type:

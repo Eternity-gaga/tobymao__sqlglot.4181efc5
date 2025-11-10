@@ -22,7 +22,6 @@ def unnest_subqueries(expression):
     Returns:
         sqlglot.Expression: unnested expression
     """
-    sequence = itertools.count()
 
     for scope in traverse_scope(expression):
         select = scope.expression

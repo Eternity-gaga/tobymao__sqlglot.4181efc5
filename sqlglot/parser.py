@@ -1172,13 +1172,13 @@ class Parser(metaclass=_Parser):
     def _parse_property_before(self) -> t.Optional[exp.Expression]:
         self._match(TokenType.COMMA)
 
+        if self.PROPERTY_PARSERS.get(self._curr.text.upper()):
+            return self.PROPERTY_PARSERS[self._curr.text.upper()](self)
+
         # parsers look to _prev for no/dual/default, so need to consume first
         self._match_text_seq("NO")
         self._match_text_seq("DUAL")
         self._match_text_seq("DEFAULT")
-
-        if self.PROPERTY_PARSERS.get(self._curr.text.upper()):
-            return self.PROPERTY_PARSERS[self._curr.text.upper()](self)
 
         return None
 

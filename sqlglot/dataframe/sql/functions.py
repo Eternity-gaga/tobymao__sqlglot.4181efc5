@@ -59,7 +59,7 @@ def asc(col: ColumnOrName) -> Column:
     return Column.ensure_col(col).asc()
 
 
-def desc(col: ColumnOrName):
+def desc(col: ColumnOrName) -> Column:
     return Column.ensure_col(col).desc()
 
 

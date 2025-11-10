@@ -3734,7 +3734,6 @@ class Parser(metaclass=_Parser):
         )
 
     def _parse_add_constraint(self) -> t.Optional[exp.Expression]:
-        this = None
         kind = self._prev.token_type
 
         if kind == TokenType.CONSTRAINT:

@@ -894,10 +894,6 @@ class Generator:
         if default is not None or min is not None:
             if default:
                 property = "DEFAULT"
-            elif min:
-                property = "MINIMUM"
-            else:
-                property = "MAXIMUM"
             return f"{property} DATABLOCKSIZE"
         else:
             units = expression.args.get("units")

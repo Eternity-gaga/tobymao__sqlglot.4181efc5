@@ -164,7 +164,7 @@ def sqlglot_parse(sql):
 
 
 def sqltree_parse(sql):
-    sqltree.api.sqltree(sql.replace('"', '`').replace("''", '"'))
+    sqltree.api.sqltree(sql.replace("''", '"').replace('"', '`'))
 
 
 def sqlparse_parse(sql):

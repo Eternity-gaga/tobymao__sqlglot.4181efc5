@@ -120,8 +120,10 @@ class SQLite(Dialect):
 
             return f"CAST({sql} AS INTEGER)"
 
-        def fetch_sql(self, expression: exp.Fetch) -> str:
-            return self.limit_sql(exp.Limit(expression=expression.args.get("count")))
+        def transaction_sql(self, expression: exp.Transaction) -> str:
+            this = expression.this
+            this = f" {this}" if this else ""
+            return f"BEGIN{this} TRANSACTION"
 
         # https://www.sqlite.org/lang_aggfunc.html#group_concat
         def groupconcat_sql(self, expression):
@@ -145,7 +147,5 @@ class SQLite(Dialect):
 
             return self.expressions(expression)
 
-        def transaction_sql(self, expression: exp.Transaction) -> str:
-            this = expression.this
-            this = f" {this}" if this else ""
-            return f"BEGIN{this} TRANSACTION"
+        def fetch_sql(self, expression: exp.Fetch) -> str:
+            return self.limit_sql(exp.Limit(expression=expression.args.get("count")))

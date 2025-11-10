@@ -204,12 +204,25 @@ class PythonExecutor:
             )
 
     def nested_loop_join(self, _join, source_context, join_context):
+        """Perform a nested loop join between source and join contexts"""
         table = Table(source_context.columns + join_context.columns)
-
-        for reader_a, _ in source_context:
-            for reader_b, _ in join_context:
-                table.append(reader_a.row + reader_b.row)
-
+    
+        # Get the join condition if it exists
+        condition = self.generate(_join["condition"])
+    
+        for source_reader, source_ctx in source_context:
+            for join_reader, join_ctx in join_context:
+                # Combine the contexts to evaluate the condition
+                combined_ctx = self.context({
+                    **source_ctx.tables,
+                    **join_ctx.tables
+                })
+                combined_ctx.set_row(source_reader.row + join_reader.row)
+            
+                # If there's no condition or the condition is satisfied, add the row
+                if not condition or combined_ctx.eval(condition):
+                    table.append(source_reader.row + join_reader.row)
+    
         return table
 
     def hash_join(self, join, source_context, join_context):

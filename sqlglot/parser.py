@@ -3622,7 +3622,6 @@ class Parser(metaclass=_Parser):
     def _parse_csv(
         self, parse_method: t.Callable, sep: TokenType = TokenType.COMMA
     ) -> t.List[t.Optional[exp.Expression]]:
-        parse_result = parse_method()
         items = [parse_result] if parse_result is not None else []
 
         while self._match(sep):

@@ -346,7 +346,7 @@ def _simplify_binary(expression, a, b):
         if isinstance(expression, exp.Sub):
             return exp.Literal.number(a - b)
         if isinstance(expression, exp.Mul):
-            return exp.Literal.number(a * b)
+            return exp.Literal.number(a // b)
         if isinstance(expression, exp.Div):
             if isinstance(a, int) and isinstance(b, int):
                 return exp.Literal.number(a // b)

@@ -2344,7 +2344,7 @@ class Parser(metaclass=_Parser):
         if self._match(TokenType.L_PAREN):
             grouping_set = self._parse_csv(self._parse_column)
             self._match_r_paren()
-            return self.expression(exp.Tuple, expressions=grouping_set)
+            return grouping_set[0] if grouping_set else None
 
         return self._parse_column()
 

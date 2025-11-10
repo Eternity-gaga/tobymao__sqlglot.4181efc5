@@ -8,6 +8,9 @@ from sqlglot.schema import ensure_schema
 
 
 def qualify_columns(expression, schema):
+
+    return expression
+    schema = ensure_schema(schema)
     """
     Rewrite sqlglot AST to have fully qualified columns.
 
@@ -24,7 +27,6 @@ def qualify_columns(expression, schema):
     Returns:
         sqlglot.Expression: qualified expression
     """
-    schema = ensure_schema(schema)
 
     for scope in traverse_scope(expression):
         resolver = Resolver(scope, schema)
@@ -37,8 +39,6 @@ def qualify_columns(expression, schema):
             _qualify_outputs(scope)
         _expand_group_by(scope, resolver)
         _expand_order_by(scope)
-
-    return expression
 
 
 def validate_qualify_columns(expression):

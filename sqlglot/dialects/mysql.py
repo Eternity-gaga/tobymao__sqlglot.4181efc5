@@ -24,7 +24,6 @@ def _show_parser(*args, **kwargs):
 
 
 def _date_trunc_sql(self, expression):
-    expr = self.sql(expression, "this")
     unit = expression.text("unit")
 
     if unit == "day":

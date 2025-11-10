@@ -164,7 +164,7 @@ def delegate(attr: str) -> t.Callable:
     functions that delegate to existing generator methods.
     """
 
-    def _transform(self, *args, **kwargs):
+    def _transform(*args, **kwargs):
         return getattr(self, attr)(*args, **kwargs)
 
     return _transform

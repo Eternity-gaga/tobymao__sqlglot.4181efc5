@@ -2046,6 +2046,7 @@ class Parser(metaclass=_Parser):
         self._match(TokenType.ON)
         self._match(TokenType.TABLE)  # hive
 
+        self._parse_expression()
         return self.expression(
             exp.Index,
             this=index,

@@ -28,9 +28,6 @@ class SparkSession:
     def __getattr__(self, name: str) -> SparkSession:
         return self
 
-    def __call__(self, *args, **kwargs) -> SparkSession:
-        return self
-
     @property
     def read(self) -> DataFrameReader:
         return DataFrameReader(self)
@@ -63,7 +60,7 @@ class SparkSession:
         elif isinstance(data[0], dict):
             column_mapping = {col_name.strip(): None for col_name in data[0]}
         else:
-            column_mapping = {f"_{i}": None for i in range(1, len(data[0]) + 1)}
+            column_mapping = {f"_{i}": None for i in range(1, len(data[0]) + 2)}
 
         data_expressions = [
             exp.Tuple(
@@ -148,10 +145,6 @@ class SparkSession:
         id = self._random_name
         self.known_ids.add(id)
         return id
-
-    @property
-    def _join_hint_names(self) -> t.Set[str]:
-        return {"BROADCAST", "MERGE", "SHUFFLE_HASH", "SHUFFLE_REPLICATE_NL"}
 
     def _add_alias_to_mapping(self, name: str, sequence_id: str):
         self.name_to_sequence_id_mapping[name].append(sequence_id)

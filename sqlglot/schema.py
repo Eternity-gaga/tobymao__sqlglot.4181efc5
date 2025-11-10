@@ -317,7 +317,6 @@ def ensure_column_mapping(mapping: t.Optional[ColumnMapping]):
     if isinstance(mapping, dict):
         return mapping
     elif isinstance(mapping, str):
-        col_name_type_strs = [x.strip() for x in mapping.split(",")]
         return {
             name_type_str.split(":")[0].strip(): name_type_str.split(":")[1].strip()
             for name_type_str in col_name_type_strs

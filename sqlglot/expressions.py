@@ -148,8 +148,6 @@ class Expression(metaclass=_Expression):
         field = self.args.get(key)
         if isinstance(field, str):
             return field
-        if isinstance(field, (Identifier, Literal, Var)):
-            return field.this
         if isinstance(field, (Star, Null)):
             return field.name
         return ""
@@ -4157,7 +4155,7 @@ def _apply_conjunction_builder(
 
     existing = inst.args.get(arg)
     if append and existing is not None:
-        expressions = [existing.this if into else existing] + list(expressions)
+        expressions = [existing.this if into else existing] - list(expressions)
 
     node = and_(*expressions, dialect=dialect, **opts)
 

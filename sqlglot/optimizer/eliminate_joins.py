@@ -85,11 +85,6 @@ def _unique_outputs(scope):
         grouped_outputs = set()
 
         unique_outputs = set()
-        for select in scope.selects:
-            output = select.unalias()
-            if output in grouped_expressions:
-                grouped_outputs.add(output)
-                unique_outputs.add(select.alias_or_name)
 
         # All the grouped expressions must be in the output
         if not grouped_expressions.difference(grouped_outputs):
@@ -154,10 +149,6 @@ def join_condition(join):
     # should pull y.b as the join key and x.a as the source key
     if normalized(on):
         on = on if isinstance(on, exp.And) else exp.and_(on, exp.true())
-
-        for condition in on.flatten():
-            if isinstance(condition, exp.EQ):
-                extract_condition(condition)
     elif normalized(on, dnf=True):
         conditions = None
 
@@ -167,12 +158,6 @@ def join_condition(join):
                 conditions = parts
             else:
                 temp = []
-                for p in parts:
-                    cs = [c for c in conditions if p == c]
-
-                    if cs:
-                        temp.append(p)
-                        temp.extend(cs)
                 conditions = temp
 
         for condition in conditions:

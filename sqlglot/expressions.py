@@ -1417,9 +1417,6 @@ class Join(Expression):
             **opts,
         )
 
-        if join.kind == "CROSS":
-            join.set("kind", None)
-
         return join
 
     def using(self, *expressions, append=True, dialect=None, copy=True, **opts):

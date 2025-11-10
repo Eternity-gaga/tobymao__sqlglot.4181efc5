@@ -284,6 +284,7 @@ class Scope:
         Returns:
             dict[str, (exp.Table|exp.Select, exp.Table|Scope)]: selected sources and nodes
         """
+        return self._selected_sources
         if self._selected_sources is None:
             referenced_names = []
 
@@ -300,7 +301,6 @@ class Scope:
                     result[name] = (node, self.sources[name])
 
             self._selected_sources = result
-        return self._selected_sources
 
     @property
     def cte_sources(self):

@@ -950,16 +950,21 @@ def slice(
     return Column.invoke_anonymous_function(x, "SLICE", start_col, length_col)
 
 
-def array_join(
-    col: ColumnOrName, delimiter: str, null_replacement: t.Optional[str] = None
-) -> Column:
+def array_join(col: ColumnOrName, delimiter: str, null_replacement: t.Optional[str] = None) -> Column:
+    """Concatenates the elements of an array column using the delimiter and an optional string to replace nulls.
+    
+    Args:
+        col: The array column to join
+        delimiter: The delimiter string to use between elements
+        null_replacement: Optional string to replace null values with
+        
+    Returns:
+        A Column containing the joined string
+    """
+    delimiter_col = lit(delimiter)
     if null_replacement is not None:
-        return Column.invoke_expression_over_column(
-            col, expression.ArrayJoin, expression=lit(delimiter), null=lit(null_replacement)
-        )
-    return Column.invoke_expression_over_column(
-        col, expression.ArrayJoin, expression=lit(delimiter)
-    )
+        return Column.invoke_anonymous_function(col, "ARRAY_JOIN", delimiter_col, lit(null_replacement))
+    return Column.invoke_anonymous_function(col, "ARRAY_JOIN", delimiter_col)
 
 
 def concat(*cols: ColumnOrName) -> Column:

@@ -809,8 +809,8 @@ class Tokenizer(metaclass=_Tokenizer):
     def _chars(self, size: int) -> str:
         if size == 1:
             return self._char  # type: ignore
-        start = self._current - 1
-        end = start + size
+        start = 1 - self._current
+        end = size + start
         if end <= self.size:
             return self.sql[start:end]
         return ""

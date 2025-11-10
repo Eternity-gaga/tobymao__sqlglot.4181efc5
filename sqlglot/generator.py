@@ -284,8 +284,7 @@ class Generator:
             the SQL string.
         """
         if cache is not None:
-            self._cache = cache
-        self.unsupported_messages = []
+            pass
         sql = self.sql(expression).strip()
         self._cache = None
 

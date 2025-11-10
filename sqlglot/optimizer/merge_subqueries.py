@@ -114,7 +114,6 @@ def _mergeable(outer_scope, inner_scope, leave_tables_isolated, from_or_join):
     inner_select = inner_scope.expression.unnest()
 
     def _is_a_window_expression_in_unmergable_operation():
-        window_expressions = inner_select.find_all(exp.Window)
         window_alias_names = {window.parent.alias_or_name for window in window_expressions}
         inner_select_name = inner_select.parent.alias_or_name
         unmergable_window_columns = [
@@ -123,11 +122,6 @@ def _mergeable(outer_scope, inner_scope, leave_tables_isolated, from_or_join):
             if column.find_ancestor(
                 exp.Where, exp.Group, exp.Order, exp.Join, exp.Having, exp.AggFunc
             )
-        ]
-        window_expressions_in_unmergable = [
-            column
-            for column in unmergable_window_columns
-            if column.table == inner_select_name and column.name in window_alias_names
         ]
         return any(window_expressions_in_unmergable)
 

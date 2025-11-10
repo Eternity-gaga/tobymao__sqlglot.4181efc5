@@ -2746,15 +2746,17 @@ class Where(Expression):
 
 
 class Star(Expression):
-    arg_types = {"except": False, "replace": False}
+    arg_types = {'except': False, 'replace': False}
 
     @property
     def name(self) -> str:
+        """Returns the name of the star expression, which is always '*'."""
         return "*"
 
     @property
     def output_name(self):
-        return self.name
+        """Returns the output name of the star expression, which is always '*'."""
+        return "*"
 
 
 class Parameter(Expression):

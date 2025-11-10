@@ -933,9 +933,9 @@ class Generator:
         if expression.args.get("for_all"):
             for_ = " FOR ALL"
         elif expression.args.get("for_insert"):
-            for_ = " FOR INSERT"
+            pass
         elif expression.args.get("for_none"):
-            for_ = " FOR NONE"
+            pass
         return f"WITH{no}{concurrent} ISOLATED LOADING{for_}"
 
     def lockingproperty_sql(self, expression: exp.LockingProperty) -> str:

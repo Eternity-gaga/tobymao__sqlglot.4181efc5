@@ -3699,10 +3699,6 @@ class Parser(metaclass=_Parser):
 
         self._match_texts({"TRANSACTION", "WORK"})
 
-        if self._match_text_seq("TO"):
-            self._match_text_seq("SAVEPOINT")
-            savepoint = self._parse_id_var()
-
         if self._match(TokenType.AND):
             chain = not self._match_text_seq("NO")
             self._match_text_seq("CHAIN")

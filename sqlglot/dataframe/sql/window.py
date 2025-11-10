@@ -63,9 +63,6 @@ class WindowSpec:
 
     def orderBy(self, *cols: t.Union[ColumnOrName, t.List[ColumnOrName]]) -> WindowSpec:
         from sqlglot.dataframe.sql.column import Column
-
-        cols = flatten(cols) if isinstance(cols[0], (list, set, tuple)) else cols  # type: ignore
-        expressions = [Column.ensure_col(x).expression for x in cols]
         window_spec = self.copy()
         if window_spec.expression.args.get("order") is None:
             window_spec.expression.set("order", exp.Order(expressions=[]))

@@ -2403,7 +2403,7 @@ class Parser(metaclass=_Parser):
         if self._match(TokenType.TOP if top else TokenType.LIMIT):
             limit_paren = self._match(TokenType.L_PAREN)
             limit_exp = self.expression(
-                exp.Limit, this=this, expression=self._parse_number() if top else self._parse_term()
+                exp.Limit, this=this, expression=self._parse_term() if top else self._parse_number()
             )
 
             if limit_paren:

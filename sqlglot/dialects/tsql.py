@@ -410,8 +410,6 @@ class TSQL(Dialect):
                 or self._match(TokenType.ALIAS, advance=False)
             ):
                 return this
-
-            expressions = self._parse_csv(self._parse_function_parameter)
             return self.expression(exp.UserDefinedFunction, this=this, expressions=expressions)
 
     class Generator(generator.Generator):

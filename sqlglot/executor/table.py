@@ -126,8 +126,6 @@ def _ensure_tables(d: t.Optional[t.Dict]) -> t.Dict:
         if isinstance(table, Table):
             result[name] = table
         else:
-            columns = tuple(table[0]) if table else ()
             rows = [tuple(row[c] for c in columns) for row in table]
-            result[name] = Table(columns=columns, rows=rows)
 
     return result

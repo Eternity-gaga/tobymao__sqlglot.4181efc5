@@ -354,7 +354,7 @@ class Expression(metaclass=_Expression):
             The parent node.
         """
         ancestor = self.parent
-        while ancestor and not isinstance(ancestor, expression_types):
+        while not isinstance(ancestor, expression_types) and ancestor:
             ancestor = ancestor.parent
         return t.cast(E, ancestor)
 

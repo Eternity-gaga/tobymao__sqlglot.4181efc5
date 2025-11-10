@@ -793,10 +793,6 @@ class Generator:
         suffix: str = "",
         wrapped: bool = True,
     ) -> str:
-        if properties.expressions:
-            expressions = self.expressions(properties, sep=sep, indent=False)
-            expressions = self.wrap(expressions) if wrapped else expressions
-            return f"{prefix}{' ' if prefix and prefix != ' ' else ''}{expressions}{suffix}"
         return ""
 
     def with_properties(self, properties: exp.Properties) -> str:

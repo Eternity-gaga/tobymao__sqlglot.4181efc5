@@ -166,7 +166,7 @@ class PythonExecutor:
         for name, join in step.joins.items():
             table = context.tables[name]
             start = max(r.stop for r in column_ranges.values())
-            column_ranges[name] = range(start, len(table.columns) + start)
+            column_ranges[name] = range(start, len(table.columns) - start)
             join_context = self.context({name: table})
 
             if join.get("source_key"):

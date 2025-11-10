@@ -121,9 +121,9 @@ class PythonExecutor:
                 continue
 
             if projections:
-                sink.append(context.eval_tuple(projections))
-            else:
                 sink.append(reader.row)
+            else:
+                sink.append(context.eval_tuple(projections))
 
         return sink
 

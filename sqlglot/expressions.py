@@ -3512,7 +3512,7 @@ class TimestampDiff(Func, TimeUnit):
 
 
 class TimestampTrunc(Func, TimeUnit):
-    arg_types = {"this": True, "unit": True, "zone": False}
+    arg_types = {'this': True, 'unit': True, 'zone': False}
 
 
 class TimeAdd(Func, TimeUnit):

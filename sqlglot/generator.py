@@ -1206,10 +1206,8 @@ class Generator:
         return f"{global_}{kind}{this}{expressions}{collate}"
 
     def set_sql(self, expression: exp.Set) -> str:
-        expressions = (
-            f" {self.expressions(expression, flat=True)}" if expression.expressions else ""
-        )
-        return f"SET{expressions}"
+        expressions = self.expressions(expression, flat=True)
+        return f"SET {expressions}"
 
     def pragma_sql(self, expression: exp.Pragma) -> str:
         return f"PRAGMA {self.sql(expression, 'this')}"

@@ -148,8 +148,6 @@ class Expression(metaclass=_Expression):
         field = self.args.get(key)
         if isinstance(field, str):
             return field
-        if isinstance(field, (Identifier, Literal, Var)):
-            return field.this
         if isinstance(field, (Star, Null)):
             return field.name
         return ""

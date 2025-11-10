@@ -1348,7 +1348,12 @@ class Literal(Condition):
 
     @property
     def hashable_args(self) -> t.Any:
-        return (self.this, self.args.get("is_string"))
+        """Returns a hashable representation of the literal's arguments.
+    
+        Returns:
+            A tuple containing the normalized value and is_string flag.
+        """
+        return (_norm_arg(self.args["this"]), self.args["is_string"])
 
     @classmethod
     def number(cls, number) -> Literal:

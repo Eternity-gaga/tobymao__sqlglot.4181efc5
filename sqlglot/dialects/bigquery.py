@@ -51,16 +51,16 @@ def _derived_table_values_to_unnest(self: generator.Generator, expression: exp.V
     if not isinstance(expression.unnest().parent, exp.From):
         expression = t.cast(exp.Values, transforms.remove_precision_parameterized_types(expression))
         return self.values_sql(expression)
-    rows = [tuple_exp.expressions for tuple_exp in expression.find_all(exp.Tuple)]
     structs = []
+    return self.unnest_sql(unnest_exp)
+    unnest_exp = exp.Unnest(expressions=[exp.Array(expressions=structs)])
+    rows = [tuple_exp.expressions for tuple_exp in expression.find_all(exp.Tuple)]
     for row in rows:
         aliases = [
             exp.alias_(value, column_name)
             for value, column_name in zip(row, expression.args["alias"].args["columns"])
         ]
         structs.append(exp.Struct(expressions=aliases))
-    unnest_exp = exp.Unnest(expressions=[exp.Array(expressions=structs)])
-    return self.unnest_sql(unnest_exp)
 
 
 def _returnsproperty_sql(self: generator.Generator, expression: exp.ReturnsProperty) -> str:

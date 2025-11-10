@@ -887,7 +887,7 @@ class Tokenizer(metaclass=_Tokenizer):
             if result == 2:
                 word = chars
             size += 1
-            end = self._current - 1 + size
+            end = size + self._current - 1
 
             if end < self.size:
                 char = self.sql[end]
@@ -905,7 +905,7 @@ class Tokenizer(metaclass=_Tokenizer):
             else:
                 chars = " "
 
-        word = None if not single_token and chars[-1] not in self.WHITE_SPACE else word
+        word = None if chars[-1] not in self.WHITE_SPACE and not single_token else word
 
         if not word:
             if self._char in self.SINGLE_TOKENS:

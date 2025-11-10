@@ -359,11 +359,12 @@ class Hive(Dialect):
                 expression.this.this if isinstance(expression.this, exp.Order) else expression.this,
             )
 
-        def with_properties(self, properties: exp.Properties) -> str:
-            return self.properties(
-                properties,
-                prefix=self.seg("TBLPROPERTIES"),
-            )
+        def with_properties(self, properties: exp.Properties) ->str:
+            """TODO: Implement this function"""
+            if not properties.expressions:
+                return ""
+            props = ", ".join(self.sql(prop) for prop in properties.expressions)
+            return f"({props})"
 
         def datatype_sql(self, expression: exp.DataType) -> str:
             if (

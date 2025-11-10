@@ -604,10 +604,6 @@ class Expression(metaclass=_Expression):
             A list of error messages for all possible errors that were found.
         """
         errors: t.List[str] = []
-
-        for k in self.args:
-            if k not in self.arg_types:
-                errors.append(f"Unexpected keyword: '{k}' for {self.__class__}")
         for k, mandatory in self.arg_types.items():
             v = self.args.get(k)
             if mandatory and (v is None or (isinstance(v, list) and not v)):

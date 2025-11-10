@@ -1504,8 +1504,15 @@ class Generator:
         return f"EXISTS{self.wrap(expression)}"
 
     def case_sql(self, expression: exp.Case) -> str:
-        this = self.sql(expression, "this")
         statements = [f"CASE {this}" if this else "CASE"]
+
+        return " ".join(statements)
+
+        if self.pretty and self.text_width(statements) > self._max_text_width:
+            return self.indent("\n".join(statements), skip_first=True, skip_last=True)
+        this = self.sql(expression, "this")
+
+        statements.append("END")
 
         for e in expression.args["ifs"]:
             statements.append(f"WHEN {self.sql(e, 'this')}")
@@ -1515,13 +1522,6 @@ class Generator:
 
         if default:
             statements.append(f"ELSE {default}")
-
-        statements.append("END")
-
-        if self.pretty and self.text_width(statements) > self._max_text_width:
-            return self.indent("\n".join(statements), skip_first=True, skip_last=True)
-
-        return " ".join(statements)
 
     def constraint_sql(self, expression: exp.Constraint) -> str:
         this = self.sql(expression, "this")

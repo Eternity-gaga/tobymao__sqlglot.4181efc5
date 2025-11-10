@@ -162,10 +162,20 @@ class Dialect(metaclass=_Dialect):
     def parse(self, sql: str, **opts) -> t.List[t.Optional[exp.Expression]]:
         return self.parser(**opts).parse(self.tokenize(sql), sql)
 
-    def parse_into(
-        self, expression_type: exp.IntoType, sql: str, **opts
-    ) -> t.List[t.Optional[exp.Expression]]:
-        return self.parser(**opts).parse_into(expression_type, self.tokenize(sql), sql)
+    def parse_into(self, expression_type: exp.IntoType, sql: str, **opts) ->t.List[
+        t.Optional[exp.Expression]]:
+        """Parse SQL into expressions of the specified type.
+    
+        Args:
+            expression_type: The type of expression to parse into.
+            sql: The SQL string to parse.
+            **opts: Additional parsing options.
+        
+        Returns:
+            A list of parsed expressions or None if parsing fails.
+        """
+        parsed = self.parse(sql, **opts)
+        return [expression_type.from_(expr) if expr else None for expr in parsed]
 
     def generate(self, expression: t.Optional[exp.Expression], **opts) -> str:
         return self.generator(**opts).generate(expression)

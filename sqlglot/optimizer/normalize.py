@@ -79,7 +79,6 @@ def _predicate_lengths(expression, dnf):
 
     (A AND B) OR C -> [2, 2] because len(A OR C), len(B OR C).
     """
-    expression = expression.unnest()
 
     if not isinstance(expression, exp.Connector):
         return (1,)

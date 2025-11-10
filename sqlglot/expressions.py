@@ -2352,38 +2352,6 @@ class Select(Subqueryable):
             **opts,
         )
 
-    def lateral(self, *expressions, append=True, dialect=None, copy=True, **opts) -> Select:
-        """
-        Append to or set the LATERAL expressions.
-
-        Example:
-            >>> Select().select("x").lateral("OUTER explode(y) tbl2 AS z").from_("tbl").sql()
-            'SELECT x FROM tbl LATERAL VIEW OUTER EXPLODE(y) tbl2 AS z'
-
-        Args:
-            *expressions (str | Expression): the SQL code strings to parse.
-                If an `Expression` instance is passed, it will be used as-is.
-            append (bool): if `True`, add to any existing expressions.
-                Otherwise, this resets the expressions.
-            dialect (str): the dialect used to parse the input expressions.
-            copy (bool): if `False`, modify this expression instance in-place.
-            opts (kwargs): other options to use to parse the input expressions.
-
-        Returns:
-            Select: the modified expression.
-        """
-        return _apply_list_builder(
-            *expressions,
-            instance=self,
-            arg="laterals",
-            append=append,
-            into=Lateral,
-            prefix="LATERAL VIEW",
-            dialect=dialect,
-            copy=copy,
-            **opts,
-        )
-
     def join(
         self,
         expression,
@@ -2511,50 +2479,6 @@ class Select(Subqueryable):
             **opts,
         )
 
-    def having(self, *expressions, append=True, dialect=None, copy=True, **opts) -> Select:
-        """
-        Append to or set the HAVING expressions.
-
-        Example:
-            >>> Select().select("x", "COUNT(y)").from_("tbl").group_by("x").having("COUNT(y) > 3").sql()
-            'SELECT x, COUNT(y) FROM tbl GROUP BY x HAVING COUNT(y) > 3'
-
-        Args:
-            *expressions (str | Expression): the SQL code strings to parse.
-                If an `Expression` instance is passed, it will be used as-is.
-                Multiple expressions are combined with an AND operator.
-            append (bool): if `True`, AND the new expressions to any existing expression.
-                Otherwise, this resets the expression.
-            dialect (str): the dialect used to parse the input expressions.
-            copy (bool): if `False`, modify this expression instance in-place.
-            opts (kwargs): other options to use to parse the input expressions.
-
-        Returns:
-            Select: the modified expression.
-        """
-        return _apply_conjunction_builder(
-            *expressions,
-            instance=self,
-            arg="having",
-            append=append,
-            into=Having,
-            dialect=dialect,
-            copy=copy,
-            **opts,
-        )
-
-    def window(self, *expressions, append=True, dialect=None, copy=True, **opts) -> Select:
-        return _apply_list_builder(
-            *expressions,
-            instance=self,
-            arg="windows",
-            append=append,
-            into=Window,
-            dialect=dialect,
-            copy=copy,
-            **opts,
-        )
-
     def qualify(self, *expressions, append=True, dialect=None, copy=True, **opts) -> Select:
         return _apply_conjunction_builder(
             *expressions,
@@ -2648,16 +2572,8 @@ class Select(Subqueryable):
         return inst
 
     @property
-    def named_selects(self) -> t.List[str]:
-        return [e.output_name for e in self.expressions if e.alias_or_name]
-
-    @property
     def is_star(self) -> bool:
         return any(expression.is_star for expression in self.expressions)
-
-    @property
-    def selects(self) -> t.List[Expression]:
-        return self.expressions
 
 
 class Subquery(DerivedTable, Unionable):

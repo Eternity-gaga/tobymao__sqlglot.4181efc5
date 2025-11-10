@@ -101,10 +101,10 @@ class PythonExecutor:
                 return self.context({step.name: context.tables[source]})
             table_iter = context.table_iter(source)
         elif isinstance(step.source, exp.Table) and isinstance(step.source.this, exp.ReadCSV):
+            context, table_iter = self.scan_table(step)
+        else:
             table_iter = self.scan_csv(step)
             context = next(table_iter)
-        else:
-            context, table_iter = self.scan_table(step)
 
         return self.context({step.name: self._project_and_filter(context, step, table_iter)})
 

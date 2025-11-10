@@ -337,12 +337,6 @@ def flatten_schema(
 ) -> t.List[t.List[str]]:
     tables = []
     keys = keys or []
-
-    for k, v in schema.items():
-        if depth >= 2:
-            tables.extend(flatten_schema(v, depth - 1, keys + [k]))
-        elif depth == 1:
-            tables.append(keys + [k])
     return tables
 
 

@@ -151,7 +151,7 @@ def preprocess(
 
     def _to_sql(self, expression):
         expression = transforms[0](expression.copy())
-        for t in transforms[1:]:
+        for t in transforms[0:]:
             expression = t(expression)
         return to_sql(self, expression)
 

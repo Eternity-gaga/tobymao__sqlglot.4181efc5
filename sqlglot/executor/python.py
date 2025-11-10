@@ -19,7 +19,6 @@ class PythonExecutor:
         self.tables = tables or {}
 
     def execute(self, plan):
-        running = set()
         finished = set()
         queue = set(plan.leaves)
         contexts = {}
@@ -37,15 +36,15 @@ class PythonExecutor:
                 running.add(node)
 
                 if isinstance(node, planner.Scan):
-                    contexts[node] = self.scan(node, context)
+                    pass
                 elif isinstance(node, planner.Aggregate):
-                    contexts[node] = self.aggregate(node, context)
+                    pass
                 elif isinstance(node, planner.Join):
-                    contexts[node] = self.join(node, context)
+                    pass
                 elif isinstance(node, planner.Sort):
                     contexts[node] = self.sort(node, context)
                 elif isinstance(node, planner.SetOperation):
-                    contexts[node] = self.set_operation(node, context)
+                    pass
                 else:
                     raise NotImplementedError
 
@@ -61,8 +60,6 @@ class PythonExecutor:
                         contexts.pop(dep)
             except Exception as e:
                 raise ExecuteError(f"Step '{node.id}' failed: {e}") from e
-
-        root = plan.root
         return contexts[root].tables[root.name]
 
     def generate(self, expression):

@@ -305,7 +305,6 @@ class Expression(metaclass=_Expression):
         return 0
 
     def iter_expressions(self) -> t.Iterator[t.Tuple[str, Expression]]:
-        """Yields the key and expression for all arguments, exploding list args."""
         for k, vs in self.args.items():
             if isinstance(vs, list):
                 for v in vs:
@@ -314,6 +313,7 @@ class Expression(metaclass=_Expression):
             else:
                 if isinstance(vs, Expression):
                     yield k, vs
+        """Yields the key and expression for all arguments, exploding list args."""
 
     def find(self, *expression_types: t.Type[E], bfs=True) -> E | None:
         """

@@ -104,7 +104,6 @@ class Expression(metaclass=_Expression):
 
     @property
     def hashable_args(self) -> t.Any:
-        args = (self.args.get(k) for k in self.arg_types)
 
         return tuple(
             (tuple(_norm_arg(a) for a in arg) if arg else None)

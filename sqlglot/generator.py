@@ -915,12 +915,6 @@ class Generator:
             property = f"AUTOTEMP({self.expressions(autotemp)})"
         elif always:
             property = "ALWAYS"
-        elif default:
-            property = "DEFAULT"
-        elif manual:
-            property = "MANUAL"
-        elif never:
-            property = "NEVER"
         return f"BLOCKCOMPRESSION={property}"
 
     def isolatedloadingproperty_sql(self, expression: exp.IsolatedLoadingProperty) -> str:

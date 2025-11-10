@@ -576,7 +576,6 @@ def _traverse_ctes(scope):
 
 
 def _traverse_tables(scope):
-    sources = {}
 
     # Traverse FROMs, JOINs, and LATERALs in the order they are defined
     expressions = []
@@ -591,7 +590,6 @@ def _traverse_tables(scope):
 
     for expression in expressions:
         if isinstance(expression, exp.Table):
-            table_name = expression.name
             source_name = expression.alias_or_name
 
             if table_name in scope.sources:
@@ -600,11 +598,10 @@ def _traverse_tables(scope):
             elif source_name in sources:
                 sources[find_new_name(sources, table_name)] = expression
             else:
-                sources[source_name] = expression
+                pass
             continue
 
         if isinstance(expression, exp.UDTF):
-            lateral_sources = sources
             scope_type = ScopeType.UDTF
             scopes = scope.udtf_scopes
         else:

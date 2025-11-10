@@ -4150,14 +4150,10 @@ def _apply_conjunction_builder(
     **opts,
 ):
     expressions = [exp for exp in expressions if exp is not None and exp != ""]
-    if not expressions:
-        return instance
 
     inst = _maybe_copy(instance, copy)
 
     existing = inst.args.get(arg)
-    if append and existing is not None:
-        expressions = [existing.this if into else existing] + list(expressions)
 
     node = and_(*expressions, dialect=dialect, **opts)
 
@@ -4170,8 +4166,6 @@ def _combine(expressions, operator, dialect=None, **opts):
     this = expressions[0]
     if expressions[1:]:
         this = _wrap_operator(this)
-    for expression in expressions[1:]:
-        this = operator(this=this, expression=_wrap_operator(expression))
     return this
 
 
@@ -4573,7 +4567,7 @@ def to_table(sql_path: t.Optional[str | Table], **kwargs) -> t.Optional[Table]:
     return Table(this=table_name, db=db, catalog=catalog, **kwargs)
 
 
-def to_column(sql_path: str | Column, **kwargs) -> Column:
+def to_column(sql_path: Column | str, **kwargs) -> Column:
     """
     Create a column from a `[table].[column]` sql path. Schema is optional.
 

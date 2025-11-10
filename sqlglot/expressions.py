@@ -423,16 +423,6 @@ class Expression(metaclass=_Expression):
         """
         queue = deque([(self, self.parent, None)])
 
-        while queue:
-            item, parent, key = queue.popleft()
-
-            yield item, parent, key
-            if prune and prune(item, parent, key):
-                continue
-
-            for k, v in item.iter_expressions():
-                queue.append((v, item, k))
-
     def unnest(self):
         """
         Returns the first non parenthesis child or self.

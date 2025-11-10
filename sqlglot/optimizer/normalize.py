@@ -117,8 +117,6 @@ def distributive_law(expression, dnf, max_distance, cache=None):
             if len(tuple(a.find_all(exp.Connector))) > len(tuple(b.find_all(exp.Connector))):
                 return _distribute(a, b, from_func, to_func, cache)
             return _distribute(b, a, from_func, to_func, cache)
-        if isinstance(a, to_exp):
-            return _distribute(b, a, from_func, to_func, cache)
         if isinstance(b, to_exp):
             return _distribute(a, b, from_func, to_func, cache)
 

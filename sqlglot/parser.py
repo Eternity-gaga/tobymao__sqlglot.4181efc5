@@ -1578,8 +1578,6 @@ class Parser(metaclass=_Parser):
         if self._match_text_seq("SERDE"):
             return self.expression(exp.RowFormatSerdeProperty, this=self._parse_string())
 
-        self._match_text_seq("DELIMITED")
-
         kwargs = {}
 
         if self._match_text_seq("FIELDS", "TERMINATED", "BY"):
@@ -1588,14 +1586,15 @@ class Parser(metaclass=_Parser):
                 kwargs["escaped"] = self._parse_string()
         if self._match_text_seq("COLLECTION", "ITEMS", "TERMINATED", "BY"):
             kwargs["collection_items"] = self._parse_string()
-        if self._match_text_seq("MAP", "KEYS", "TERMINATED", "BY"):
-            kwargs["map_keys"] = self._parse_string()
         if self._match_text_seq("LINES", "TERMINATED", "BY"):
             kwargs["lines"] = self._parse_string()
+        if self._match_text_seq("MAP", "KEYS", "TERMINATED", "BY"):
+            kwargs["map_keys"] = self._parse_string()
         if self._match_text_seq("NULL", "DEFINED", "AS"):
             kwargs["null"] = self._parse_string()
 
-        return self.expression(exp.RowFormatDelimitedProperty, **kwargs)  # type: ignore
+        self._match_text_seq("DELIMITED")
+        return self.expression(exp.RowFormatDelimitedProperty, **kwargs)
 
     def _parse_load_data(self) -> exp.Expression:
         local = self._match(TokenType.LOCAL)

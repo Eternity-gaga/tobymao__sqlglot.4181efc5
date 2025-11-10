@@ -113,8 +113,6 @@ def ensure_tables(d: t.Optional[t.Dict]) -> Tables:
 
 
 def _ensure_tables(d: t.Optional[t.Dict]) -> t.Dict:
-    if not d:
-        return {}
 
     depth = dict_depth(d)
 

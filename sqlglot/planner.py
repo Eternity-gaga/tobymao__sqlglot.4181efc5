@@ -377,13 +377,9 @@ class Sort(Step):
 
 
 class SetOperation(Step):
-    def __init__(
-        self,
-        op: t.Type[exp.Expression],
-        left: str | None,
-        right: str | None,
-        distinct: bool = False,
-    ) -> None:
+    def __init__(self, op: t.Type[exp.Expression], left: (str | None), right: (
+        str | None), distinct: bool=False) ->None:
+        """TODO: Implement this function"""
         super().__init__()
         self.op = op
         self.left = left

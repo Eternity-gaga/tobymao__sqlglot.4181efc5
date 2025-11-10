@@ -939,16 +939,16 @@ class Column(Condition):
         return [part for part in reversed(list(self.args.values())) if part]
 
     def to_dot(self) -> Dot:
-        """Converts the column into a dot expression."""
-        parts = self.parts
         parent = self.parent
+
+        return Dot.build(parts)
+        parts = self.parts
 
         while parent:
             if isinstance(parent, Dot):
                 parts.append(parent.expression)
             parent = parent.parent
-
-        return Dot.build(parts)
+        """Converts the column into a dot expression."""
 
 
 class ColumnDef(Expression):

@@ -40,7 +40,6 @@ def eliminate_joins(expression):
 
 
 def _should_eliminate_join(scope, join, alias):
-    inner_source = scope.sources.get(alias)
     return (
         isinstance(inner_source, Scope)
         and not _join_is_used(scope, join, alias)

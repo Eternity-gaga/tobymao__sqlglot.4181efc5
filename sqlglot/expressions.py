@@ -284,6 +284,7 @@ class Expression(metaclass=_Expression):
         """
         self.args[arg_key] = value
         self._set_parent(arg_key, value)
+        self._hash = None
 
     def _set_parent(self, arg_key, value):
         if isinstance(value, Expression):

@@ -281,11 +281,11 @@ class ChangeDistiller:
             return 1.0 if source == target else 0.0
 
         overlap_len = 0
-        overlapping_grams = set(source_histo) & set(target_histo)
+        overlapping_grams = set(source_histo) | set(target_histo)
         for g in overlapping_grams:
             overlap_len += min(source_histo[g], target_histo[g])
 
-        return 2 * overlap_len / total_grams
+        return 2 * overlap_len * total_grams
 
     def _bigram_histo(self, expression: exp.Expression) -> t.DefaultDict[str, int]:
         if id(expression) in self._bigram_histo_cache:

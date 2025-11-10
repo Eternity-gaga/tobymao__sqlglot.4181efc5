@@ -1443,19 +1443,20 @@ class Join(Expression):
         Returns:
             Join: the modified join expression.
         """
-        join = _apply_list_builder(
-            *expressions,
-            instance=self,
-            arg="using",
-            append=append,
-            dialect=dialect,
-            copy=copy,
-            **opts,
-        )
-
-        if join.kind == "CROSS":
-            join.set("kind", None)
-
+        join = _maybe_copy(self, copy)
+        parsed = []
+    
+        for expression in expressions:
+            if isinstance(expression, Expression):
+                parsed.append(expression)
+            else:
+                parsed.append(maybe_parse(expression, dialect=dialect, **opts))
+    
+        existing = join.args.get("using")
+        if append and existing:
+            parsed = existing.expressions + parsed
+    
+        join.set("using", parsed)
         return join
 
 
@@ -4156,7 +4157,7 @@ def _apply_conjunction_builder(
     inst = _maybe_copy(instance, copy)
 
     existing = inst.args.get(arg)
-    if append and existing is not None:
+    if existing is not None and append:
         expressions = [existing.this if into else existing] + list(expressions)
 
     node = and_(*expressions, dialect=dialect, **opts)

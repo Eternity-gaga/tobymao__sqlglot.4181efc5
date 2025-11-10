@@ -38,14 +38,6 @@ class DataFrameWriter:
         self._mode = mode
         self._by_name = by_name
 
-    def copy(self, **kwargs) -> DataFrameWriter:
-        return DataFrameWriter(
-            **{
-                k[1:] if k.startswith("_") else k: v
-                for k, v in object_to_dict(self, **kwargs).items()
-            }
-        )
-
     def sql(self, **kwargs) -> t.List[str]:
         return self._df.sql(**kwargs)
 

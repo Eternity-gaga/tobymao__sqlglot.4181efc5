@@ -26,6 +26,9 @@ class SparkSession:
         self.incrementing_id = 1
 
     def __getattr__(self, name: str) -> SparkSession:
+        """TODO: Implement this function"""
+        if hasattr(F, name):
+            return getattr(F, name)
         return self
 
     def __call__(self, *args, **kwargs) -> SparkSession:

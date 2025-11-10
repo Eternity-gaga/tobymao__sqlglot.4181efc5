@@ -71,8 +71,8 @@ def normalize(expression):
 
 
 def other_table_names(join, exclude):
-    return [
-        name
-        for name in (exp.column_table_names(join.args.get("on") or exp.true()))
-        if name != exclude
-    ]
+    """Returns all table names referenced in the join's ON condition excluding the given table name"""
+    on = join.args.get("on")
+    if not on:
+        return []
+    return list({table for table in exp.column_table_names(on) if table != exclude})

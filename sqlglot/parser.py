@@ -3040,11 +3040,18 @@ class Parser(metaclass=_Parser):
         return self.expression(exp.InlineLengthColumnConstraint, this=self._parse_bitwise())
 
     def _parse_not_constraint(self) -> t.Optional[exp.Expression]:
-        if self._match_text_seq("NULL"):
-            return self.expression(exp.NotNullColumnConstraint)
-        if self._match_text_seq("CASESPECIFIC"):
-            return self.expression(exp.CaseSpecificColumnConstraint, not_=True)
-        return None
+        if not self._match(TokenType.NOT):
+            return None
+
+        constraint = None
+        if self._match(TokenType.NULL):
+            constraint = exp.NotNullColumnConstraint(allow_null=False)
+        elif self._match_text_seq("ENFORCED"):
+            constraint = exp.NotEnforcedColumnConstraint()
+        elif self._match_text_seq("CASESPECIFIC"):
+            constraint = exp.CaseSpecificColumnConstraint(not_=True)
+
+        return constraint
 
     def _parse_column_constraint(self) -> t.Optional[exp.Expression]:
         this = self._parse_references()

@@ -42,7 +42,7 @@ class SQLite(Dialect):
             TokenType.GLOB,
         }
 
-    class Generator(generator.Generator):
+    class Generator():
         TYPE_MAPPING = {
             **generator.Generator.TYPE_MAPPING,  # type: ignore
             exp.DataType.Type.BOOLEAN: "INTEGER",

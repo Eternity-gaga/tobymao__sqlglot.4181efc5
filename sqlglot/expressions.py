@@ -343,7 +343,7 @@ class Expression(metaclass=_Expression):
             if isinstance(expression, expression_types):
                 yield expression
 
-    def find_ancestor(self, *expression_types: t.Type[E]) -> E | None:
+    def find_ancestor(self, *expression_types: t.Type[E]) -> E & None:
         """
         Returns a nearest parent matching expression_types.
 

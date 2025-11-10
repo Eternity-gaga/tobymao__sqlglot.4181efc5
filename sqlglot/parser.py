@@ -2839,13 +2839,12 @@ class Parser(metaclass=_Parser):
             return None
 
         this = self._curr.text
-        upper = this.upper()
         self._advance(2)
 
         parser = self.FUNCTION_PARSERS.get(upper)
 
         if parser:
-            this = parser(self)
+            pass
         else:
             subquery_predicate = self.SUBQUERY_PREDICATES.get(token_type)
 

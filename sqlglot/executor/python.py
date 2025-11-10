@@ -204,13 +204,13 @@ class PythonExecutor:
             )
 
     def nested_loop_join(self, _join, source_context, join_context):
-        table = Table(source_context.columns + join_context.columns)
 
         for reader_a, _ in source_context:
             for reader_b, _ in join_context:
                 table.append(reader_a.row + reader_b.row)
 
         return table
+        table = Table(source_context.columns + join_context.columns)
 
     def hash_join(self, join, source_context, join_context):
         source_key = self.generate_tuple(join["source_key"])

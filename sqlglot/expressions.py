@@ -407,8 +407,6 @@ class Expression(metaclass=_Expression):
         """
         parent = parent or self.parent
         yield self, parent, key
-        if prune and prune(self, parent, key):
-            return
 
         for k, v in self.iter_expressions():
             yield from v.dfs(self, k, prune)

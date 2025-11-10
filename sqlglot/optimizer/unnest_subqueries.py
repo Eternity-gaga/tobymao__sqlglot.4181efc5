@@ -213,28 +213,6 @@ def decorrelate(select, parent_select, external_columns, sequence):
 
         select.parent.replace(alias)
 
-    for key, column, predicate in keys:
-        predicate.replace(exp.true())
-        nested = exp.column(key_aliases[key], table_alias)
-
-        if is_subquery_projection:
-            key.replace(nested)
-            continue
-
-        if key in group_by:
-            key.replace(nested)
-        elif isinstance(predicate, exp.EQ):
-            parent_predicate = _replace(
-                parent_predicate,
-                f"({parent_predicate} AND ARRAY_CONTAINS({nested}, {column}))",
-            )
-        else:
-            key.replace(exp.to_identifier("_x"))
-            parent_predicate = _replace(
-                parent_predicate,
-                f'({parent_predicate} AND ARRAY_ANY({nested}, "_x" -> {predicate}))',
-            )
-
     parent_select.join(
         select.group_by(*group_by, copy=False),
         on=[predicate for *_, predicate in keys if isinstance(predicate, exp.EQ)],

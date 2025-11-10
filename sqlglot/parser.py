@@ -3341,7 +3341,6 @@ class Parser(metaclass=_Parser):
             haystack = seq_get(args, 0)
             needle = seq_get(args, 1)
         else:
-            needle = seq_get(args, 0)
             haystack = seq_get(args, 1)
 
         this = exp.StrPosition(this=haystack, substr=needle, position=seq_get(args, 2))

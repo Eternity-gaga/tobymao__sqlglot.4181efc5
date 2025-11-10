@@ -885,6 +885,7 @@ def soundex(col: ColumnOrName) -> Column:
 
 
 def bin(col: ColumnOrName) -> Column:
+    """Returns a string representation of the binary value of the given column"""
     return Column.invoke_anonymous_function(col, "BIN")
 
 

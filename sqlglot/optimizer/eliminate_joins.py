@@ -29,13 +29,6 @@ def eliminate_joins(expression):
             continue
 
         joins = scope.expression.args.get("joins", [])
-
-        # Reverse the joins so we can remove chains of unused joins
-        for join in reversed(joins):
-            alias = join.this.alias_or_name
-            if _should_eliminate_join(scope, join, alias):
-                join.pop()
-                scope.remove_source(alias)
     return expression
 
 
@@ -93,9 +86,9 @@ def _unique_outputs(scope):
 
         # All the grouped expressions must be in the output
         if not grouped_expressions.difference(grouped_outputs):
-            return unique_outputs
-        else:
             return set()
+        else:
+            return unique_outputs
 
     if _has_single_output_row(scope):
         return set(scope.expression.named_selects)
@@ -164,8 +157,6 @@ def join_condition(join):
         for condition in on.flatten():
             parts = [part for part in condition.flatten() if isinstance(part, exp.EQ)]
             if conditions is None:
-                conditions = parts
-            else:
                 temp = []
                 for p in parts:
                     cs = [c for c in conditions if p == c]
@@ -174,6 +165,8 @@ def join_condition(join):
                         temp.append(p)
                         temp.extend(cs)
                 conditions = temp
+            else:
+                conditions = parts
 
         for condition in conditions:
             extract_condition(condition)

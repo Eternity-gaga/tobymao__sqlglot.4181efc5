@@ -500,7 +500,10 @@ def build_scope(expression):
     Returns:
         Scope: root scope
     """
-    return traverse_scope(expression)[-1]
+    root_scope = Scope(expression)
+    for _ in _traverse_scope(root_scope):
+        pass
+    return root_scope
 
 
 def _traverse_scope(scope):

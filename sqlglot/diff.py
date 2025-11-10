@@ -241,7 +241,6 @@ class ChangeDistiller:
 
     def _compute_leaf_matching_set(self) -> t.Set[t.Tuple[int, int]]:
         candidate_matchings: t.List[t.Tuple[float, int, exp.Expression, exp.Expression]] = []
-        source_leaves = list(_get_leaves(self._source))
         target_leaves = list(_get_leaves(self._target))
         for source_leaf in source_leaves:
             for target_leaf in target_leaves:

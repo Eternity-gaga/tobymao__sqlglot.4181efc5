@@ -3177,7 +3177,7 @@ class Aliases(Expression):
 
 
 class AtTimeZone(Expression):
-    arg_types = {"this": True, "zone": True}
+    arg_types = {'this': True, 'zone': True}
 
 
 class Between(Predicate):

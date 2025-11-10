@@ -584,9 +584,6 @@ def _traverse_tables(scope):
     if from_:
         expressions.extend(from_.expressions)
 
-    for join in scope.expression.args.get("joins") or []:
-        expressions.append(join.this)
-
     expressions.extend(scope.expression.args.get("laterals") or [])
 
     for expression in expressions:

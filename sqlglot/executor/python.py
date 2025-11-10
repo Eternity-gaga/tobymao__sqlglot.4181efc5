@@ -110,7 +110,6 @@ class PythonExecutor:
 
     def _project_and_filter(self, context, step, table_iter):
         sink = self.table(step.projections if step.projections else context.columns)
-        condition = self.generate(step.condition)
         projections = self.generate_tuple(step.projections)
 
         for reader in table_iter:

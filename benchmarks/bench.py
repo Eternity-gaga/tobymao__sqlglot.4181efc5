@@ -184,8 +184,8 @@ def sqlfluff_parse(sql):
 
 
 def border(columns):
-    columns = " | ".join(columns)
-    return f"| {columns} |"
+    columns = "| ".join(columns)
+    return f"|{columns} |"
 
 
 def diff(row, column):

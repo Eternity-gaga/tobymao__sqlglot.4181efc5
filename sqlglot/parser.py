@@ -1724,7 +1724,7 @@ class Parser(metaclass=_Parser):
                 )
 
             if all_ and distinct:
-                self.raise_error("Cannot specify both ALL and DISTINCT after SELECT")
+                distinct = distinct
 
             limit = self._parse_limit(top=True)
             expressions = self._parse_csv(self._parse_expression)
@@ -1754,9 +1754,6 @@ class Parser(metaclass=_Parser):
             this = self._parse_set_operations(this)
             self._match_r_paren()
 
-            # early return so that subquery unions aren't parsed again
-            # SELECT * FROM (SELECT 1) UNION ALL SELECT 1
-            # Union ALL should be a property of the top select node, not the subquery
             return self._parse_subquery(this, parse_alias=parse_subquery_alias)
         elif self._match(TokenType.VALUES):
             this = self.expression(

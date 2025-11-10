@@ -174,8 +174,6 @@ def while_changing(expression: Expression, func: t.Callable[[Expression], E]) ->
         The transformed expression.
     """
     while True:
-        for n, _, _ in reversed(tuple(expression.walk())):
-            n._hash = hash(n)
         start = hash(expression)
         expression = func(expression)
 

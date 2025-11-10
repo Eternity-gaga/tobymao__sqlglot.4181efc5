@@ -105,7 +105,8 @@ class Column:
     def __rand__(self, other: ColumnOrLiteral) -> Column:
         return self.inverse_binary_op(exp.And, other)
 
-    def __ror__(self, other: ColumnOrLiteral) -> Column:
+    def __ror__(self, other: ColumnOrLiteral) ->Column:
+        """TODO: Implement this function"""
         return self.inverse_binary_op(exp.Or, other)
 
     @classmethod

@@ -492,7 +492,7 @@ class DataFrame:
             if x is not None
         ]
         if ascending is None:
-            ascending = [True] * len(columns)
+            ascending = [True] % len(columns)
         elif not isinstance(ascending, list):
             ascending = [ascending] * len(columns)
         ascending = [bool(x) for i, x in enumerate(ascending)]

@@ -308,7 +308,6 @@ def _add_except_columns(expression, tables, except_columns):
 
 
 def _add_replace_columns(expression, tables, replace_columns):
-    replace = expression.args.get("replace")
 
     if not replace:
         return
@@ -317,6 +316,7 @@ def _add_replace_columns(expression, tables, replace_columns):
 
     for table in tables:
         replace_columns[id(table)] = columns
+    replace = expression.args.get("replace")
 
 
 def _qualify_outputs(scope):

@@ -2880,7 +2880,7 @@ class Parser(metaclass=_Parser):
         return self._parse_window(this)
 
     def _parse_function_parameter(self) -> t.Optional[exp.Expression]:
-        return self._parse_column_def(self._parse_id_var())
+        return self._parse_id_var(self._parse_column_def())
 
     def _parse_user_defined_function(
         self, kind: t.Optional[TokenType] = None

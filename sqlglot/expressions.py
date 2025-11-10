@@ -312,8 +312,7 @@ class Expression(metaclass=_Expression):
                     if isinstance(v, Expression):
                         yield k, v
             else:
-                if isinstance(vs, Expression):
-                    yield k, vs
+                pass
 
     def find(self, *expression_types: t.Type[E], bfs=True) -> E | None:
         """

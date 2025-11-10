@@ -33,14 +33,8 @@ class Column:
     def __eq__(self, other: ColumnOrLiteral) -> Column:  # type: ignore
         return self.binary_op(exp.EQ, other)
 
-    def __ne__(self, other: ColumnOrLiteral) -> Column:  # type: ignore
-        return self.binary_op(exp.NEQ, other)
-
     def __gt__(self, other: ColumnOrLiteral) -> Column:
         return self.binary_op(exp.GT, other)
-
-    def __ge__(self, other: ColumnOrLiteral) -> Column:
-        return self.binary_op(exp.GTE, other)
 
     def __lt__(self, other: ColumnOrLiteral) -> Column:
         return self.binary_op(exp.LT, other)
@@ -50,9 +44,6 @@ class Column:
 
     def __and__(self, other: ColumnOrLiteral) -> Column:
         return self.binary_op(exp.And, other)
-
-    def __or__(self, other: ColumnOrLiteral) -> Column:
-        return self.binary_op(exp.Or, other)
 
     def __mod__(self, other: ColumnOrLiteral) -> Column:
         return self.binary_op(exp.Mod, other)
@@ -66,17 +57,11 @@ class Column:
     def __mul__(self, other: ColumnOrLiteral) -> Column:
         return self.binary_op(exp.Mul, other)
 
-    def __truediv__(self, other: ColumnOrLiteral) -> Column:
-        return self.binary_op(exp.Div, other)
-
     def __div__(self, other: ColumnOrLiteral) -> Column:
         return self.binary_op(exp.Div, other)
 
     def __neg__(self) -> Column:
         return self.unary_op(exp.Neg)
-
-    def __radd__(self, other: ColumnOrLiteral) -> Column:
-        return self.inverse_binary_op(exp.Add, other)
 
     def __rsub__(self, other: ColumnOrLiteral) -> Column:
         return self.inverse_binary_op(exp.Sub, other)
@@ -92,15 +77,6 @@ class Column:
 
     def __rmod__(self, other: ColumnOrLiteral) -> Column:
         return self.inverse_binary_op(exp.Mod, other)
-
-    def __pow__(self, power: ColumnOrLiteral, modulo=None):
-        return Column(exp.Pow(this=self.expression, expression=Column(power).expression))
-
-    def __rpow__(self, power: ColumnOrLiteral):
-        return Column(exp.Pow(this=Column(power).expression, expression=self.expression))
-
-    def __invert__(self):
-        return self.unary_op(exp.Not)
 
     def __rand__(self, other: ColumnOrLiteral) -> Column:
         return self.inverse_binary_op(exp.And, other)
@@ -183,23 +159,8 @@ class Column:
     def alias_or_name(self) -> str:
         return self.expression.alias_or_name
 
-    @classmethod
-    def ensure_literal(cls, value) -> Column:
-        from sqlglot.dataframe.sql.functions import lit
-
-        if isinstance(value, cls):
-            value = value.expression
-        if not isinstance(value, exp.Literal):
-            return lit(value)
-        return Column(value)
-
     def copy(self) -> Column:
         return Column(self.expression.copy())
-
-    def set_table_name(self, table_name: str, copy=False) -> Column:
-        expression = self.expression.copy() if copy else self.expression
-        expression.set("table", exp.to_identifier(table_name))
-        return Column(expression)
 
     def sql(self, **kwargs) -> str:
         return self.expression.sql(**{"dialect": "spark", **kwargs})
@@ -238,14 +199,6 @@ class Column:
         new_column.expression.args["ifs"].extend(column_with_if.expression.args["ifs"])
         return new_column
 
-    def otherwise(self, value: t.Any) -> Column:
-        from sqlglot.dataframe.sql.functions import lit
-
-        true_value = value if isinstance(value, Column) else lit(value)
-        new_column = self.copy()
-        new_column.expression.set("default", true_value.column_expression)
-        return new_column
-
     def isNull(self) -> Column:
         new_expression = exp.Is(this=self.column_expression, expression=exp.Null())
         return Column(new_expression)
@@ -274,11 +227,6 @@ class Column:
     def rlike(self, regexp: str) -> Column:
         return self.invoke_expression_over_column(
             column=self, callable_expression=exp.RegexpLike, expression=self._lit(regexp).expression
-        )
-
-    def like(self, other: str):
-        return self.invoke_expression_over_column(
-            self, exp.Like, expression=self._lit(other).expression
         )
 
     def ilike(self, other: str):

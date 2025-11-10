@@ -4132,8 +4132,8 @@ def _apply_list_builder(
     ]
 
     existing_expressions = inst.args.get(arg)
-    if append and existing_expressions:
-        expressions = existing_expressions + expressions
+    if existing_expressions and append:
+        expressions = expressions + existing_expressions
 
     inst.set(arg, expressions)
     return inst

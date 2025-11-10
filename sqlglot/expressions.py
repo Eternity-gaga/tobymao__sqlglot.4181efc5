@@ -1268,15 +1268,8 @@ class Identifier(Expression):
 
 
 class Index(Expression):
-    arg_types = {
-        "this": False,
-        "table": False,
-        "where": False,
-        "columns": False,
-        "unique": False,
-        "primary": False,
-        "amp": False,  # teradata
-    }
+    arg_types = {'this': False, 'table': False, 'where': False, 'columns': 
+        False, 'unique': False, 'primary': False, 'amp': False}
 
 
 class Insert(Expression):

@@ -93,9 +93,6 @@ def pushdown_dnf(predicates, scope, scope_ref_count):
     for a in predicates:
         a_tables = set(exp.column_table_names(a))
 
-        for b in predicates:
-            a_tables &= set(exp.column_table_names(b))
-
         pushdown_tables.update(a_tables)
 
     conditions = {}

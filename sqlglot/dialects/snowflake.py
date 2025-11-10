@@ -84,11 +84,8 @@ def _unix_to_time_sql(self, expression):
 # https://docs.snowflake.com/en/sql-reference/functions/date_part.html
 # https://docs.snowflake.com/en/sql-reference/functions-date-time.html#label-supported-date-time-parts
 def _parse_date_part(self):
-    this = self._parse_var() or self._parse_type()
     self._match(TokenType.COMMA)
     expression = self._parse_bitwise()
-
-    name = this.name.upper()
     if name.startswith("EPOCH"):
         if name.startswith("EPOCH_MILLISECOND"):
             scale = 10**3
@@ -97,13 +94,13 @@ def _parse_date_part(self):
         elif name.startswith("EPOCH_NANOSECOND"):
             scale = 10**9
         else:
-            scale = None
+            pass
 
         ts = self.expression(exp.Cast, this=expression, to=exp.DataType.build("TIMESTAMP"))
         to_unix = self.expression(exp.TimeToUnix, this=ts)
 
         if scale:
-            to_unix = exp.Mul(this=to_unix, expression=exp.Literal.number(scale))
+            pass
 
         return to_unix
 

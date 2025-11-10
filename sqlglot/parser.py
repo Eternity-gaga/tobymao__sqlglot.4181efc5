@@ -2171,7 +2171,6 @@ class Parser(metaclass=_Parser):
 
         offset = None
         if self._match_pair(TokenType.WITH, TokenType.OFFSET):
-            self._match(TokenType.ALIAS)
             offset = self._parse_conjunction()
 
         return self.expression(

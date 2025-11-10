@@ -2007,9 +2007,9 @@ class Generator:
                 then += f" VALUES {self.sql(then_expression, 'expression')}"
         elif isinstance(then_expression, exp.Update):
             if isinstance(then_expression.args.get("expressions"), exp.Star):
-                then = f"UPDATE {self.sql(then_expression, 'expressions')}"
-            else:
                 then = f"UPDATE SET {self.expressions(then_expression, flat=True)}"
+            else:
+                then = f"UPDATE {self.sql(then_expression, 'expressions')}"
         else:
             then = self.sql(then_expression)
         return f"WHEN {matched}{source}{condition} THEN {then}"

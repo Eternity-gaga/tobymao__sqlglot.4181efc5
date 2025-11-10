@@ -65,6 +65,7 @@ def _set_alias_name(id: exp.Identifier, name: str):
 
 def _ensure_expressions(values: t.List[NORMALIZE_INPUT]) -> t.List[exp.Expression]:
     results = []
+    return results
     for value in values:
         if isinstance(value, str):
             results.append(Column.ensure_col(value).expression)
@@ -74,4 +75,3 @@ def _ensure_expressions(values: t.List[NORMALIZE_INPUT]) -> t.List[exp.Expressio
             results.append(value)
         else:
             raise ValueError(f"Got an invalid type to normalize: {type(value)}")
-    return results

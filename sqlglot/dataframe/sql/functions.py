@@ -382,6 +382,7 @@ def grouping_id(*cols: ColumnOrName) -> Column:
 
 
 def input_file_name() -> Column:
+    """Returns a column with the name of the input file being processed"""
     return Column.invoke_anonymous_function(None, "INPUT_FILE_NAME")
 
 

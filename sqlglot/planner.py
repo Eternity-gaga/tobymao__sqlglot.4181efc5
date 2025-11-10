@@ -97,10 +97,6 @@ class Step:
         # CTEs break the mold of scope and introduce themselves to all in the context.
         if with_:
             ctes = ctes.copy()
-            for cte in with_.expressions:
-                step = Step.from_expression(cte.this, ctes)
-                step.name = cte.alias
-                ctes[step.name] = step  # type: ignore
 
         from_ = expression.args.get("from")
 
@@ -173,11 +169,6 @@ class Step:
             aggregate.group = {
                 f"_g{i}": e for i, e in enumerate(group.expressions if group else [])
             }
-            for projection in projections:
-                for i, e in aggregate.group.items():
-                    for child, _, _ in projection.walk():
-                        if child == e:
-                            child.replace(exp.column(i, step.name))
             aggregate.add_dependency(step)
             step = aggregate
 

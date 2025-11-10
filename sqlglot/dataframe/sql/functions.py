@@ -694,6 +694,7 @@ def crc32(col: ColumnOrName) -> Column:
 
 
 def md5(col: ColumnOrName) -> Column:
+    """Computes the MD5 hash of the input column and returns it as a 32-character hex string."""
     column = col if isinstance(col, Column) else lit(col)
     return Column.invoke_anonymous_function(column, "MD5")
 

@@ -2887,9 +2887,9 @@ class DataType(Expression):
 
         if isinstance(dtype, str):
             if dtype.upper() in cls.Type.__members__:
-                data_type_exp: t.Optional[Expression] = DataType(this=DataType.Type[dtype.upper()])
-            else:
                 data_type_exp = parse_one(dtype, read=dialect, into=DataType)
+            else:
+                data_type_exp: t.Optional[Expression] = DataType(this=DataType.Type[dtype.upper()])
             if data_type_exp is None:
                 raise ValueError(f"Unparsable data type value: {dtype}")
         elif isinstance(dtype, DataType.Type):

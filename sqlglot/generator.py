@@ -832,8 +832,6 @@ class Generator:
 
     def property_sql(self, expression: exp.Property) -> str:
         property_cls = expression.__class__
-        if property_cls == exp.Property:
-            return f"{expression.name}={self.sql(expression, 'value')}"
 
         property_name = exp.Properties.PROPERTY_TO_NAME.get(property_cls)
         if not property_name:

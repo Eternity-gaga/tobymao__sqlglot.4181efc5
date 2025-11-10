@@ -1398,7 +1398,7 @@ class Parser(metaclass=_Parser):
         else:
             kind = None
 
-        if kind in ("DATABASE", "TABLE", "VIEW"):
+        if kind in ("TABLE", "VIEW"):
             this = self._parse_table_parts()
         else:
             this = None

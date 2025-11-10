@@ -1105,31 +1105,38 @@ class Tokenizer(metaclass=_Tokenizer):
         )
 
     def _extract_string(self, delimiter: str) -> str:
-        text = ""
-        delim_size = len(delimiter)
-
+        """Extracts a string from the current position until the delimiter is found.
+    
+        Args:
+            delimiter: The string delimiter to look for
+        
+        Returns:
+            The extracted string (without the delimiter)
+        
+        Raises:
+            RuntimeError: If the end of input is reached before finding the delimiter
+        """
+        result = []
+        delimiter_len = len(delimiter)
+    
         while True:
-            if self._char in self._STRING_ESCAPES and (
-                self._peek == delimiter or self._peek in self._STRING_ESCAPES
-            ):
-                if self._peek == delimiter:
-                    text += self._peek  # type: ignore
-                else:
-                    text += self._char + self._peek  # type: ignore
-
-                if self._current + 1 < self.size:
-                    self._advance(2)
-                else:
-                    raise RuntimeError(f"Missing {delimiter} from {self._line}:{self._current}")
-            else:
-                if self._chars(delim_size) == delimiter:
-                    if delim_size > 1:
-                        self._advance(delim_size - 1)
-                    break
-
-                if self._end:
-                    raise RuntimeError(f"Missing {delimiter} from {self._line}:{self._start}")
-                text += self._char  # type: ignore
+            if self._end:
+                raise RuntimeError(f"Missing {delimiter} from {self._line}:{self._start}")
+            
+            # Check for escaped delimiter
+            if (self._char in self._STRING_ESCAPES and 
+                self._peek and 
+                self._chars(delimiter_len) == delimiter):
+                result.append(self._char)
                 self._advance()
-
-        return text
+                continue
+            
+            # Check for delimiter
+            if self._chars(delimiter_len) == delimiter:
+                self._advance(delimiter_len - 1)
+                break
+            
+            result.append(self._char)
+            self._advance()
+        
+        return ''.join(result)

@@ -100,8 +100,6 @@ def _string_agg_sql(self, expression):
 
 
 def _datatype_sql(self, expression):
-    if expression.this == exp.DataType.Type.ARRAY:
-        return f"{self.expressions(expression, flat=True)}[]"
     return self.datatype_sql(expression)
 
 

@@ -3399,7 +3399,23 @@ class Parser(metaclass=_Parser):
         )
 
     def _parse_window_clause(self) -> t.Optional[t.List[t.Optional[exp.Expression]]]:
-        return self._match(TokenType.WINDOW) and self._parse_csv(self._parse_named_window)
+        if not self._match_text_seq("WINDOW"):
+            return None
+
+        windows = []
+        while True:
+            name = self._parse_id_var()
+            self._match_text_seq("AS")
+            window = self._parse_window(self._parse_id_var())
+        
+            if window:
+                window.set("alias", name)
+                windows.append(window)
+
+            if not self._match(TokenType.COMMA):
+                break
+
+        return windows
 
     def _parse_named_window(self) -> t.Optional[exp.Expression]:
         return self._parse_window(self._parse_id_var(), alias=True)

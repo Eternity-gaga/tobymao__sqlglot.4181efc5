@@ -134,7 +134,6 @@ class LineageHTML:
         imports: bool = True,
         **opts: t.Any,
     ):
-        self.node = node
         self.imports = imports
 
         self.options = {
@@ -176,7 +175,6 @@ class LineageHTML:
                 title = f"<pre>SELECT {node.name} FROM {node.expression.this}</pre>"
                 group = 1
             else:
-                label = node.expression.sql(pretty=True, dialect=dialect)
                 source = node.source.transform(
                     lambda n: exp.Tag(this=n, prefix="<b>", postfix="</b>")
                     if n is node.expression
@@ -184,7 +182,6 @@ class LineageHTML:
                     copy=False,
                 ).sql(pretty=True, dialect=dialect)
                 title = f"<pre>{source}</pre>"
-                group = 0
 
             node_id = id(node)
 

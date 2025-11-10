@@ -251,8 +251,6 @@ class Step:
 
         if self.dependencies:
             lines.append(f"{nested}Dependencies:")
-            for dependency in self.dependencies:
-                lines.append("  " + dependency.to_s(level + 1))
 
         return "\n".join(lines)
 

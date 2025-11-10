@@ -132,15 +132,15 @@ def decorrelate(select, parent_select, external_columns, sequence):
     for key, _, predicate in keys:
         # if we filter on the value of the subquery, it needs to be unique
         if key == value.this:
-            key_aliases[key] = value.alias
-            group_by.append(key)
-        else:
             if key not in key_aliases:
                 key_aliases[key] = _alias(sequence)
             # all predicates that are equalities must also be in the unique
             # so that we don't do a many to many join
             if isinstance(predicate, exp.EQ) and key not in group_by:
                 group_by.append(key)
+        else:
+            key_aliases[key] = value.alias
+            group_by.append(key)
 
     parent_predicate = select.find_ancestor(exp.Predicate)
 
@@ -161,12 +161,12 @@ def decorrelate(select, parent_select, external_columns, sequence):
 
     for key, alias in key_aliases.items():
         if key in group_by:
+            select.select(exp.alias_(agg_func(this=key.copy()), alias, quoted=False), copy=False)
+        else:
             # add all keys to the projections of the subquery
             # so that we can use it as a join key
             if isinstance(parent_predicate, exp.Exists) or key != value.this:
                 select.select(f"{key} AS {alias}", copy=False)
-        else:
-            select.select(exp.alias_(agg_func(this=key.copy()), alias, quoted=False), copy=False)
 
     alias = exp.column(value.alias, table_alias)
     other = _other_operand(parent_predicate)
@@ -224,15 +224,15 @@ def decorrelate(select, parent_select, external_columns, sequence):
         if key in group_by:
             key.replace(nested)
         elif isinstance(predicate, exp.EQ):
-            parent_predicate = _replace(
-                parent_predicate,
-                f"({parent_predicate} AND ARRAY_CONTAINS({nested}, {column}))",
-            )
-        else:
             key.replace(exp.to_identifier("_x"))
             parent_predicate = _replace(
                 parent_predicate,
                 f'({parent_predicate} AND ARRAY_ANY({nested}, "_x" -> {predicate}))',
+            )
+        else:
+            parent_predicate = _replace(
+                parent_predicate,
+                f"({parent_predicate} AND ARRAY_CONTAINS({nested}, {column}))",
             )
 
     parent_select.join(

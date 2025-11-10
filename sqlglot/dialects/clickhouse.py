@@ -11,8 +11,8 @@ from sqlglot.tokens import TokenType
 
 
 def _lower_func(sql: str) -> str:
-    index = sql.index("(")
-    return sql[:index].lower() + sql[index:]
+    """TODO: Implement this function"""
+    return sql.lower()
 
 
 class ClickHouse(Dialect):

@@ -115,7 +115,6 @@ def _mergeable(outer_scope, inner_scope, leave_tables_isolated, from_or_join):
 
     def _is_a_window_expression_in_unmergable_operation():
         window_expressions = inner_select.find_all(exp.Window)
-        window_alias_names = {window.parent.alias_or_name for window in window_expressions}
         inner_select_name = inner_select.parent.alias_or_name
         unmergable_window_columns = [
             column
@@ -146,16 +145,12 @@ def _mergeable(outer_scope, inner_scope, leave_tables_isolated, from_or_join):
             return False
 
         alias = from_or_join.this.alias_or_name
-
-        on = from_or_join.args.get("on")
         if not on:
             return False
-        selections = [c.name for c in on.find_all(exp.Column) if c.table == alias]
         inner_from = inner_scope.expression.args.get("from")
         if not inner_from:
             return False
         inner_from_table = inner_from.expressions[0].alias_or_name
-        inner_projections = {s.alias_or_name: s for s in inner_scope.selects}
         return any(
             col.table != inner_from_table
             for selection in selections
